@@ -20,7 +20,9 @@ ssh-keygen -t ed25519 -N "" -C github-deploy-olchawa -f ~/.ssh/olchawa_deploy
 ```bash
 ssh -t ubuntu@memoritta.com "sudo bash olchawa-setup/setup.sh '$(cat ~/.ssh/olchawa_deploy.pub)' twoj@email"
 ```
-Zapyta o hasło do statystyk (użytkownik `stats`).
+Zapyta o hasło do statystyk (użytkownik `stats`). Bez terminala (bez `-t`) pomija to;
+hasło ustawisz później: `sudo htpasswd -c /etc/nginx/olchawa-stats.htpasswd stats`.
+Zamiast e-maila można podać `-` (certyfikat bez e-maila o wygasaniu).
 
 ## 4. GitHub (z komputera z `gh`)
 ```bash
