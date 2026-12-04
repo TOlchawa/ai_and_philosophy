@@ -153,7 +153,8 @@ def read_extension_json(data: str) -> list[Post]:
         posts.append(Post(
             date=date, text=clean_text(item.get("text") or ""), url=url,
             shared_url=item.get("sharedUrl") or "", media=item.get("media") or [],
-            is_repost=bool(item.get("isRepost")), source="extension",
+            # a repost with your own words on top counts as a repost too
+            is_repost=bool(item.get("isRepost") or item.get("isQuote")), source="extension",
         ))
     return posts
 

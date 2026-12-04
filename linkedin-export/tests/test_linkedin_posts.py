@@ -56,13 +56,13 @@ class Convert(unittest.TestCase):
 
     def test_extension_json(self):
         out, posts = self.run_tool(FIX / "linkedin-posts.json")
-        self.assertEqual(len(posts), 3)  # the plain repost is left out
+        self.assertEqual(len(posts), 2)  # the repost and the quoted repost are left out
         self.assertEqual(posts[0]["on_blog"], "32.20260419.md")
         self.assertIn("#AI Rest of the text.", (out / posts[0]["file"]).read_text(encoding="utf-8"))
 
     def test_both_sources_are_merged(self):
         _, posts = self.run_tool(FIX / "Shares.csv", FIX / "linkedin-posts.json")
-        self.assertEqual(len(posts), 4)  # the retrospective is in both
+        self.assertEqual(len(posts), 3)  # the retrospective is in both
 
 
 if __name__ == "__main__":

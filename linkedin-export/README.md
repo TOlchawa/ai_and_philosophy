@@ -49,6 +49,9 @@ Skrypt potrafi połączyć oba źródła i usunąć powtórzenia.
    Kończy, gdy na dole strony przez kilka rund nie pojawi się nic nowego.
    Możesz przerwać przyciskiem **Zatrzymaj i zapisz** i zachować to, co zebrała.
    Tempo zmienisz w obiekcie `PACE` w `chrome-extension/extractor.js`.
+   Zapisuje tylko Twoje własne wpisy, od najstarszego. Pomija zwykłe reposty,
+   reposty z Twoim komentarzem, komentarze i polubienia. Reposty z komentarzem
+   włączysz, ustawiając `keepQuotes: true` w `PACE`.
 5. Przeglądarka pobierze `linkedin-posts.json` (dla skryptu) i
    `linkedin-posts.md` (wszystko w jednym pliku, do szybkiego przejrzenia).
 6. Zamień JSON na pliki wpisów:

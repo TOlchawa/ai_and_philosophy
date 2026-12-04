@@ -8,7 +8,8 @@
    "header": "",
    "isRepost": false,
    "sharedUrl": "",
-   "media": []
+   "media": [],
+   "isQuote": false
   },
   {
    "urn": "urn:li:activity:7320000000000000000",
@@ -18,7 +19,8 @@
    "header": "Olek udostępnił(a) to",
    "isRepost": true,
    "sharedUrl": "",
-   "media": []
+   "media": [],
+   "isQuote": false
   },
   {
    "urn": "urn:li:activity:7321000000000000000",
@@ -28,7 +30,8 @@
    "header": "",
    "isRepost": false,
    "sharedUrl": "https://example.com/x",
-   "media": []
+   "media": [],
+   "isQuote": true
   },
   {
    "urn": "urn:li:activity:7322000000000000000",
@@ -38,7 +41,8 @@
    "header": "",
    "isRepost": false,
    "sharedUrl": "",
-   "media": []
+   "media": [],
+   "isQuote": false
   }
  ]
 }

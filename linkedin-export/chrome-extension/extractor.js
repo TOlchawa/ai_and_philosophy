@@ -63,6 +63,8 @@
     const header = (postEl.querySelector(SEL.header)?.innerText || "").trim();
     const text = ownText(postEl);
     const article = postEl.querySelector(SEL.article);
+    // your own words on top of someone else's post ("repost with thoughts")
+    const isQuote = [...postEl.querySelectorAll(SEL.nested)].some((n) => n !== postEl);
     return {
       urn,
       url: `https://www.linkedin.com/feed/update/${urn}/`,
@@ -70,6 +72,7 @@
       text,
       header,
       isRepost: Boolean(header && NOT_MINE.test(header)),
+      isQuote,
       sharedUrl: article ? article.href.split("?")[0] : "",
       media: [...postEl.querySelectorAll(SEL.image)].map((i) => i.src).filter(Boolean),
     };
@@ -99,7 +102,6 @@
 
   function toMarkdown(posts) {
     return posts
-      .filter((p) => !p.isRepost && p.text)
       .map((p) => `========== ${p.date.slice(0, 10)} ${p.url} ==========\n${p.text}\n`)
       .join("\n");
   }
@@ -114,6 +116,7 @@
     breakEvery: [12, 20],        // screens between longer breaks
     breakFor: [15000, 40000],    // the longer break, ms
     idleAtBottom: 6,             // rounds at the bottom with nothing new = done
+    keepQuotes: false,           // true = also keep reposts with your own words
   };
   const between = ([min, max]) => min + Math.random() * (max - min);
 
@@ -175,10 +178,14 @@
       }
     }
 
-    const posts = [...found.values()].sort((a, b) => a.date.localeCompare(b.date));
+    // only your own posts: no plain reposts, no comments or likes,
+    // and (unless keepQuotes) no reposts with your own words on top
+    const all = [...found.values()];
+    const posts = all
+      .filter((p) => p.text && !p.isRepost && (pace.keepQuotes || !p.isQuote))
+      .sort((a, b) => a.date.localeCompare(b.date));
     const result = { exportedAt: new Date().toISOString(), page: location.href, posts };
-    const own = posts.filter((p) => !p.isRepost && p.text).length;
-    status.textContent = `Gotowe: ${posts.length} elementów, w tym ${own} Twoich wpisów.`;
+    status.textContent = `Gotowe: ${posts.length} Twoich wpisów (pominięte reposty i inne: ${all.length - posts.length}).`;
     box.querySelector("#li-exp-stop").remove();
     if (save) {
       download("linkedin-posts.json", JSON.stringify(result, null, 2), "application/json");
