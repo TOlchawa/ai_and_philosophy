@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; width: 300px; margin: 12px; }
+  button { width: 100%; padding: 8px; margin: 6px 0; font: inherit; cursor: pointer; }
+  p { margin: 6px 0; color: #444; }
+  #msg { color: #b00; }
+</style>
+</head>
+<body>
+  <p><b>1.</b> Otwórz stronę ze swoimi wpisami:</p>
+  <button id="open">Moje wpisy na LinkedIn</button>
+  <p><b>2.</b> Gdy się załaduje, kliknij:</p>
+  <button id="start">Zbierz wszystkie wpisy</button>
+  <p>Na stronie pojawi się okienko z postępem. Na końcu przeglądarka zapisze
+     <code>linkedin-posts.json</code> i <code>linkedin-posts.md</code>.</p>
+  <p id="msg"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

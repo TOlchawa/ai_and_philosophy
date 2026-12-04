@@ -1,0 +1,31 @@
+<!doctype html>
+<html><body>
+<div class="scaffold-finite-scroll__content">
+  <div data-urn="urn:li:activity:7319359487372754945">
+    <div class="update-components-text"><span style="white-space:pre-wrap">**A quick retrospective**
+
+I remember a time when I seriously wondered whether something like YouTube would ever take off.
+<a href="#"><span style="position:absolute;clip:rect(1px,1px,1px,1px)">hasztag</span>#AI</a></span>
+      <button class="feed-shared-inline-show-more-text__see-more-less-toggle"
+              onclick="this.previousElementSibling.insertAdjacentText('beforeend', ' Rest of the text.'); this.remove()">…więcej</button>
+    </div>
+  </div>
+  <div data-urn="urn:li:activity:7320000000000000000">
+    <div class="update-components-header">Olek udostępnił(a) to</div>
+    <div class="update-components-mini-update-v2">
+      <div class="update-components-text">Someone else's post</div>
+    </div>
+  </div>
+  <div data-urn="urn:li:activity:7321000000000000000">
+    <div class="update-components-text">My words on a quoted post</div>
+    <div class="update-components-mini-update-v2" data-urn="urn:li:activity:7300000000000000000">
+      <div class="update-components-text">The quoted post</div>
+    </div>
+    <div class="update-components-article"><a href="https://example.com/x?utm=1">x</a></div>
+  </div>
+</div>
+<button class="scaffold-finite-scroll__load-button" onclick="
+  document.querySelector('.scaffold-finite-scroll__content').insertAdjacentHTML('beforeend',
+  '<div data-urn=&quot;urn:li:activity:7322000000000000000&quot;><div class=&quot;update-components-text&quot;>Loaded later</div></div>');
+  this.remove()">Show more results</button>
+</body></html>

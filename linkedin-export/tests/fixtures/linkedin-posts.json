@@ -1,0 +1,44 @@
+{
+ "posts": [
+  {
+   "urn": "urn:li:activity:7319359487372754945",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7319359487372754945/",
+   "date": "2025-04-19T14:01:28.912Z",
+   "text": "**A quick retrospective**\n\nI remember a time when I seriously wondered whether something like YouTube would ever take off.\n\nhasztag\n#AI Rest of the text.",
+   "header": "",
+   "isRepost": false,
+   "sharedUrl": "",
+   "media": []
+  },
+  {
+   "urn": "urn:li:activity:7320000000000000000",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7320000000000000000/",
+   "date": "2025-04-21T08:26:39.023Z",
+   "text": "",
+   "header": "Olek udostępnił(a) to",
+   "isRepost": true,
+   "sharedUrl": "",
+   "media": []
+  },
+  {
+   "urn": "urn:li:activity:7321000000000000000",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7321000000000000000/",
+   "date": "2025-04-24T02:40:17.602Z",
+   "text": "My words on a quoted post",
+   "header": "",
+   "isRepost": false,
+   "sharedUrl": "https://example.com/x",
+   "media": []
+  },
+  {
+   "urn": "urn:li:activity:7322000000000000000",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7322000000000000000/",
+   "date": "2025-04-26T20:53:56.181Z",
+   "text": "Loaded later",
+   "header": "",
+   "isRepost": false,
+   "sharedUrl": "",
+   "media": []
+  }
+ ]
+}

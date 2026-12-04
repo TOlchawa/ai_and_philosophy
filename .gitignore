@@ -5,3 +5,6 @@
 /site/resources/
 /site/.hugo_build.lock
 __pycache__/
+
+# LinkedIn export results (personal data, never committed)
+/linkedin-export/out/
