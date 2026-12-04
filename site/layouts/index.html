@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1>{{ .Site.Title }}</h1>
+<p class="tagline">{{ .Site.Params.tagline }}</p>
+<ul class="links">
+  {{ range .Site.Data.links }}
+  <li><a href="{{ if hasPrefix .url "/" }}{{ .url | relLangURL }}{{ else }}{{ .url }}{{ end }}">{{ .name }}</a></li>
+  {{ end }}
+</ul>
+{{ end }}

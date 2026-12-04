@@ -1,0 +1,80 @@
+# Builds the site on every push and pull request.
+# Deploys to the server only from `main`, and only once the server is set up
+# (repository variable DEPLOY_ENABLED = true).
+name: site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUGO_VERSION: 0.140.2
+  HUGO_SHA256: efafaa07af0b00fcca685e2241a9ea9892960efb7d03d63e2cf5e50fd5f1f617
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Hugo (pinned version, verified checksum)
+        run: |
+          curl -sSL -o hugo.tgz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HUGO_SHA256}  hugo.tgz" | sha256sum -c -
+          tar -xzf hugo.tgz hugo && sudo mv hugo /usr/local/bin/ && rm hugo.tgz
+          hugo version
+
+      - name: Prepare posts
+        run: python3 site/prepare_content.py
+
+      - name: Build
+        working-directory: site
+        run: hugo --gc --minify
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/public
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    # The SSH key lives in this environment; restrict the environment to `main`
+    # in Settings → Environments so no other branch can read it.
+    environment:
+      name: production
+      url: https://olchawa.net/
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: public
+
+      - name: Upload with rsync over SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET }}   # e.g. deploy@olchawa.net
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The server key is restricted to rsync into the site directory (rrsync),
+          # so the destination path is relative to that directory.
+          rsync -rlz --delete --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            public/ "${DEPLOY_TARGET}:./"
+          rm -f ~/.ssh/id_deploy
