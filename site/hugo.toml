@@ -21,6 +21,24 @@ enableRobotsTXT = true
     blogLink = "Blog"
     readMore = "Wszystkie wpisy"
 
+[languages.fr]
+  languageName = "Français"
+  weight = 3
+  [languages.fr.params]
+    tagline = "IA et philosophie — notes et essais"
+    blogLink = "Blog"
+    readMore = "Tous les articles"
+    themeToggle = "Thème sombre / clair"
+
+[languages.de]
+  languageName = "Deutsch"
+  weight = 4
+  [languages.de.params]
+    tagline = "KI und Philosophie — Notizen und Essays"
+    blogLink = "Blog"
+    readMore = "Alle Beiträge"
+    themeToggle = "Dunkles / helles Design"
+
 [markup.goldmark.renderer]
   # Raw HTML in posts is NOT rendered: nothing in a post can inject scripts.
   unsafe = false

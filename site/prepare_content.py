@@ -1,7 +1,8 @@
 """Turn the posts in the repository root into Hugo content.
 
 The posts stay untouched. This script reads files named like
-`32.20260419.md` (English) and `32.20260419.pl.md` (Polish) and writes
+`32.20260419.md` (English), `32.20260419.pl.md` (Polish), `.fr.md` (French)
+and `.de.md` (German) and writes
 copies with generated front matter into site/content/blog/.
 
 - number  -> from the file name; it is also the URL: /blog/32/
@@ -26,7 +27,8 @@ import shutil
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "content" / "blog"
 
-POST_NAME = re.compile(r"^(?P<num>\d+)(?:\.(?P<date>\d{8}))?(?P<pl>\.pl)?\.md$")
+LANGS = ("en", "pl", "fr", "de")  # "en" has no suffix; keep in sync with hugo.toml
+POST_NAME = re.compile(r"^(?P<num>\d+)(?:\.(?P<date>\d{8}))?(?:\.(?P<lang>pl|fr|de))?\.md$")
 FALLBACK_DATE = "2025-11-07"  # first commit of the repository, for posts 1-4
 URL_ONLY = re.compile(r"^\(?\s*https?://\S+\s*\)?$")
 MAX_TITLE = 90
@@ -57,7 +59,7 @@ def split_title(text: str, fallback: str) -> tuple[str, str]:
 
 
 POST_LINK = re.compile(
-    r"\]\((?:\./)?(?P<num>\d+)(?:\.\d{8})?(?P<pl>\.pl)?\.md(?P<anchor>#[^)\s]*)?\)"
+    r"\]\((?:\./)?(?P<num>\d+)(?:\.\d{8})?(?:\.(?P<lang>pl|fr|de))?\.md(?P<anchor>#[^)\s]*)?\)"
 )
 
 
@@ -103,7 +105,7 @@ def drop_title_line(body: str, title: str) -> str:
 def rewrite_links(text: str) -> str:
     """Point links to other post files (e.g. `](15.20260111.md)`) at their pages."""
     def repl(m: re.Match) -> str:
-        prefix = "/pl" if m["pl"] else ""
+        prefix = f"/{m['lang']}" if m["lang"] else ""
         return f"]({prefix}/blog/{int(m['num'])}/{m['anchor'] or ''})"
     return POST_LINK.sub(repl, text)
 
@@ -123,7 +125,7 @@ def main() -> None:
         if not m:
             continue
         num = int(m["num"])
-        lang = "pl" if m["pl"] else "en"
+        lang = m["lang"] or "en"
         text = rewrite_links(path.read_text(encoding="utf-8"))
 
         raw_fm, keys, text = split_front_matter(text)
@@ -151,8 +153,8 @@ def main() -> None:
         (OUT / f"{num}.{lang}.md").write_text(content, encoding="utf-8")
         count += 1
 
-    (OUT / "_index.en.md").write_text("---\ntitle: Blog\n---\n", encoding="utf-8")
-    (OUT / "_index.pl.md").write_text("---\ntitle: Blog\n---\n", encoding="utf-8")
+    for lang in LANGS:
+        (OUT / f"_index.{lang}.md").write_text("---\ntitle: Blog\n---\n", encoding="utf-8")
     print(f"Prepared {count} posts in {OUT.relative_to(ROOT)}")
 
 
