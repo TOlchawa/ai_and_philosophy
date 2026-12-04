@@ -65,17 +65,21 @@ FRONT_MATTER = re.compile(r"\A---\n(?P<fm>.*?)\n---\n?", re.S)
 FM_LINE = re.compile(r"^(?P<key>[A-Za-z_]+):\s*(?P<value>.*)$")
 
 
-def split_front_matter(text: str) -> tuple[dict[str, str], str]:
-    """Return ({key: raw yaml value}, body) for a post with own front matter."""
+def split_front_matter(text: str) -> tuple[str, dict[str, str], str]:
+    """Return (raw yaml, {top-level key: value on its line}, body).
+
+    The raw block is kept verbatim, so multi-line values, lists and nested
+    maps survive; the dict only tells which top-level keys are present.
+    """
     m = FRONT_MATTER.match(text)
     if not m:
-        return {}, text
-    meta = {}
+        return "", {}, text
+    keys = {}
     for line in m["fm"].splitlines():
-        kv = FM_LINE.match(line.strip())
+        kv = FM_LINE.match(line)  # no strip: indented lines are nested keys
         if kv:
-            meta[kv["key"]] = kv["value"]
-    return meta, text[m.end():]
+            keys[kv["key"]] = kv["value"]
+    return m["fm"], keys, text[m.end():]
 
 
 def unquote(value: str) -> str:
@@ -122,25 +126,28 @@ def main() -> None:
         lang = "pl" if m["pl"] else "en"
         text = rewrite_links(path.read_text(encoding="utf-8"))
 
-        meta, text = split_front_matter(text)
+        raw_fm, keys, text = split_front_matter(text)
         d = m["date"]
         date = f"{d[:4]}-{d[4:6]}-{d[6:]}" if d else FALLBACK_DATE
         # The minutes keep posts from the same day in their numbered order.
         date += f"T12:{num % 60:02d}:00Z"
-        if "title" in meta:
-            body = drop_title_line(text, unquote(meta["title"]))
+        extra = {}
+        if "title" in keys:
+            title = unquote(keys["title"])
+            # A folded/literal title (`title: >`) has no text on its line.
+            body = drop_title_line(text, title) if title not in ("", ">", "|") else text
         else:
             title, body = split_title(text, f"#{num}")
-            meta["title"] = yaml_str(title)
-        meta.setdefault("date", date)
-        meta.setdefault("slug", f"\"{num}\"")
-        meta.setdefault("translationKey", f"\"post-{num}\"")
-        meta.setdefault("source", yaml_str(path.name))
-        content = (
-            "---\n"
-            + "".join(f"{k}: {v}\n" for k, v in meta.items())
-            + "---\n\n" + body.strip() + "\n"
-        )
+            extra["title"] = yaml_str(title)
+        defaults = {
+            "date": date,
+            "slug": f"\"{num}\"",
+            "translationKey": f"\"post-{num}\"",
+            "source": yaml_str(path.name),
+        }
+        extra.update({k: v for k, v in defaults.items() if k not in keys})
+        lines = ([raw_fm] if raw_fm else []) + [f"{k}: {v}" for k, v in extra.items()]
+        content = "---\n" + "\n".join(lines) + "\n---\n\n" + body.strip() + "\n"
         (OUT / f"{num}.{lang}.md").write_text(content, encoding="utf-8")
         count += 1
 
