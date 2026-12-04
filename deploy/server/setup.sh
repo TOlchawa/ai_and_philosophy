@@ -2,7 +2,7 @@
 # One-time server setup for olchawa.net. Run AFTER reading inspect.sh output:
 #   sudo bash setup.sh "ssh-ed25519 AAAA... github-deploy-olchawa" you@example.com
 # Arg 1: the PUBLIC deploy key (never the private one).
-# Arg 2: e-mail for Let's Encrypt expiry notices.
+# Arg 2: e-mail for Let's Encrypt expiry notices, or "-" for no e-mail.
 # Safe to re-run. Does not touch any other site (memoritta.com).
 set -euo pipefail
 PUBKEY="${1:?usage: setup.sh '<public deploy key>' <email>}"
@@ -14,11 +14,14 @@ STATS=/var/www/olchawa-stats
 [[ $EUID -eq 0 ]] || { echo "run with sudo"; exit 1; }
 [[ "$PUBKEY" == ssh-* ]] || { echo "arg 1 must be a public key (ssh-ed25519 ...)"; exit 1; }
 systemctl is-active --quiet nginx || { echo "nginx is not running - stop, the plan assumes nginx"; exit 1; }
-other=$(grep -rl "olchawa" /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | grep -v '/olchawa.net$' || true)
+# Look only for olchawa.net / www.olchawa.net. Subdomains (e.g. librus.olchawa.net) are other sites.
+other=$(grep -rlP '^\s*server_name\b.*\s(www\.)?olchawa\.net[\s;]' /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null \
+        | grep -v '/olchawa.net$' || true)
 [[ -z "$other" ]] || { echo "olchawa is already configured in: $other - stop and decide first"; exit 1; }
 
 echo "== packages"
-apt-get update -qq
+# Some sources of an old (EOL) release may be gone; the install below still works if the packages are found.
+apt-get update -qq || echo "warning: apt-get update had errors, trying install anyway"
 apt-get install -y -qq rsync certbot python3-certbot-nginx goaccess apache2-utils >/dev/null
 
 echo "== rrsync"
@@ -40,10 +43,18 @@ chown deploy:deploy /home/deploy/.ssh/authorized_keys && chmod 600 /home/deploy/
 
 echo "== stats directory and password"
 install -d -m 755 "$STATS" /var/lib/goaccess/olchawa
-if [[ ! -f /etc/nginx/olchawa-stats.htpasswd ]]; then
-  echo "Choose a password for https://olchawa.net/stats/ (user: stats)"
-  htpasswd -c /etc/nginx/olchawa-stats.htpasswd stats
-  chown root:www-data /etc/nginx/olchawa-stats.htpasswd && chmod 640 /etc/nginx/olchawa-stats.htpasswd
+HTPASSWD=/etc/nginx/olchawa-stats.htpasswd
+if [[ ! -s "$HTPASSWD" ]]; then
+  if [[ -t 0 ]]; then
+    echo "Choose a password for https://olchawa.net/stats/ (user: stats)"
+    htpasswd -c "$HTPASSWD" stats
+  else
+    # No terminal: create an empty file, so /stats/ stays closed (401) until a password is set.
+    touch "$HTPASSWD"
+    echo "No terminal - stats password not set. Set it later with:"
+    echo "  sudo htpasswd -c $HTPASSWD stats"
+  fi
+  chown root:www-data "$HTPASSWD" && chmod 640 "$HTPASSWD"
 fi
 
 echo "== nginx"
@@ -54,7 +65,8 @@ ln -sf /etc/nginx/sites-available/olchawa.net /etc/nginx/sites-enabled/olchawa.n
 nginx -t && systemctl reload nginx
 
 echo "== HTTPS (Let's Encrypt)"
-certbot --nginx --non-interactive --agree-tos -m "$EMAIL" --redirect \
+if [[ "$EMAIL" == "-" ]]; then MAIL_ARG=(--register-unsafely-without-email); else MAIL_ARG=(-m "$EMAIL"); fi
+certbot --nginx --non-interactive --agree-tos "${MAIL_ARG[@]}" --redirect \
   -d olchawa.net -d www.olchawa.net
 nginx -t && systemctl reload nginx
 
