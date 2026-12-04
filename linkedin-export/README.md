@@ -98,8 +98,17 @@ nie kopiuj plików z numerami, które już istnieją.
   zamienia oba na `#AI`.
 - **Powtórzenia.** Ten sam wpis z dwóch źródeł ma różne linki, więc skrypt
   porównuje pierwsze słowa (bez polskich znaków i hashtagów) i zostawia dłuższą wersję.
-- **Gdy wtyczka zwróci 0 wpisów**, LinkedIn zapewne zmienił HTML. Selektory są
-  w jednym miejscu, w obiekcie `SEL` na górze `chrome-extension/extractor.js`.
+- **Jak wtyczka rozpoznaje Twoje wpisy.** Od 2025 roku LinkedIn ma na stronie
+  aktywności losowe nazwy klas i nie oznacza wpisów atrybutem `data-urn`.
+  Każdy wpis, którego jesteś autorem, ma jednak link „Wyświetl statystyki”
+  z identyfikatorem w adresie (`/analytics/post-summary/urn:li:activity:…/`).
+  Cudze wpisy i zwykłe reposty go nie mają, więc ten link jest jednocześnie
+  wyszukiwarką i filtrem „tylko moje”. Kartą wpisu jest największy element,
+  który zawiera dokładnie jeden taki link. Starszy układ strony (z `data-urn`)
+  też jest obsługiwany.
+- **Gdy wtyczka zwróci 0 wpisów**, zapisze dodatkowo `linkedin-debug.json`:
+  same liczniki elementów strony, bez treści wpisów. Na jego podstawie łatwo
+  poprawić selektory w obiekcie `SEL` na górze `chrome-extension/extractor.js`.
 
 ## Testy
 
@@ -109,5 +118,5 @@ python -m unittest discover linkedin-export/tests
 
 Testy używają przykładowych danych z `tests/fixtures/` (wymyślone wpisy, poza
 jednym fragmentem wpisu 32 do sprawdzenia porównania z blogiem).
-`tests/fixtures/activity.html` to uproszczona kopia strony aktywności, na
-której można sprawdzić wtyczkę w przeglądarce.
+`tests/fixtures/activity.html` i `activity-new.html` to uproszczone kopie
+strony aktywności (stary i nowy układ), na których można sprawdzić wtyczkę.

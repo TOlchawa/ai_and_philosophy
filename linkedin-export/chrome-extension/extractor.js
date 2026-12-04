@@ -9,6 +9,13 @@
 (() => {
   if (window.__liExport) return; // injected twice: keep the first copy
 
+  // Two kinds of markup are handled:
+  //  - classic: each post is an element with data-urn="urn:li:activity:…"
+  //    and readable class names (.update-components-text, …);
+  //  - new (2025+): class names are random, there is no data-urn. But every
+  //    post YOU wrote has a "View analytics" link with its id in the address
+  //    (/analytics/post-summary/urn:li:activity:…/). Other people's posts and
+  //    plain reposts don't have it, which is exactly the filter we want.
   const SEL = {
     post: '[data-urn^="urn:li:activity:"], [data-id^="urn:li:activity:"]',
     text: [
@@ -29,14 +36,29 @@
     header: ".update-components-header, .feed-shared-header",
     article: ".update-components-article a[href], .feed-shared-article a[href]",
     image: "img.update-components-image__image, .update-components-image img",
+    // new markup
+    analytics: 'a[href*="/analytics/post-summary/"]',
+    cardStop: '[role="listitem"], article',
+    newText: '[data-testid="expandable-text-box"], [data-testid*="expandable-text"], [data-testid*="commentary"]',
+    postLink: 'a[href*="/feed/update/urn:li:"], a[href*="urn:li:activity:"], a[href*="urn:li:ugcPost:"]',
   };
 
   // "Jan reposted this", "Jan commented on this", "Jan likes this" etc.
   // Such items are someone else's post, so they are marked, not mixed in.
   const NOT_MINE = /repost|udostępni|comment|skomentow|like|lubi|reag|celebrat|support|wspier|love|insightful|funny|zabawn|ciekaw/i;
-  const SEE_MORE_TAIL = /\s*(…|\.\.\.)\s*(see more|więcej|zobacz więcej|more)\s*$/i;
+  const SEE_MORE_TAIL = /\s*(…|\.\.\.)\s*(see more|zobacz więcej|więcej|more)\s*$/i;
+  const SEE_MORE_TEXT = /^\s*((…|\.\.\.)\s*(see more|more|zobacz więcej|więcej)|see more|zobacz więcej)\s*$/i;
+  const LOAD_MORE_TEXT = /show more results|load more|pokaż więcej wyników|wczytaj więcej|więcej wyników/i;
+  const URN_RE = /urn:li:(activity|ugcPost|share):(\d{15,20})/;
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function urnOf(value) {
+    let v = value || "";
+    try { v = decodeURIComponent(v); } catch { /* keep as is */ }
+    const m = URN_RE.exec(v);
+    return m ? `urn:li:${m[1]}:${m[2]}` : "";
+  }
 
   /** Post ids hold their creation time: top bits = milliseconds since 1970. */
   function dateFromUrn(urn) {
@@ -49,22 +71,76 @@
     }
   }
 
-  function ownText(postEl) {
-    for (const el of postEl.querySelectorAll(SEL.text)) {
-      const nested = el.closest(SEL.nested);
-      if (nested && postEl.contains(nested) && nested !== postEl) continue;
-      return el.innerText.replace(SEE_MORE_TAIL, "").trim();
+  /** All posts on the page as {el, urn, kind}. */
+  function findCards() {
+    const classic = [...document.querySelectorAll(SEL.post)]
+      .filter((el) => !el.parentElement?.closest(SEL.post))
+      .map((el) => ({ el, urn: el.getAttribute("data-urn") || el.getAttribute("data-id"), kind: "classic" }));
+    if (classic.length) return classic;
+
+    const cards = [];
+    const seen = new Set();
+    const links = [...document.querySelectorAll(SEL.analytics)];
+    for (const a of links) {
+      const urn = urnOf(a.getAttribute("href"));
+      if (!urn || seen.has(urn)) continue;
+      seen.add(urn);
+      // Climb to the biggest box that still holds only this one post.
+      // With a single post on the page that would reach <main>, so then
+      // stop at the first list item / article instead.
+      let card = a;
+      while (
+        card.parentElement &&
+        !card.parentElement.matches("body, main") &&
+        card.parentElement.querySelectorAll(SEL.analytics).length === 1 &&
+        !(links.length === 1 && card.matches(SEL.cardStop))
+      ) card = card.parentElement;
+      cards.push({ el: card, urn, kind: "new" });
     }
-    return "";
+    return cards;
   }
 
-  function readPost(postEl) {
-    const urn = postEl.getAttribute("data-urn") || postEl.getAttribute("data-id");
-    const header = (postEl.querySelector(SEL.header)?.innerText || "").trim();
-    const text = ownText(postEl);
-    const article = postEl.querySelector(SEL.article);
+  /** The longest block of plain text in the card: that is the post. */
+  function longestText(card) {
+    let best = "";
+    for (const el of card.querySelectorAll("span, p, div")) {
+      if (el.querySelector("button, img, video, " + SEL.analytics)) continue;
+      const t = el.innerText.trim();
+      if (t.length > best.length) best = t;
+    }
+    return best;
+  }
+
+  function ownText(card, kind) {
+    if (kind === "classic") {
+      for (const el of card.querySelectorAll(SEL.text)) {
+        const nested = el.closest(SEL.nested);
+        if (nested && card.contains(nested) && nested !== card) continue;
+        return el.innerText.replace(SEE_MORE_TAIL, "").trim();
+      }
+      return "";
+    }
+    const box = card.querySelector(SEL.newText); // first one = your words
+    return (box ? box.innerText : longestText(card)).replace(SEE_MORE_TAIL, "").trim();
+  }
+
+  function seeMoreButtons(card) {
+    return [...card.querySelectorAll("button")].filter(
+      (b) => b.matches(SEL.seeMore) || SEE_MORE_TEXT.test(b.innerText || "")
+    );
+  }
+
+  function readPost({ el: card, urn, kind }) {
+    const header = kind === "classic" ? (card.querySelector(SEL.header)?.innerText || "").trim() : "";
+    const text = ownText(card, kind);
+    const article = card.querySelector(SEL.article);
     // your own words on top of someone else's post ("repost with thoughts")
-    const isQuote = [...postEl.querySelectorAll(SEL.nested)].some((n) => n !== postEl);
+    const isQuote = kind === "classic"
+      ? [...card.querySelectorAll(SEL.nested)].some((n) => n !== card)
+      : [...card.querySelectorAll(SEL.postLink)].some((a) => {
+          const other = urnOf(a.getAttribute("href"));
+          return other && other.split(":").pop() !== urn.split(":").pop();
+        });
     return {
       urn,
       url: `https://www.linkedin.com/feed/update/${urn}/`,
@@ -74,7 +150,37 @@
       isRepost: Boolean(header && NOT_MINE.test(header)),
       isQuote,
       sharedUrl: article ? article.href.split("?")[0] : "",
-      media: [...postEl.querySelectorAll(SEL.image)].map((i) => i.src).filter(Boolean),
+      media: [...card.querySelectorAll(SEL.image)].map((i) => i.src).filter(Boolean),
+    };
+  }
+
+  /** Counts only (no post text), saved when nothing was found, to fix selectors. */
+  function diagnostics() {
+    const count = (sel) => document.querySelectorAll(sel).length;
+    const testids = {};
+    for (const el of document.querySelectorAll("[data-testid]")) {
+      const k = el.getAttribute("data-testid");
+      testids[k] = (testids[k] || 0) + 1;
+    }
+    const urnAttrs = {};
+    for (const el of document.querySelectorAll("*")) {
+      for (const at of el.attributes) {
+        if (URN_RE.test(at.value)) urnAttrs[at.name] = (urnAttrs[at.name] || 0) + 1;
+      }
+    }
+    return {
+      page: location.href,
+      classicPosts: count(SEL.post),
+      analyticsLinks: count(SEL.analytics),
+      postLinks: count(SEL.postLink),
+      componentkey: count("[componentkey]"),
+      sduiAnchors: count("[data-sdui-anchor-id]"),
+      listitems: count('[role="listitem"]'),
+      articles: count("article"),
+      attributesWithUrn: urnAttrs,
+      testids: Object.fromEntries(Object.entries(testids).sort((a, b) => b[1] - a[1]).slice(0, 40)),
+      buttonsWithMore: [...document.querySelectorAll("button")]
+        .map((b) => (b.innerText || "").trim()).filter((t) => /more|więcej/i.test(t)).slice(0, 20),
     };
   }
 
@@ -141,19 +247,18 @@
 
     while (!stop && idle < pace.idleAtBottom) {
       // expand the visible posts one by one, like reading them
-      for (const btn of document.querySelectorAll(SEL.seeMore)) {
-        if (stop) break;
-        if (btn.closest(SEL.post) && /more|więcej/i.test(btn.innerText + btn.getAttribute("aria-label"))) {
+      const cards = findCards();
+      for (const card of cards) {
+        for (const btn of seeMoreButtons(card.el)) {
+          if (stop) break;
           btn.click();
           await sleep(between(pace.perSeeMore));
         }
       }
 
       const before = found.size;
-      for (const el of document.querySelectorAll(SEL.post)) {
-        // the same urn can appear on a nested element; keep the outermost
-        if (el.parentElement?.closest(SEL.post)) continue;
-        const post = readPost(el);
+      for (const card of findCards()) {
+        const post = readPost(card);
         const old = found.get(post.urn);
         if (!old || post.text.length > old.text.length) found.set(post.urn, post);
       }
@@ -164,7 +269,11 @@
       else if (atBottom) idle += 1;
       show(idle ? ` (koniec strony? sprawdzam ${idle}/${pace.idleAtBottom})` : "");
 
-      if (atBottom) document.querySelector(SEL.loadMore)?.click();
+      if (atBottom) {
+        const more = document.querySelector(SEL.loadMore) ||
+          [...document.querySelectorAll("button")].find((b) => LOAD_MORE_TEXT.test(b.innerText || ""));
+        more?.click();
+      }
       window.scrollBy({ top: Math.round(window.innerHeight * between([0.6, 0.9])), behavior: "smooth" });
       await sleep(between(pace.perScreen));
 
@@ -190,10 +299,13 @@
     if (save) {
       download("linkedin-posts.json", JSON.stringify(result, null, 2), "application/json");
       download("linkedin-posts.md", toMarkdown(posts), "text/markdown");
+      if (!posts.length) {
+        download("linkedin-debug.json", JSON.stringify(diagnostics(), null, 2), "application/json");
+      }
     }
     window.__liExportRunning = false;
     return result;
   }
 
-  window.__liExport = { run, readPost, dateFromUrn };
+  window.__liExport = { run, findCards, readPost, dateFromUrn, diagnostics };
 })();

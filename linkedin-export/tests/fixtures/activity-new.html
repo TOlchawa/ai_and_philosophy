@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Simplified copy of LinkedIn's newer activity-page markup (2025+):
+     random class names, no data-urn; own posts have a "View analytics" link. -->
+<html><body><main>
+<div class="x7f2a" componentkey="feed">
+  <div role="listitem" componentkey="a1" data-sdui-anchor-id="1">
+    <div class="q9z"><span>Feed post</span> <a href="/in/olek/">Olek</a> • You <span>Engineer</span> <span>2mo •</span></div>
+    <p data-testid="expandable-text-box" class="k3"><span style="white-space:pre-wrap">Własny wpis numer jeden.
+
+Druga linijka z <a href="#"><span style="position:absolute;clip:rect(1px,1px,1px,1px)">hashtag</span>#AI</a></span><button onclick="this.previousElementSibling.insertAdjacentText('beforeend', ' i reszta.'); this.remove()">… more</button></p>
+    <div class="r2"><button aria-label="Open control menu">⋯</button><span>12</span> <span>340 impressions</span>
+      <a href="/analytics/post-summary/urn:li:activity:7330000000000000000/">View analytics</a></div>
+  </div>
+  <div role="listitem" componentkey="a2">
+    <div class="q9z">Olek reposted this</div>
+    <div class="z1"><a href="/in/someone/">Someone</a>
+      <p data-testid="expandable-text-box">Cudzy wpis, który tylko udostępniłem.</p>
+      <a href="/feed/update/urn:li:activity:7331000000000000000/">link</a></div>
+  </div>
+  <div role="listitem" componentkey="a3">
+    <p data-testid="expandable-text-box">Mój komentarz do cudzego wpisu.</p>
+    <div class="z1"><a href="/feed/update/urn:li:activity:7300000000000000000/">Someone</a>
+      <p data-testid="expandable-text-box">Cytowany wpis.</p></div>
+    <a href="/analytics/post-summary/urn:li:activity:7332000000000000000/">View analytics</a>
+  </div>
+  <div role="listitem" componentkey="a4">
+    <div class="q9z"><span>Feed post</span> Olek • You</div>
+    <div class="u8"><span class="w1">Wpis bez znacznika testid, najdłuższy tekst w karcie.</span></div>
+    <span>5 impressions</span>
+    <a href="/analytics/post-summary/urn%3Ali%3AugcPost%3A7333000000000000000/">View analytics</a>
+  </div>
+</div>
+<button class="p0" onclick="
+  document.querySelector('[componentkey=feed]').insertAdjacentHTML('beforeend',
+  '<div role=&quot;listitem&quot;><p data-testid=&quot;expandable-text-box&quot;>Doładowany wpis.</p><a href=&quot;/analytics/post-summary/urn:li:activity:7334000000000000000/&quot;>View analytics</a></div>');
+  this.remove()">Show more results</button>
+</main></body></html>
