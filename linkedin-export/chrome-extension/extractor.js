@@ -40,13 +40,14 @@
     analytics: 'a[href*="/analytics/post-summary/"]',
     cardStop: '[role="listitem"], article',
     newText: '[data-testid="expandable-text-box"], [data-testid*="expandable-text"], [data-testid*="commentary"]',
-    postLink: 'a[href*="/feed/update/urn:li:"], a[href*="urn:li:activity:"], a[href*="urn:li:ugcPost:"]',
+    // any spelling: /feed/update/urn:li:… or the percent-encoded urn%3Ali%3A…
+    postLink: 'a[href*="/feed/update/"], a[href*="urn:li:activity:"], a[href*="urn:li:ugcPost:"]',
   };
 
   // "Jan reposted this", "Jan commented on this", "Jan likes this" etc.
   // Such items are someone else's post, so they are marked, not mixed in.
   const NOT_MINE = /repost|udostępni|comment|skomentow|like|lubi|reag|celebrat|support|wspier|love|insightful|funny|zabawn|ciekaw/i;
-  const SEE_MORE_TAIL = /\s*(…|\.\.\.)\s*(see more|zobacz więcej|więcej|more)\s*$/i;
+  const SEE_MORE_TAIL = /\s*(…|\.\.\.)\s*(see more|zobacz więcej|więcej|more|see less|zobacz mniej|mniej|less)\s*$/i;
   const SEE_MORE_TEXT = /^\s*((…|\.\.\.)\s*(see more|more|zobacz więcej|więcej)|see more|zobacz więcej)\s*$/i;
   const LOAD_MORE_TEXT = /show more results|load more|pokaż więcej wyników|wczytaj więcej|więcej wyników/i;
   const URN_RE = /urn:li:(activity|ugcPost|share):(\d{15,20})/;
@@ -85,15 +86,17 @@
       const urn = urnOf(a.getAttribute("href"));
       if (!urn || seen.has(urn)) continue;
       seen.add(urn);
-      // Climb to the biggest box that still holds only this one post.
-      // With a single post on the page that would reach <main>, so then
-      // stop at the first list item / article instead.
+      // Climb to the biggest box that still holds only this one post, but
+      // stop at the post's list item / article: a box above it could also
+      // hold reposts, which have no analytics link. A list item that holds
+      // little more than the link itself (e.g. a row of counters) is not
+      // the post yet, so climbing goes on past it.
       let card = a;
       while (
         card.parentElement &&
         !card.parentElement.matches("body, main") &&
         card.parentElement.querySelectorAll(SEL.analytics).length === 1 &&
-        !(links.length === 1 && card.matches(SEL.cardStop))
+        !(card.matches(SEL.cardStop) && card.innerText.trim().length > 80)
       ) card = card.parentElement;
       cards.push({ el: card, urn, kind: "new" });
     }
@@ -124,10 +127,14 @@
     return (box ? box.innerText : longestText(card)).replace(SEE_MORE_TAIL, "").trim();
   }
 
+  // Only "…more" buttons: the same toggle reads "show less" once a post is
+  // open, and clicking it then would fold the text back.
   function seeMoreButtons(card) {
-    return [...card.querySelectorAll("button")].filter(
-      (b) => b.matches(SEL.seeMore) || SEE_MORE_TEXT.test(b.innerText || "")
-    );
+    return [...card.querySelectorAll("button")].filter((b) => {
+      const label = `${b.innerText || ""} ${b.getAttribute("aria-label") || ""}`;
+      if (/less|mniej/i.test(label)) return false;
+      return SEE_MORE_TEXT.test(b.innerText || "") || (b.matches(SEL.seeMore) && /more|więcej/i.test(label));
+    });
   }
 
   function readPost({ el: card, urn, kind }) {
@@ -138,6 +145,9 @@
     const isQuote = kind === "classic"
       ? [...card.querySelectorAll(SEL.nested)].some((n) => n !== card)
       : [...card.querySelectorAll(SEL.postLink)].some((a) => {
+          // a link you put in your own text is not a quoted post
+          const ownBox = card.querySelector(SEL.newText);
+          if (ownBox && ownBox.contains(a)) return false;
           const other = urnOf(a.getAttribute("href"));
           return other && other.split(":").pop() !== urn.split(":").pop();
         });
@@ -169,7 +179,7 @@
       }
     }
     return {
-      page: location.href,
+      page: location.pathname.replace(/^\/in\/[^/]+/, "/in/…"), // no profile name
       classicPosts: count(SEL.post),
       analyticsLinks: count(SEL.analytics),
       postLinks: count(SEL.postLink),
@@ -180,7 +190,7 @@
       attributesWithUrn: urnAttrs,
       testids: Object.fromEntries(Object.entries(testids).sort((a, b) => b[1] - a[1]).slice(0, 40)),
       buttonsWithMore: [...document.querySelectorAll("button")]
-        .map((b) => (b.innerText || "").trim()).filter((t) => /more|więcej/i.test(t)).slice(0, 20),
+        .filter((b) => /more|więcej/i.test(b.innerText || "")).length,
     };
   }
 
