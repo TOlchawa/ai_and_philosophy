@@ -16,7 +16,7 @@ h1 { line-height: 1.25; font-size: 1.9rem; margin: 0 0 .5rem; }
 .tagline, .meta, time { color: var(--muted); font-family: system-ui, sans-serif; font-size: .9rem; }
 .links, .posts { list-style: none; padding: 0; }
 .links li { font-size: 1.25rem; margin: .6rem 0; }
-.posts li { margin: .55rem 0; }
-.posts time { display: inline-block; min-width: 6.5rem; }
+.posts li { margin: .55rem 0; display: flex; gap: .75rem; }
+.posts time { flex: none; min-width: 6.5rem; }
 article img { max-width: 100%; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
