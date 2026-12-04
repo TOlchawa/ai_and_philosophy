@@ -15,11 +15,12 @@ Tytuł to pierwsza linijka (np. `**Tytuł**`). Żeby go nadpisać, zacznij plik 
 ```
 ---
 title: "Mój tytuł"
-date: 2026-12-04
-slug: "33"
-translationKey: "post-33"
 ---
 ```
+
+Data, numer i powiązanie z tłumaczeniem dalej biorą się z nazwy pliku.
+Jeśli w treści jest linijka z tym samym tytułem, zostanie pominięta (żeby tytuł nie był dwa razy).
+`draft: true` w tym samym bloku ukrywa wpis na stronie.
 
 ## Nowy link na stronie startowej
 Dopisz dwie linijki w `site/data/links.yaml`.

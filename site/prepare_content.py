@@ -8,8 +8,16 @@ copies with generated front matter into site/content/blog/.
 - date    -> from the file name (YYYYMMDD); posts without one get FALLBACK_DATE
 - title   -> from the first line that looks like a title
 
-A post may start with its own front matter (a block between `---` lines);
-then its values win and nothing is generated for it.
+A post may start with its own front matter (a block between `---` lines).
+Its values win; missing keys (date, slug, translationKey) are still generated,
+so a fix of the title needs only one line:
+
+    ---
+    title: "Better title"
+    ---
+
+If the body repeats that title as a line (e.g. `**Better title**`), the line is
+dropped, so the title is not shown twice. `draft: true` hides a post.
 """
 from pathlib import Path
 import re
@@ -53,6 +61,45 @@ POST_LINK = re.compile(
 )
 
 
+FRONT_MATTER = re.compile(r"\A---\n(?P<fm>.*?)\n---\n?", re.S)
+FM_LINE = re.compile(r"^(?P<key>[A-Za-z_]+):\s*(?P<value>.*)$")
+
+
+def split_front_matter(text: str) -> tuple[str, dict[str, str], str]:
+    """Return (raw yaml, {top-level key: value on its line}, body).
+
+    The raw block is kept verbatim, so multi-line values, lists and nested
+    maps survive; the dict only tells which top-level keys are present.
+    """
+    m = FRONT_MATTER.match(text)
+    if not m:
+        return "", {}, text
+    keys = {}
+    for line in m["fm"].splitlines():
+        kv = FM_LINE.match(line)  # no strip: indented lines are nested keys
+        if kv:
+            keys[kv["key"]] = kv["value"]
+    return m["fm"], keys, text[m.end():]
+
+
+def unquote(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        value = value[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    return value
+
+
+def drop_title_line(body: str, title: str) -> str:
+    """Remove the first line that only repeats the title."""
+    def norm(s: str) -> str:
+        return s.strip().rstrip(".!").casefold()
+    lines = body.splitlines()
+    for i, raw in enumerate(lines):
+        if raw.strip() and norm(clean(raw)) == norm(title):
+            return "\n".join(lines[:i] + lines[i + 1:])
+    return body
+
+
 def rewrite_links(text: str) -> str:
     """Point links to other post files (e.g. `](15.20260111.md)`) at their pages."""
     def repl(m: re.Match) -> str:
@@ -79,23 +126,28 @@ def main() -> None:
         lang = "pl" if m["pl"] else "en"
         text = rewrite_links(path.read_text(encoding="utf-8"))
 
-        if text.startswith("---\n"):
-            content = text  # the author wrote own front matter
+        raw_fm, keys, text = split_front_matter(text)
+        d = m["date"]
+        date = f"{d[:4]}-{d[4:6]}-{d[6:]}" if d else FALLBACK_DATE
+        # The minutes keep posts from the same day in their numbered order.
+        date += f"T12:{num % 60:02d}:00Z"
+        extra = {}
+        if "title" in keys:
+            title = unquote(keys["title"])
+            # A folded/literal title (`title: >`) has no text on its line.
+            body = drop_title_line(text, title) if title not in ("", ">", "|") else text
         else:
-            d = m["date"]
-            date = f"{d[:4]}-{d[4:6]}-{d[6:]}" if d else FALLBACK_DATE
-            # The minutes keep posts from the same day in their numbered order.
-            date += f"T12:{num % 60:02d}:00Z"
             title, body = split_title(text, f"#{num}")
-            content = (
-                "---\n"
-                f"title: {yaml_str(title)}\n"
-                f"date: {date}\n"
-                f"slug: \"{num}\"\n"
-                f"translationKey: \"post-{num}\"\n"
-                f"source: {yaml_str(path.name)}\n"
-                "---\n\n" + body.strip() + "\n"
-            )
+            extra["title"] = yaml_str(title)
+        defaults = {
+            "date": date,
+            "slug": f"\"{num}\"",
+            "translationKey": f"\"post-{num}\"",
+            "source": yaml_str(path.name),
+        }
+        extra.update({k: v for k, v in defaults.items() if k not in keys})
+        lines = ([raw_fm] if raw_fm else []) + [f"{k}: {v}" for k, v in extra.items()]
+        content = "---\n" + "\n".join(lines) + "\n---\n\n" + body.strip() + "\n"
         (OUT / f"{num}.{lang}.md").write_text(content, encoding="utf-8")
         count += 1
 
