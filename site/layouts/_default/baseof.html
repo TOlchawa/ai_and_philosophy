@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <meta name="color-scheme" content="light dark">
+  {{/* Loaded before the page is drawn, so a saved dark theme never flashes light. */}}
+  <script src="/theme.js"></script>
+  <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">{{ end }}
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
@@ -14,7 +18,25 @@
     <a class="site" href="{{ "/" | relLangURL }}">{{ .Site.Title }}</a>
     <nav>
       <a href="{{ "/blog/" | relLangURL }}">{{ .Site.Params.blogLink }}</a>
-      {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .Language.LanguageName }}</a>{{ end }}
+      {{/* Every site language, in hugo.toml weight order. The flag is /flags/<lang>.svg.
+           Links to this page's translation, or to that language's start page if there is none. */}}
+      {{ $page := . }}
+      <ul class="langs" aria-label="{{ i18n "languages" }}">
+        {{ range site.Sites }}
+        {{ $lang := .Language.Lang }}
+        {{ $url := .Home.RelPermalink }}
+        {{ if ne $page.Kind "404" }}{{ range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}{{ end }}
+        <li><a href="{{ $url }}" hreflang="{{ $lang }}" lang="{{ $lang }}" title="{{ .Language.LanguageName }}"
+          {{- if eq $lang $page.Language.Lang }} aria-current="true"{{ end }}>
+          <img src="/flags/{{ $lang }}.svg" alt="" width="20" height="14"><span>{{ upper $lang }}</span></a></li>
+        {{ end }}
+      </ul>
+      <button type="button" class="theme-toggle" hidden
+        data-to-dark="{{ i18n "themeToDark" }}" data-to-light="{{ i18n "themeToLight" }}"
+        aria-label="{{ i18n "themeToDark" }}" title="{{ i18n "themeToDark" }}">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
     </nav>
   </header>
   <main>{{ block "main" . }}{{ end }}</main>
