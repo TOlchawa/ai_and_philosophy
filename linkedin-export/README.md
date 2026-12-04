@@ -43,9 +43,12 @@ Skrypt potrafi połączyć oba źródła i usunąć powtórzenia.
    Jeśli adres nie zadziała: profil → **Aktywność** → **Pokaż wszystkie** →
    zakładka **Posty** (ta zakładka pomija komentarze i polubienia).
 4. Kliknij ikonę wtyczki jeszcze raz → **Zbierz wszystkie wpisy**.
-   W rogu strony zobaczysz licznik. Wtyczka sama przewija, z przerwami 1,5–3 s,
-   i kończy, gdy przez kilka rund nie pojawi się nic nowego. Możesz przerwać
-   przyciskiem **Zatrzymaj i zapisz**.
+   W rogu strony zobaczysz licznik. Wtyczka celowo działa powoli, jak czytający
+   człowiek: przewija o jeden ekran, czeka 3–7 s, rozwija „…więcej” po kolei,
+   a co 12–20 ekranów robi przerwę na 15–40 s. Kilkaset wpisów to 10–30 minut.
+   Kończy, gdy na dole strony przez kilka rund nie pojawi się nic nowego.
+   Możesz przerwać przyciskiem **Zatrzymaj i zapisz** i zachować to, co zebrała.
+   Tempo zmienisz w obiekcie `PACE` w `chrome-extension/extractor.js`.
 5. Przeglądarka pobierze `linkedin-posts.json` (dla skryptu) i
    `linkedin-posts.md` (wszystko w jednym pliku, do szybkiego przejrzenia).
 6. Zamień JSON na pliki wpisów:

@@ -37,7 +37,6 @@
   const SEE_MORE_TAIL = /\s*(…|\.\.\.)\s*(see more|więcej|zobacz więcej|more)\s*$/i;
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const jitter = (min, max) => sleep(min + Math.random() * (max - min));
 
   /** Post ids hold their creation time: top bits = milliseconds since 1970. */
   function dateFromUrn(urn) {
@@ -105,8 +104,21 @@
       .join("\n");
   }
 
+  // Pace: one screen at a time, a few seconds of "reading" between screens,
+  // and a longer break now and then. Slow on purpose: a few hundred posts
+  // take 10-30 minutes, about as long as scrolling through them yourself.
+  const PACE = {
+    startWait: 4000,             // let the page settle before the first read
+    perScreen: [3000, 7000],     // pause after each scroll, ms
+    perSeeMore: [400, 1200],     // pause after each "…see more" click
+    breakEvery: [12, 20],        // screens between longer breaks
+    breakFor: [15000, 40000],    // the longer break, ms
+    idleAtBottom: 6,             // rounds at the bottom with nothing new = done
+  };
+  const between = ([min, max]) => min + Math.random() * (max - min);
+
   async function run(opts = {}) {
-    const idleRoundsToStop = opts.idleRounds ?? 6; // rounds with nothing new
+    const pace = { ...PACE, ...opts };
     const save = opts.save ?? true;
     if (window.__liExportRunning) return;
     window.__liExportRunning = true;
@@ -115,16 +127,24 @@
     const status = box.querySelector("#li-exp-status");
     let stop = false;
     box.querySelector("#li-exp-stop").onclick = () => (stop = true);
+    const show = (extra = "") => (status.textContent = `Znaleziono: ${found.size}${extra}`);
 
     const found = new Map(); // urn -> post
     let idle = 0;
-    while (!stop && idle < idleRoundsToStop) {
+    let screens = 0;
+    let nextBreak = Math.round(between(pace.breakEvery));
+    show(" (czekam, aż strona się załaduje)");
+    await sleep(pace.startWait);
+
+    while (!stop && idle < pace.idleAtBottom) {
+      // expand the visible posts one by one, like reading them
       for (const btn of document.querySelectorAll(SEL.seeMore)) {
+        if (stop) break;
         if (btn.closest(SEL.post) && /more|więcej/i.test(btn.innerText + btn.getAttribute("aria-label"))) {
           btn.click();
+          await sleep(between(pace.perSeeMore));
         }
       }
-      await sleep(300);
 
       const before = found.size;
       for (const el of document.querySelectorAll(SEL.post)) {
@@ -134,12 +154,25 @@
         const old = found.get(post.urn);
         if (!old || post.text.length > old.text.length) found.set(post.urn, post);
       }
-      idle = found.size > before ? 0 : idle + 1;
-      status.textContent = `Znaleziono: ${found.size}` + (idle ? ` (czekam na kolejne… ${idle}/${idleRoundsToStop})` : "");
 
-      document.querySelector(SEL.loadMore)?.click();
-      window.scrollTo(0, document.documentElement.scrollHeight);
-      await jitter(opts.minDelay ?? 1500, opts.maxDelay ?? 3000); // be gentle with LinkedIn
+      const root = document.scrollingElement || document.documentElement;
+      const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 200;
+      if (found.size > before) idle = 0;
+      else if (atBottom) idle += 1;
+      show(idle ? ` (koniec strony? sprawdzam ${idle}/${pace.idleAtBottom})` : "");
+
+      if (atBottom) document.querySelector(SEL.loadMore)?.click();
+      window.scrollBy({ top: Math.round(window.innerHeight * between([0.6, 0.9])), behavior: "smooth" });
+      await sleep(between(pace.perScreen));
+
+      screens += 1;
+      if (screens >= nextBreak && !stop) {
+        const ms = between(pace.breakFor);
+        show(` (przerwa ${Math.round(ms / 1000)} s)`);
+        await sleep(ms);
+        screens = 0;
+        nextBreak = Math.round(between(pace.breakEvery));
+      }
     }
 
     const posts = [...found.values()].sort((a, b) => a.date.localeCompare(b.date));
