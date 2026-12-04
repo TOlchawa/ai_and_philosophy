@@ -1,0 +1,6 @@
+# Links on the start page (olchawa.net/). Add a link = add two lines.
+# url starting with "/" points inside this site.
+- name: Blog
+  url: /blog/
+- name: GitHub
+  url: https://github.com/TOlchawa/ai_and_philosophy

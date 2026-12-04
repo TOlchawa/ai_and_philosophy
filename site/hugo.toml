@@ -1,0 +1,33 @@
+baseURL = "https://olchawa.net/"
+title = "olchawa.net"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[languages.en]
+  languageName = "English"
+  weight = 1
+  [languages.en.params]
+    tagline = "AI and philosophy — notes and essays"
+    blogLink = "Blog"
+    readMore = "All posts"
+
+[languages.pl]
+  languageName = "Polski"
+  weight = 2
+  [languages.pl.params]
+    tagline = "AI i filozofia — notatki i eseje"
+    blogLink = "Blog"
+    readMore = "Wszystkie wpisy"
+
+[markup.goldmark.renderer]
+  # Raw HTML in posts is NOT rendered: nothing in a post can inject scripts.
+  unsafe = false
+[markup.goldmark.parser.attribute]
+  block = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  page = ["HTML"]
