@@ -5,8 +5,11 @@
 # Run on the server:  sudo bash update-csp.sh
 set -euo pipefail
 CONF=/etc/nginx/sites-available/olchawa.net
-grep -q "font-src 'self'" "$CONF" && { echo "already updated"; exit 0; }
-cp "$CONF" "$CONF.bak-$(date +%Y%m%d%H%M%S)"
-sed -i "s|default-src 'none'; style-src 'self'; img-src|default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src|" "$CONF"
-grep -q "font-src 'self'" "$CONF" || { echo "CSP line not found, nothing changed"; exit 1; }
+if grep -q "font-src 'self'" "$CONF"; then
+  echo "config already has the new CSP"   # still test + reload below, in case a previous run failed there
+else
+  cp "$CONF" "$CONF.bak-$(date +%Y%m%d%H%M%S)"
+  sed -i "s|default-src 'none'; style-src 'self'; img-src|default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src|" "$CONF"
+  grep -q "font-src 'self'" "$CONF" || { echo "CSP line not found, nothing changed"; exit 1; }
+fi
 nginx -t && systemctl reload nginx && echo "done: CSP updated, nginx reloaded"
