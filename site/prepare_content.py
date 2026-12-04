@@ -48,6 +48,19 @@ def split_title(text: str, fallback: str) -> tuple[str, str]:
     return fallback, text
 
 
+POST_LINK = re.compile(
+    r"\]\((?:\./)?(?P<num>\d+)(?:\.\d{8})?(?P<pl>\.pl)?\.md(?P<anchor>#[^)\s]*)?\)"
+)
+
+
+def rewrite_links(text: str) -> str:
+    """Point links to other post files (e.g. `](15.20260111.md)`) at their pages."""
+    def repl(m: re.Match) -> str:
+        prefix = "/pl" if m["pl"] else ""
+        return f"]({prefix}/blog/{int(m['num'])}/{m['anchor'] or ''})"
+    return POST_LINK.sub(repl, text)
+
+
 def yaml_str(value: str) -> str:
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -64,7 +77,7 @@ def main() -> None:
             continue
         num = int(m["num"])
         lang = "pl" if m["pl"] else "en"
-        text = path.read_text(encoding="utf-8")
+        text = rewrite_links(path.read_text(encoding="utf-8"))
 
         if text.startswith("---\n"):
             content = text  # the author wrote own front matter
