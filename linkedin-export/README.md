@@ -43,9 +43,15 @@ Skrypt potrafi połączyć oba źródła i usunąć powtórzenia.
    Jeśli adres nie zadziała: profil → **Aktywność** → **Pokaż wszystkie** →
    zakładka **Posty** (ta zakładka pomija komentarze i polubienia).
 4. Kliknij ikonę wtyczki jeszcze raz → **Zbierz wszystkie wpisy**.
-   W rogu strony zobaczysz licznik. Wtyczka sama przewija, z przerwami 1,5–3 s,
-   i kończy, gdy przez kilka rund nie pojawi się nic nowego. Możesz przerwać
-   przyciskiem **Zatrzymaj i zapisz**.
+   W rogu strony zobaczysz licznik. Wtyczka celowo działa powoli, jak czytający
+   człowiek: przewija o jeden ekran, czeka 3–7 s, rozwija „…więcej” po kolei,
+   a co 12–20 ekranów robi przerwę na 15–40 s. Kilkaset wpisów to 10–30 minut.
+   Kończy, gdy na dole strony przez kilka rund nie pojawi się nic nowego.
+   Możesz przerwać przyciskiem **Zatrzymaj i zapisz** i zachować to, co zebrała.
+   Tempo zmienisz w obiekcie `PACE` w `chrome-extension/extractor.js`.
+   Zapisuje tylko Twoje własne wpisy, od najstarszego. Pomija zwykłe reposty,
+   reposty z Twoim komentarzem, komentarze i polubienia. Reposty z komentarzem
+   włączysz, ustawiając `keepQuotes: true` w `PACE`.
 5. Przeglądarka pobierze `linkedin-posts.json` (dla skryptu) i
    `linkedin-posts.md` (wszystko w jednym pliku, do szybkiego przejrzenia).
 6. Zamień JSON na pliki wpisów:
@@ -92,8 +98,17 @@ nie kopiuj plików z numerami, które już istnieją.
   zamienia oba na `#AI`.
 - **Powtórzenia.** Ten sam wpis z dwóch źródeł ma różne linki, więc skrypt
   porównuje pierwsze słowa (bez polskich znaków i hashtagów) i zostawia dłuższą wersję.
-- **Gdy wtyczka zwróci 0 wpisów**, LinkedIn zapewne zmienił HTML. Selektory są
-  w jednym miejscu, w obiekcie `SEL` na górze `chrome-extension/extractor.js`.
+- **Jak wtyczka rozpoznaje Twoje wpisy.** Od 2025 roku LinkedIn ma na stronie
+  aktywności losowe nazwy klas i nie oznacza wpisów atrybutem `data-urn`.
+  Każdy wpis, którego jesteś autorem, ma jednak link „Wyświetl statystyki”
+  z identyfikatorem w adresie (`/analytics/post-summary/urn:li:activity:…/`).
+  Cudze wpisy i zwykłe reposty go nie mają, więc ten link jest jednocześnie
+  wyszukiwarką i filtrem „tylko moje”. Kartą wpisu jest największy element,
+  który zawiera dokładnie jeden taki link. Starszy układ strony (z `data-urn`)
+  też jest obsługiwany.
+- **Gdy wtyczka zwróci 0 wpisów**, zapisze dodatkowo `linkedin-debug.json`:
+  same liczniki elementów strony, bez treści wpisów. Na jego podstawie łatwo
+  poprawić selektory w obiekcie `SEL` na górze `chrome-extension/extractor.js`.
 
 ## Testy
 
@@ -103,5 +118,5 @@ python -m unittest discover linkedin-export/tests
 
 Testy używają przykładowych danych z `tests/fixtures/` (wymyślone wpisy, poza
 jednym fragmentem wpisu 32 do sprawdzenia porównania z blogiem).
-`tests/fixtures/activity.html` to uproszczona kopia strony aktywności, na
-której można sprawdzić wtyczkę w przeglądarce.
+`tests/fixtures/activity.html` i `activity-new.html` to uproszczone kopie
+strony aktywności (stary i nowy układ), na których można sprawdzić wtyczkę.
