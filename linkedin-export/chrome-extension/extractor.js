@@ -222,6 +222,22 @@
       .join("\n");
   }
 
+  /** The element that actually scrolls: the page itself, or (in some
+   *  layouts) a tall inner box with its own scrollbar. */
+  function findScroller() {
+    const page = document.scrollingElement || document.documentElement;
+    if (page.scrollHeight > page.clientHeight + 50) return page;
+    let best = page;
+    for (const el of document.querySelectorAll("main, div, section")) {
+      const st = getComputedStyle(el).overflowY;
+      if ((st === "auto" || st === "scroll") && el.scrollHeight > el.clientHeight + 50 &&
+          el.clientHeight > best.clientHeight * 0.5 && el.scrollHeight > (best === page ? 0 : best.scrollHeight)) {
+        best = el;
+      }
+    }
+    return best;
+  }
+
   // Pace: one screen at a time, a few seconds of "reading" between screens,
   // and a longer break now and then. Slow on purpose: a few hundred posts
   // take 10-30 minutes, about as long as scrolling through them yourself.
@@ -273,8 +289,8 @@
         if (!old || post.text.length > old.text.length) found.set(post.urn, post);
       }
 
-      const root = document.scrollingElement || document.documentElement;
-      const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 200;
+      const scroller = findScroller();
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 200;
       if (found.size > before) idle = 0;
       else if (atBottom) idle += 1;
       show(idle ? ` (koniec strony? sprawdzam ${idle}/${pace.idleAtBottom})` : "");
@@ -284,7 +300,10 @@
           [...document.querySelectorAll("button")].find((b) => LOAD_MORE_TEXT.test(b.innerText || ""));
         more?.click();
       }
-      window.scrollBy({ top: Math.round(window.innerHeight * between([0.6, 0.9])), behavior: "smooth" });
+      // The page loads older posts only when you get near its end, so scroll
+      // one screen down; at the end, also bring the last post into view.
+      scroller.scrollBy({ top: Math.round(scroller.clientHeight * between([0.6, 0.9])), behavior: "smooth" });
+      if (atBottom) cards.at(-1)?.el.scrollIntoView({ block: "end", behavior: "smooth" });
       await sleep(between(pace.perScreen));
 
       screens += 1;
