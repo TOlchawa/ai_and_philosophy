@@ -6,16 +6,18 @@
 LOG=/var/log/nginx/olchawa.net.access.log
 STATS=/var/www/olchawa-stats
 DB=/var/lib/goaccess/olchawa
-[ -s "$LOG" ] || exit 0
 # Read yesterday's rotated log too: with --restore GoAccess remembers how far it got in each
 # file, so lines are not counted twice, and the last hour before rotation is not lost.
-FILES="$LOG"
-[ -s "$LOG.1" ] && FILES="$LOG.1 $LOG"
+FILES=""
+[ -s "$LOG.1" ] && FILES="$LOG.1"
+[ -s "$LOG" ] && FILES="$FILES $LOG"
+[ -n "$FILES" ] || exit 0
+# GoAccess picks the output format from the file extension, so temp files end in .html/.json.
 # shellcheck disable=SC2086
 goaccess $FILES --log-format=COMBINED --ignore-crawlers --ignore-statics=req \
   --persist --restore --db-path="$DB" --anonymize-ip --max-items=2000 \
-  -o "$STATS/index.html.tmp" -o "$STATS/data.json.tmp" >/dev/null 2>&1 || exit 1
-mv "$STATS/index.html.tmp" "$STATS/index.html"
-mv "$STATS/data.json.tmp" "$STATS/data.json"
+  -o "$STATS/index.tmp.html" -o "$STATS/data.tmp.json" >/dev/null 2>&1 || exit 1
+mv "$STATS/index.tmp.html" "$STATS/index.html"
+mv "$STATS/data.tmp.json" "$STATS/data.json"
 python3 /usr/local/lib/olchawa-stats/posts.py "$STATS/data.json" /var/www/olchawa.net \
   > "$STATS/posts.html.tmp" && mv "$STATS/posts.html.tmp" "$STATS/posts.html"

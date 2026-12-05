@@ -68,12 +68,13 @@ table{{border-collapse:collapse;width:100%}} td,th{{padding:.3rem .5rem;border-b
 <h1>Wejścia na wpisy</h1>
 <p><small>Z logów serwera, bez botów (na ile GoAccess je rozpoznaje). Okres: {html.escape(period)}.
 Odświeżane co godzinę, ostatnio {now}. <a href="./">Pełny raport GoAccess</a></small></p>
-<table><thead><tr><th class="n">#</th><th>Wpis</th><th class="n">Unikalni</th><th class="n">Odsłony</th><th>Języki (odsłony)</th></tr></thead>
+<table><thead><tr><th class="n">#</th><th>Wpis</th><th class="n">Goście*</th><th class="n">Odsłony</th><th>Języki (odsłony)</th></tr></thead>
 <tbody>
 {chr(10).join(rows) or '<tr><td colspan="5">Jeszcze brak danych.</td></tr>'}
 </tbody></table>
-<p><small>„Unikalni” to suma dziennych unikalnych odwiedzających (IP + przeglądarka, liczone przez GoAccess
-osobno dla każdego dnia), więc ta sama osoba czytająca wpis dwa dni z rzędu liczy się dwa razy.</small></p>
+<p><small>* Suma dziennych unikalnych odwiedzających każdego adresu (IP + przeglądarka, GoAccess liczy
+osobno dla każdego dnia i każdej wersji językowej). Ta sama osoba czytająca wpis dwa dni z rzędu
+albo w dwóch językach liczy się więc dwa razy. To szacunek z góry, nie dokładna liczba osób.</small></p>
 </body></html>""")
 
 

@@ -65,8 +65,8 @@ LOG=/var/log/nginx/olchawa.net.access.log
 [ -s "\$LOG" ] || exit 0
 goaccess "\$LOG" --log-format=COMBINED --ignore-crawlers \
   --persist --restore --db-path=/var/lib/goaccess/olchawa \
-  --anonymize-ip -o $STATS/index.html.tmp >/dev/null 2>&1 \
-  && mv $STATS/index.html.tmp $STATS/index.html
+  --anonymize-ip -o $STATS/index.tmp.html >/dev/null 2>&1 \
+  && mv $STATS/index.tmp.html $STATS/index.html
 CRON
 chmod 755 /etc/cron.hourly/olchawa-stats
 

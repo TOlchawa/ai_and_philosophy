@@ -52,7 +52,7 @@ Po tym kroku możesz usunąć prywatny klucz z komputera — jest już tylko w G
 Liczone wyłącznie z logów nginx na serwerze, na stronie bloga nie ma żadnego skryptu.
 Raz, w Git Bash (pyta o hasło `sudo`, potem o nowe hasło do statystyk):
 ```bash
-scp -i ~/.ssh/memoritta_key -r deploy/server ubuntu@memoritta.com:olchawa-setup
+tar -C deploy/server -cf - . | ssh -i ~/.ssh/memoritta_key ubuntu@memoritta.com 'mkdir -p olchawa-setup && tar -C olchawa-setup -xf -'
 ssh -t -i ~/.ssh/memoritta_key ubuntu@memoritta.com 'sudo bash olchawa-setup/stats-setup.sh'
 ```
 Potem (login `stats`):
