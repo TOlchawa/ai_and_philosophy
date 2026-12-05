@@ -4,5 +4,20 @@
   <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
   {{ .Content }}
 </article>
+{{/* Older / newer post in the same language. Drafts are not built, so they are skipped.
+     "prev" is the older post, "next" the newer one (Hugo's Pages.Next/.Prev point the other way). */}}
+{{ $posts := where .Site.RegularPages "Section" .Section }}
+{{ $posts = $posts.ByDate }}
+{{ $prev := $posts.Next . }}
+{{ $next := $posts.Prev . }}
+{{ if or $prev $next }}
+<nav class="post-nav" aria-label="{{ i18n "postNav" }}">
+  {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}" rel="prev">
+    <span class="dir">← {{ i18n "prevPost" }}</span><span class="title">{{ .Title }}</span></a>
+  {{ else }}<span></span>{{ end }}
+  {{ with $next }}<a class="next" href="{{ .RelPermalink }}" rel="next">
+    <span class="dir">{{ i18n "nextPost" }} →</span><span class="title">{{ .Title }}</span></a>{{ end }}
+</nav>
+{{ end }}
 <p><a href="{{ "/blog/" | relLangURL }}">← {{ .Site.Params.readMore }}</a></p>
 {{ end }}

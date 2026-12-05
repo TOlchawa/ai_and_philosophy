@@ -1,3 +1,6 @@
 themeToDark = "Switch to dark theme"
 themeToLight = "Switch to light theme"
 languages = "Languages"
+prevPost = "Previous post"
+nextPost = "Next post"
+postNav = "Older and newer posts"

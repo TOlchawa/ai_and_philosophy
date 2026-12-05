@@ -1,3 +1,6 @@
 themeToDark = "Włącz ciemny motyw"
 themeToLight = "Włącz jasny motyw"
 languages = "Języki"
+prevPost = "Poprzedni wpis"
+nextPost = "Następny wpis"
+postNav = "Starszy i nowszy wpis"
