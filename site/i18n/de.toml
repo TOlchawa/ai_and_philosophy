@@ -1,3 +1,6 @@
 themeToDark = "Dunkles Design einschalten"
 themeToLight = "Helles Design einschalten"
 languages = "Sprachen"
+prevPost = "Vorheriger Beitrag"
+nextPost = "Nächster Beitrag"
+postNav = "Vorheriger und nächster Beitrag"

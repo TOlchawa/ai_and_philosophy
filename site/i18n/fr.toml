@@ -1,3 +1,6 @@
 themeToDark = "Passer au thème sombre"
 themeToLight = "Passer au thème clair"
 languages = "Langues"
+prevPost = "Article précédent"
+nextPost = "Article suivant"
+postNav = "Articles précédent et suivant"
