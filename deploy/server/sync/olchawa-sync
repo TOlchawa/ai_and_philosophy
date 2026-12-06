@@ -65,6 +65,7 @@ src() { git -C "$CLONE" cat-file -e "$REV:$1" 2>/dev/null && git -C "$CLONE" sho
 
 FAILED=0
 CHANGED=0
+WAITING=0   # repo nginx version failed before and is not retried
 
 # ---- nginx
 site_ok() {
@@ -85,7 +86,9 @@ apply_nginx() {
     [[ -f $rejected && $(cat "$rejected") == "$sum" ]] && echo "(this version failed before and is skipped)"
     return 0
   fi
-  [[ -f $rejected && $(cat "$rejected") == "$sum" ]] && return 0   # failed before, wait for a new version
+  if [[ -f $rejected && $(cat "$rejected") == "$sum" ]]; then   # failed before, wait for a new version
+    WAITING=1; return 0
+  fi
 
   if ! python3 "$LIB/check-nginx.py" "$new"; then
     log "nginx: repo $SHORT rejected by check-nginx.py, not applied"
@@ -145,7 +148,9 @@ apply_stats() {
 apply_nginx
 apply_stats
 
-result=ok; [[ $FAILED == 1 ]] && result=FAILED
+result=ok
+[[ $WAITING == 1 ]] && result="ok, but repo nginx config was rejected earlier (see log)"
+[[ $FAILED == 1 ]] && result=FAILED
 [[ $CHECK == 1 ]] || echo "$(date '+%F %T') $REV $result" >"$STATE/last-run"
 if [[ $CHECK == 1 ]]; then
   echo "== repo main: $SHORT. Last run: $(cat "$STATE/last-run" 2>/dev/null || echo never)"
