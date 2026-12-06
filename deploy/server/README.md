@@ -2,6 +2,9 @@
 
 Wszystko poniżej robi się **raz**. Potem publikacja = `git push` do `main`.
 
+Zmiany konfiguracji serwera (nginx, statystyki) po instalacji wdraża sam serwer:
+zobacz [sync/README.md](sync/README.md).
+
 ## 1. Podejrzyj serwer (nic nie zmienia)
 ```bash
 scp -r deploy/server ubuntu@memoritta.com:olchawa-setup
