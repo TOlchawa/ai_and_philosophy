@@ -16,6 +16,8 @@ echo "== password for https://olchawa.net/stats/"
 if [[ -s "$PW" ]]; then
   echo "already set (to change it: sudo htpasswd $PW stats)"
 else
+  # htpasswd reading from a pipe or /dev/null would save an EMPTY password. Refuse.
+  [[ -t 0 ]] || { echo "no terminal: run with ssh -t so you can type the password"; exit 1; }
   echo "Choose a password (user: stats)"
   htpasswd -c "$PW" stats
   chown root:www-data "$PW" && chmod 640 "$PW"
