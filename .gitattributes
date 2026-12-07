@@ -1,0 +1,3 @@
+# Files that run or are copied on the Linux server keep LF line endings, also on Windows.
+deploy/server/** text eol=lf
+deploy/server/sync/olchawa-sync text eol=lf

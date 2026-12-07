@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+# olchawa-sync: bring the server config of olchawa.net in line with the repo (branch main).
+# Installed by install.sh as /usr/local/sbin/olchawa-sync, run by root every 10 minutes
+# from /etc/cron.d/olchawa-sync. Log: /var/log/olchawa-sync.log (only changes and errors).
+#
+#   olchawa-sync           apply what changed
+#   olchawa-sync --check   show what would change, change nothing
+#
+# Safety rules:
+# - It never runs a script from the repo as root. It only copies a fixed list of files:
+#     deploy/server/nginx-olchawa.net.conf   -> /etc/nginx/sites-available/olchawa.net
+#     deploy/server/stats/olchawa-stats.cron -> /usr/local/lib/olchawa-stats/ (run as user olchawa-stats)
+#     deploy/server/stats/posts.py           -> /usr/local/lib/olchawa-stats/
+# - nginx config: check-nginx.py (only olchawa.net names and paths), backup, `nginx -t`,
+#   reload, then a request to https://olchawa.net/. Any failure restores the backup.
+#   A rejected version is remembered and not retried until the file changes again.
+# - This script itself is not updated from the repo. To update it, run install.sh again.
+# - Touches nothing of other sites on this server.
+set -Eeuo pipefail
+umask 022
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+REPO_URL=https://github.com/TOlchawa/ai_and_philosophy.git
+BRANCH=main
+LIB=/usr/local/lib/olchawa-sync
+STATE=/var/lib/olchawa-sync
+CLONE=$STATE/repo
+BACKUPS=$STATE/backups
+LOG=/var/log/olchawa-sync.log
+NGINX_CONF=/etc/nginx/sites-available/olchawa.net
+STATS_LIB=/usr/local/lib/olchawa-stats
+STATS_USER=olchawa-stats
+STATS_DIRS="/var/www/olchawa-stats /var/lib/goaccess/olchawa"
+
+CHECK=0
+case "${1:-}" in
+  "") ;;
+  --check) CHECK=1 ;;
+  *) echo "usage: olchawa-sync [--check]"; exit 2 ;;
+esac
+[[ $EUID -eq 0 ]] || { echo "run as root (sudo)"; exit 1; }
+
+# From cron: all output goes to the log file. Interactive or --check: to the screen.
+if [[ $CHECK == 0 && ! -t 1 ]]; then exec >>"$LOG" 2>&1; fi
+log() { echo "$(date '+%F %T') $*"; }
+trap 'log "ERROR: line $LINENO failed (exit $?)"' ERR
+
+exec 9>/run/olchawa-sync.lock
+flock -n 9 || { [[ $CHECK == 1 ]] && echo "another run is in progress"; exit 0; }
+
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+install -d -m 700 "$STATE" "$BACKUPS"
+
+# ---- fetch main (public repo, read only; no checkout, files are read with git show)
+if [[ ! -d $CLONE/.git ]]; then
+  rm -rf "$CLONE"
+  timeout 120 git clone -q --depth 1 --no-checkout --branch "$BRANCH" "$REPO_URL" "$CLONE"
+fi
+timeout 120 git -C "$CLONE" fetch -q --depth 1 origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+REV=$(git -C "$CLONE" rev-parse "refs/remotes/origin/$BRANCH")
+SHORT=${REV:0:7}
+# src PATH OUT: write the repo file at REV to OUT; fails if it does not exist.
+src() { git -C "$CLONE" cat-file -e "$REV:$1" 2>/dev/null && git -C "$CLONE" show "$REV:$1" >"$2"; }
+
+FAILED=0
+CHANGED=0
+WAITING=0   # repo nginx version failed before and is not retried
+
+# ---- nginx
+site_ok() {
+  curl -fsS -o /dev/null --max-time 10 --resolve olchawa.net:443:127.0.0.1 https://olchawa.net/
+}
+
+apply_nginx() {
+  local new=$TMP/nginx.conf rejected=$STATE/nginx.rejected
+  src deploy/server/nginx-olchawa.net.conf "$new" || { log "nginx: file not in repo, skipped"; return 0; }
+  [[ -f $NGINX_CONF ]] || { log "nginx: $NGINX_CONF missing, run setup.sh first"; FAILED=1; return 0; }
+  cmp -s "$new" "$NGINX_CONF" && return 0
+
+  local sum; sum=$(sha256sum <"$new" | cut -d' ' -f1)
+  if [[ $CHECK == 1 ]]; then
+    echo "== nginx: would change $NGINX_CONF (repo $SHORT):"
+    diff -u "$NGINX_CONF" "$new" || true
+    python3 "$LIB/check-nginx.py" "$new" && echo "check-nginx: ok" || echo "check-nginx: REJECTED, would not apply"
+    [[ -f $rejected && $(cat "$rejected") == "$sum" ]] && echo "(this version failed before and is skipped)"
+    return 0
+  fi
+  if [[ -f $rejected && $(cat "$rejected") == "$sum" ]]; then   # failed before, wait for a new version
+    WAITING=1; return 0
+  fi
+
+  if ! python3 "$LIB/check-nginx.py" "$new"; then
+    log "nginx: repo $SHORT rejected by check-nginx.py, not applied"
+    echo "$sum" >"$rejected"; FAILED=1; return 0
+  fi
+  local bak; bak=$BACKUPS/olchawa.net.$(date +%Y%m%d-%H%M%S)
+  cp -p "$NGINX_CONF" "$bak"
+  install -m 644 "$new" "$NGINX_CONF"
+  local out
+  if out=$(nginx -t 2>&1) && systemctl reload nginx && sleep 2 && site_ok; then
+    log "nginx: updated to repo $SHORT (backup $bak)"
+    rm -f "$rejected"; CHANGED=1
+  else
+    log "nginx: repo $SHORT FAILED, restoring backup. nginx -t said: $out"
+    cp -p "$bak" "$NGINX_CONF"
+    nginx -t >/dev/null 2>&1 && systemctl reload nginx || log "nginx: CHECK BY HAND, restore did not test clean"
+    echo "$sum" >"$rejected"; FAILED=1
+  fi
+  ls -1t "$BACKUPS"/olchawa.net.* 2>/dev/null | tail -n +21 | xargs -r rm -f   # keep 20
+}
+
+# ---- hourly visit stats (from PR "Licznik wejść"), run as a user without root
+apply_stats() {
+  src deploy/server/stats/olchawa-stats.cron "$TMP/stats.sh" || return 0   # not in repo yet
+  src deploy/server/stats/posts.py "$TMP/posts.py" || return 0
+  printf '%s\n' "# Installed by olchawa-sync. Hourly visit stats for olchawa.net, not as root." \
+    "17 * * * * $STATS_USER $STATS_LIB/olchawa-stats.sh >/dev/null 2>&1" >"$TMP/cron"
+
+  local todo=()
+  cmp -s "$TMP/stats.sh" "$STATS_LIB/olchawa-stats.sh" || todo+=("$STATS_LIB/olchawa-stats.sh")
+  cmp -s "$TMP/posts.py" "$STATS_LIB/posts.py" || todo+=("$STATS_LIB/posts.py")
+  cmp -s "$TMP/cron" /etc/cron.d/olchawa-stats || todo+=(/etc/cron.d/olchawa-stats)
+  [[ -e /etc/cron.hourly/olchawa-stats ]] && todo+=("remove old root job /etc/cron.hourly/olchawa-stats")
+  local d
+  for d in $STATS_DIRS; do
+    [[ -d $d && -z $(find "$d" ! -user "$STATS_USER" -print -quit) ]] || todo+=("owner of $d")
+  done
+  [[ ${#todo[@]} -eq 0 ]] && return 0
+  if [[ $CHECK == 1 ]]; then
+    echo "== stats: would update (repo $SHORT): ${todo[*]}"; return 0
+  fi
+  id "$STATS_USER" >/dev/null 2>&1 || { log "stats: user $STATS_USER missing, run install.sh"; FAILED=1; return 0; }
+
+  install -d -m 755 "$STATS_LIB"
+  install -m 755 "$TMP/stats.sh" "$STATS_LIB/olchawa-stats.sh"
+  install -m 644 "$TMP/posts.py" "$STATS_LIB/posts.py"
+  for d in $STATS_DIRS; do
+    install -d -m 755 -o "$STATS_USER" -g "$STATS_USER" "$d"
+    find "$d" ! -user "$STATS_USER" -exec chown "$STATS_USER:$STATS_USER" {} +
+  done
+  install -m 644 "$TMP/cron" /etc/cron.d/olchawa-stats
+  rm -f /etc/cron.hourly/olchawa-stats
+  log "stats: updated to repo $SHORT (${todo[*]})"
+  CHANGED=1
+}
+
+apply_nginx
+apply_stats
+
+result=ok
+[[ $WAITING == 1 ]] && result="ok, but repo nginx config was rejected earlier (see log)"
+[[ $FAILED == 1 ]] && result=FAILED
+[[ $CHECK == 1 ]] || echo "$(date '+%F %T') $REV $result" >"$STATE/last-run"
+if [[ $CHECK == 1 ]]; then
+  echo "== repo main: $SHORT. Last run: $(cat "$STATE/last-run" 2>/dev/null || echo never)"
+  site_ok && echo "== https://olchawa.net/ answers from this server: ok" \
+    || echo "== https://olchawa.net/ does NOT answer on 127.0.0.1: nginx changes would always roll back"
+  [[ $CHANGED == 0 ]] && echo "(dry run, nothing changed)"
+fi
+exit $FAILED

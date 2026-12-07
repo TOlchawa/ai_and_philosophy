@@ -46,16 +46,19 @@ if [[ ! -f /etc/nginx/olchawa-stats.htpasswd ]]; then
   chown root:www-data /etc/nginx/olchawa-stats.htpasswd && chmod 640 /etc/nginx/olchawa-stats.htpasswd
 fi
 
-echo "== nginx"
-if [[ ! -f /etc/nginx/sites-available/olchawa.net ]]; then   # keep certbot's edits on re-run
-  install -m 644 "$HERE/nginx-olchawa.net.conf" /etc/nginx/sites-available/olchawa.net
+echo "== nginx + HTTPS (Let's Encrypt)"
+if [[ ! -f /etc/letsencrypt/live/olchawa.net/fullchain.pem ]]; then
+  # The final config needs the certificate, so first a temporary HTTP-only site for certbot.
+  echo "server { listen 80; listen [::]:80; server_name olchawa.net www.olchawa.net; root $SITE; }" \
+    > /etc/nginx/sites-available/olchawa.net
+  ln -sf /etc/nginx/sites-available/olchawa.net /etc/nginx/sites-enabled/olchawa.net
+  nginx -t && systemctl reload nginx
+  certbot certonly --nginx --non-interactive --agree-tos -m "$EMAIL" \
+    -d olchawa.net -d www.olchawa.net
 fi
+# The repo file is the whole config (HTTPS included). Later changes: olchawa-sync (sync/).
+install -m 644 "$HERE/nginx-olchawa.net.conf" /etc/nginx/sites-available/olchawa.net
 ln -sf /etc/nginx/sites-available/olchawa.net /etc/nginx/sites-enabled/olchawa.net
-nginx -t && systemctl reload nginx
-
-echo "== HTTPS (Let's Encrypt)"
-certbot --nginx --non-interactive --agree-tos -m "$EMAIL" --redirect \
-  -d olchawa.net -d www.olchawa.net
 nginx -t && systemctl reload nginx
 
 echo "== GoAccess hourly report"
