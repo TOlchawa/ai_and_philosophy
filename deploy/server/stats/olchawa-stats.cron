@@ -1,0 +1,23 @@
+#!/bin/sh
+# Hourly visit stats for olchawa.net, from nginx logs only (nothing runs on the blog pages).
+# Installed by stats-setup.sh as /etc/cron.hourly/olchawa-stats.
+#   /stats/            full GoAccess report
+#   /stats/posts.html  simple table: visits per post, all languages
+LOG=/var/log/nginx/olchawa.net.access.log
+STATS=/var/www/olchawa-stats
+DB=/var/lib/goaccess/olchawa
+# Read yesterday's rotated log too: with --restore GoAccess remembers how far it got in each
+# file, so lines are not counted twice, and the last hour before rotation is not lost.
+FILES=""
+[ -s "$LOG.1" ] && FILES="$LOG.1"
+[ -s "$LOG" ] && FILES="$FILES $LOG"
+[ -n "$FILES" ] || exit 0
+# GoAccess picks the output format from the file extension, so temp files end in .html/.json.
+# shellcheck disable=SC2086
+goaccess $FILES --log-format=COMBINED --ignore-crawlers --ignore-statics=req \
+  --persist --restore --db-path="$DB" --anonymize-ip --max-items=2000 \
+  -o "$STATS/index.tmp.html" -o "$STATS/data.tmp.json" >/dev/null 2>&1 || exit 1
+mv "$STATS/index.tmp.html" "$STATS/index.html"
+mv "$STATS/data.tmp.json" "$STATS/data.json"
+python3 /usr/local/lib/olchawa-stats/posts.py "$STATS/data.json" /var/www/olchawa.net \
+  > "$STATS/posts.html.tmp" && mv "$STATS/posts.html.tmp" "$STATS/posts.html"

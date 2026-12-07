@@ -47,3 +47,16 @@ Po tym kroku możesz usunąć prywatny klucz z komputera — jest już tylko w G
 - Konto: 2FA włączone.
 - Settings → Rules → Rulesets: `main` — blokuj force push i usuwanie.
 - Settings → Actions → General → „Require approval for all external contributors”.
+
+## Licznik wejść (statystyki z logów)
+Liczone wyłącznie z logów nginx na serwerze, na stronie bloga nie ma żadnego skryptu.
+Raz, w Git Bash (pyta o hasło `sudo`, potem o nowe hasło do statystyk):
+```bash
+tar -C deploy/server -cf - . | ssh -i ~/.ssh/memoritta_key ubuntu@memoritta.com 'mkdir -p olchawa-setup && tar -C olchawa-setup -xf -'
+ssh -t -i ~/.ssh/memoritta_key ubuntu@memoritta.com 'sudo bash olchawa-setup/stats-setup.sh'
+```
+Potem (login `stats`):
+- https://olchawa.net/stats/posts.html: tabela wejść na każdy wpis (wszystkie języki razem)
+- https://olchawa.net/stats/: pełny raport GoAccess (kraje, przeglądarki, skąd przychodzą)
+
+Odświeża się co godzinę. Zmiana hasła: `sudo htpasswd /etc/nginx/olchawa-stats.htpasswd stats`.
