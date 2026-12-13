@@ -72,3 +72,99 @@ stats:
     label: esejów na blogu
 elsewhereTitle: Poza tym
 elsewhere: Poza ekranem — filozofia, science fiction i pływanie. W sieci — [LinkedIn](https://www.linkedin.com/in/olchawatomasz/) i [GitHub](https://github.com/TOlchawa).
+
+# --- Wariant D „Specjalista”: problemy → rozwiązania → technologie, z naciskiem na AI ---
+pro:
+  eyebrow: Tomasz Olchawa · Tech Lead · architekt rozwiązań AI · Kraków
+  title: Łączę nowoczesne AI z systemami, na których działa biznes.
+  lead: Ponad 20 lat w sześciu branżach — od komunikatów Sabre i bankowości UBS po rekomendacje z LLM i agentów z MCP. Biorę problemy, które nie mieszczą się w jednej technologii, i doprowadzam je do produkcji.
+  ctaMain: Porozmawiajmy na LinkedIn
+  ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
+  ctaSecond: Czytaj, jak myślę
+  ctaSecondUrl: /pl/blog/
+  diagramTitle: system, który projektuję
+  diagram:
+    - l: Agenci i LLM
+      t: MCP · LangGraph · Claude
+    - l: Wiedza i kontekst
+      t: RAG · embeddingi · wektory
+    - l: Usługi i zdarzenia
+      t: Java · Go · API · messaging
+    - l: Chmura i dane
+      t: AWS · Kubernetes · Neo4j
+  numbers:
+    - num: "20+"
+      label: lat w produkcji
+    - num: "6"
+      label: branż
+    - num: "4"
+      label: języki programowania
+    - num: "{posts}"
+      label: esejów o AI
+  problemsKicker: Z czym przychodzą do mnie zespoły
+  problemsTitle: Problemy, które rozwiązuję
+  problems:
+    - ai: true
+      q: „Chcemy AI w produkcie, ale od czego zacząć?”
+      a: Projektuję rozwiązanie GenAI od końca do końca — wybór modelu, embeddingi, RAG, baza wektorowa, API i wdrożenie. Tak powstały rekomendacje oparte na LLM w QVC.
+      t: [RAG, embeddingi, Azure OpenAI, Spring AI]
+    - ai: true
+      q: „Demo działa, produkcja — już nie.”
+      a: Specyfikacja przed kodem, testy tego, co model naprawdę zwraca, obserwowalność i człowiek w pętli tam, gdzie błąd kosztuje.
+      t: [ewaluacja, guardrails, observability]
+    - ai: true
+      q: „Agenci mają korzystać z naszych systemów.”
+      a: Przepływy wieloagentowe z narzędziami, pamięcią i stanem; serwery MCP, które dają modelowi prawdziwy kontekst firmy — bezpiecznie.
+      t: [MCP, LangGraph, LangChain4j, agenci]
+    - ai: true
+      q: „Zespół pisze kod z AI, a jakość spada.”
+      a: Wprowadzam sposób pracy z asystentami kodu — skille, komendy, hooki, kultura code review. Robię to teraz w zespole dla klienta z branży płatności.
+      t: [Claude Code, code review, Go]
+    - q: „System ma działać w czasie rzeczywistym i w skali.”
+      a: Mikroserwisy aukcji reklam liczone w milisekundach (OpenX), globalna infrastruktura komunikatów za Sabre Web Services.
+      t: [JVM, BEAM, Kubernetes, AWS]
+    - q: „Mamy wiele systemów, które muszą się dogadać.”
+      a: Integracja oparta na komunikatach i zdarzeniach, kontrakty API, przeglądy architektury — od bankowości prywatnej po zarządzanie kluczami.
+      t: [event-driven, API, Java]
+  stackKicker: Szeroko, ale z punktem ciężkości
+  stackTitle: Technologie
+  stack:
+    - g: AI i LLM
+      ai: true
+      items: [Claude Code, MCP, LangGraph, LangChain4j, Spring AI, Azure OpenAI, RAG, embeddingi, wyszukiwanie wektorowe, agenci]
+    - g: Języki
+      items: [Java, Go, Python, TypeScript]
+    - g: Architektura
+      items: [mikroserwisy, event-driven, messaging, kontrakty API]
+    - g: Chmura i dane
+      items: [AWS, Kubernetes, Neo4j]
+  industriesKicker: Doświadczenie
+  industriesTitle: Sześć branż, jedna zasada — działa w produkcji
+  industries:
+    - b: Płatności
+      o: Visa (przez Infosys)
+    - b: E-commerce
+      o: QVC · 4 rynki
+    - b: Reklama RTB
+      o: OpenX
+    - b: Bezpieczeństwo
+      o: ASSA ABLOY
+    - b: Bankowość
+      o: UBS (przez Luxoft)
+    - b: Turystyka
+      o: Sabre · 10 lat
+  labKicker: Poza godzinami pracy
+  labTitle: Laboratorium
+  lab:
+    - t: memoritta.com
+      u: https://memoritta.com/
+      d: Moja platforma do opowieści wieloagentowych — niezależni agenci grają postacie z własną pamięcią i celami.
+    - t: Kapitanat
+      u: https://memoritta.com/gry/kapitanat/
+      d: Gra na tej platformie — historia, której nikt nie napisał do końca. Zapraszam do gry.
+    - t: Blog · {posts} esejów
+      u: /pl/blog/
+      d: Co AI zmienia w pracy inżyniera i dlaczego przy tym ciągle wraca filozofia. Po polsku, angielsku, francusku i niemiecku.
+  pathTitle: Droga w skrócie
+  endTitle: Masz problem, który nie mieści się w jednej technologii?
+  endText: Napisz do mnie na LinkedIn albo zajrzyj na GitHub.

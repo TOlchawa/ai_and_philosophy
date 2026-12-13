@@ -31,7 +31,7 @@ Blok `[languages.xx]` w `site/hugo.toml` + kod `xx` w `LANGS` i w wyrażeniach w
 ## Strona startowa (o mnie)
 Treść zmieniasz w `site/data/about/en.yaml`, `pl.yaml`, `fr.yaml`, `de.yaml` (te same klucze w każdym).
 Akapity to Markdown, więc link wstawiasz w zdaniu: `[na blogu](/pl/blog/)`. `{posts}` zamienia się w liczbę wpisów.
-Wygląd wybiera `homeVariant` w `site/hugo.toml`: `a` (Esej), `b` (Bento), `c` (Scena).
+Wygląd wybiera `homeVariant` w `site/hugo.toml`: `a` (Esej), `b` (Bento), `c` (Scena), `d` (Specjalista: problemy, technologie, nacisk na AI; treść w bloku `pro` w `data/about/*.yaml`).
 Podgląd innego wariantu bez zmiany pliku: `HUGO_PARAMS_HOMEVARIANT=b hugo server`.
 
 ## Podgląd lokalnie

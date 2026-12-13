@@ -72,3 +72,99 @@ stats:
     label: essais sur le blog
 elsewhereTitle: Ailleurs
 elsewhere: Hors écran — philosophie, science-fiction et natation. En ligne — [LinkedIn](https://www.linkedin.com/in/olchawatomasz/) et [GitHub](https://github.com/TOlchawa).
+
+# --- Variant D "Specialist" (see pl.yaml) ---
+pro:
+  eyebrow: "Tomasz Olchawa · Tech Lead · architecte de solutions IA · Cracovie"
+  title: "Je relie l'IA moderne aux systèmes qui font tourner les entreprises."
+  lead: "Plus de 20 ans dans six secteurs — de la messagerie de Sabre et la banque UBS aux recommandations par LLM et aux agents MCP. Je prends les problèmes qui ne tiennent pas dans une seule technologie et je les mène jusqu'en production."
+  ctaMain: "Parlons-en sur LinkedIn"
+  ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
+  ctaSecond: "Lire comment je pense"
+  ctaSecondUrl: /fr/blog/
+  diagramTitle: "un système que je conçois"
+  diagram:
+    - l: "Agents et LLM"
+      t: "MCP · LangGraph · Claude"
+    - l: "Savoir et contexte"
+      t: "RAG · embeddings · vecteurs"
+    - l: "Services et événements"
+      t: "Java · Go · API · messaging"
+    - l: "Cloud et données"
+      t: "AWS · Kubernetes · Neo4j"
+  numbers:
+    - num: "20+"
+      label: "ans en production"
+    - num: "6"
+      label: "secteurs"
+    - num: "4"
+      label: "langages de programmation"
+    - num: "{posts}"
+      label: "essais sur l'IA"
+  problemsKicker: "Ce que les équipes viennent me demander"
+  problemsTitle: "Les problèmes que je résous"
+  problems:
+    - ai: true
+      q: "« Nous voulons de l'IA dans le produit — par où commencer ? »"
+      a: "Je conçois la solution GenAI de bout en bout — choix du modèle, embeddings, RAG, base vectorielle, API et déploiement. C'est ainsi que sont nées les recommandations par LLM chez QVC."
+      t: ["RAG", "embeddings", "Azure OpenAI", "Spring AI"]
+    - ai: true
+      q: "« La démo marche, la production non. »"
+      a: "La spécification avant le code, des tests de ce que le modèle renvoie vraiment, l'observabilité, et un humain dans la boucle là où l'erreur coûte cher."
+      t: ["évaluation", "guardrails", "observabilité"]
+    - ai: true
+      q: "« Les agents doivent utiliser nos systèmes. »"
+      a: "Des flux multi-agents avec outils, mémoire et état ; des serveurs MCP qui donnent au modèle le vrai contexte de l'entreprise — en sécurité."
+      t: ["MCP", "LangGraph", "LangChain4j", "agents"]
+    - ai: true
+      q: "« L'équipe code avec l'IA et la qualité baisse. »"
+      a: "J'installe une façon de travailler avec les assistants de code — skills, commandes, hooks, culture de la revue de code. Je le fais en ce moment pour un client du paiement."
+      t: ["Claude Code", "revue de code", "Go"]
+    - q: "« Il faut que ça tourne en temps réel, à grande échelle. »"
+      a: "Des microservices d'enchères publicitaires mesurés en millisecondes (OpenX), l'infrastructure mondiale de messagerie derrière Sabre Web Services."
+      t: ["JVM", "BEAM", "Kubernetes", "AWS"]
+    - q: "« Nous avons beaucoup de systèmes qui doivent se parler. »"
+      a: "Intégration par messages et événements, contrats d'API, revues d'architecture — de la banque privée à la gestion de clés intelligentes."
+      t: ["event-driven", "API", "Java"]
+  stackKicker: "Large, avec un centre de gravité"
+  stackTitle: "Technologies"
+  stack:
+    - g: "IA et LLM"
+      ai: true
+      items: ["Claude Code", "MCP", "LangGraph", "LangChain4j", "Spring AI", "Azure OpenAI", "RAG", "embeddings", "recherche vectorielle", "agents"]
+    - g: "Langages"
+      items: ["Java", "Go", "Python", "TypeScript"]
+    - g: "Architecture"
+      items: ["microservices", "event-driven", "messaging", "contrats d'API"]
+    - g: "Cloud et données"
+      items: ["AWS", "Kubernetes", "Neo4j"]
+  industriesKicker: "Expérience"
+  industriesTitle: "Six secteurs, une règle — ça marche en production"
+  industries:
+    - b: "Paiements"
+      o: "Visa (via Infosys)"
+    - b: "E-commerce"
+      o: "QVC · 4 marchés"
+    - b: "Publicité en temps réel"
+      o: "OpenX"
+    - b: "Sécurité"
+      o: "ASSA ABLOY"
+    - b: "Banque"
+      o: "UBS (via Luxoft)"
+    - b: "Voyage"
+      o: "Sabre · 10 ans"
+  labKicker: "En dehors du travail"
+  labTitle: "Laboratoire"
+  lab:
+    - t: "memoritta.com"
+      u: https://memoritta.com/
+      d: "Ma plateforme de récits multi-agents — des agents indépendants jouent des personnages avec leur propre mémoire et leurs buts."
+    - t: "Kapitanat"
+      u: https://memoritta.com/gry/kapitanat/
+      d: "Un jeu sur cette plateforme — une histoire que personne n'a écrite jusqu'au bout. Venez jouer."
+    - t: "Blog · {posts} essais"
+      u: /fr/blog/
+      d: "Ce que l'IA change dans le travail d'ingénieur, et pourquoi la philosophie revient sans cesse. En français, anglais, polonais et allemand."
+  pathTitle: "Le parcours en bref"
+  endTitle: "Un problème qui ne tient pas dans une seule technologie ?"
+  endText: "Écrivez-moi sur LinkedIn ou jetez un œil à GitHub."

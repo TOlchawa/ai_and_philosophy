@@ -73,3 +73,99 @@ stats:
     label: essays on the blog
 elsewhereTitle: Elsewhere
 elsewhere: Off screen — philosophy, science fiction and swimming. Online — [LinkedIn](https://www.linkedin.com/in/olchawatomasz/) and [GitHub](https://github.com/TOlchawa).
+
+# --- Variant D "Specialist" (see pl.yaml) ---
+pro:
+  eyebrow: "Tomasz Olchawa · Tech Lead · AI solution architect · Kraków"
+  title: "I connect modern AI with the systems businesses run on."
+  lead: "20+ years across six industries — from Sabre messaging and UBS banking to LLM-based recommendations and MCP agents. I take problems that don't fit into one technology and get them to production."
+  ctaMain: "Let's talk on LinkedIn"
+  ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
+  ctaSecond: "Read how I think"
+  ctaSecondUrl: /blog/
+  diagramTitle: "a system I design"
+  diagram:
+    - l: "Agents & LLMs"
+      t: "MCP · LangGraph · Claude"
+    - l: "Knowledge & context"
+      t: "RAG · embeddings · vectors"
+    - l: "Services & events"
+      t: "Java · Go · API · messaging"
+    - l: "Cloud & data"
+      t: "AWS · Kubernetes · Neo4j"
+  numbers:
+    - num: "20+"
+      label: "years in production"
+    - num: "6"
+      label: "industries"
+    - num: "4"
+      label: "programming languages"
+    - num: "{posts}"
+      label: "essays on AI"
+  problemsKicker: "What teams come to me with"
+  problemsTitle: "Problems I solve"
+  problems:
+    - ai: true
+      q: "“We want AI in the product — where do we start?”"
+      a: "I design the GenAI solution end to end — model choice, embeddings, RAG, vector store, API and deployment. That is how the LLM-based recommendations at QVC were built."
+      t: ["RAG", "embeddings", "Azure OpenAI", "Spring AI"]
+    - ai: true
+      q: "“The demo works. Production doesn't.”"
+      a: "Spec before code, tests of what the model actually returns, observability, and a human in the loop wherever a mistake is costly."
+      t: ["evaluation", "guardrails", "observability"]
+    - ai: true
+      q: "“Agents need to use our systems.”"
+      a: "Multi-agent flows with tools, memory and state; MCP servers that give the model real company context — safely."
+      t: ["MCP", "LangGraph", "LangChain4j", "agents"]
+    - ai: true
+      q: "“The team codes with AI and quality is dropping.”"
+      a: "I set up a way of working with coding assistants — skills, commands, hooks, a code-review culture. I'm doing this now in a team for a payments client."
+      t: ["Claude Code", "code review", "Go"]
+    - q: "“It has to run in real time, at scale.”"
+      a: "Ad-auction microservices measured in milliseconds (OpenX), global messaging infrastructure behind Sabre Web Services."
+      t: ["JVM", "BEAM", "Kubernetes", "AWS"]
+    - q: "“We have many systems that must talk to each other.”"
+      a: "Message- and event-based integration, API contracts, architecture reviews — from private banking to smart-key management."
+      t: ["event-driven", "API", "Java"]
+  stackKicker: "Broad, with a centre of gravity"
+  stackTitle: "Technologies"
+  stack:
+    - g: "AI & LLMs"
+      ai: true
+      items: ["Claude Code", "MCP", "LangGraph", "LangChain4j", "Spring AI", "Azure OpenAI", "RAG", "embeddings", "vector search", "agents"]
+    - g: "Languages"
+      items: ["Java", "Go", "Python", "TypeScript"]
+    - g: "Architecture"
+      items: ["microservices", "event-driven", "messaging", "API contracts"]
+    - g: "Cloud & data"
+      items: ["AWS", "Kubernetes", "Neo4j"]
+  industriesKicker: "Experience"
+  industriesTitle: "Six industries, one rule — it works in production"
+  industries:
+    - b: "Payments"
+      o: "Visa (via Infosys)"
+    - b: "E-commerce"
+      o: "QVC · 4 markets"
+    - b: "Real-time ads"
+      o: "OpenX"
+    - b: "Security"
+      o: "ASSA ABLOY"
+    - b: "Banking"
+      o: "UBS (via Luxoft)"
+    - b: "Travel"
+      o: "Sabre · 10 years"
+  labKicker: "After hours"
+  labTitle: "Lab"
+  lab:
+    - t: "memoritta.com"
+      u: https://memoritta.com/
+      d: "My multi-agent storytelling platform — independent agents play characters with their own memory and goals."
+    - t: "Kapitanat"
+      u: https://memoritta.com/gry/kapitanat/
+      d: "A game on that platform — a story nobody has fully written. Come and play."
+    - t: "Blog · {posts} essays"
+      u: /blog/
+      d: "What AI changes in an engineer's work, and why philosophy keeps coming back. In English, Polish, French and German."
+  pathTitle: "The path, briefly"
+  endTitle: "Got a problem that doesn't fit into one technology?"
+  endText: "Message me on LinkedIn or have a look at GitHub."
