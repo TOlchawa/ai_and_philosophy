@@ -1,0 +1,51 @@
+{{/* Variant C, "Stage": a full-width hero, then sections that open up as you scroll. */}}
+{{ $d := .d }}{{ $n := .n }}
+<div class="c">
+  <section class="c-hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="c-kicker">{{ $d.role }} · {{ $d.place }}</p>
+      <h1><span>{{ $d.hello }}</span></h1>
+      <p class="c-lead">{{ $d.lead }}</p>
+      <p class="c-now"><span class="dot" aria-hidden="true"></span><b>{{ $d.nowLabel }}</b> {{ $d.now }}</p>
+    </div>
+  </section>
+
+  <section class="wrap c-about">
+    <h2>{{ $d.aboutTitle }}</h2>
+    <div>{{ range $d.story }}<p>{{ partial "md.html" (dict "s" . "n" $n) }}</p>{{ end }}</div>
+  </section>
+
+  <section class="wrap c-stats">
+    {{ range $d.stats }}<p><b>{{ replace .num "{posts}" $n }}</b><span>{{ .label }}</span></p>{{ end }}
+  </section>
+
+  <section class="wrap c-duo">
+    <article class="panel write">
+      <h2>{{ $d.writing.title }}</h2>
+      <p>{{ partial "md.html" (dict "s" $d.writing.text "n" $n) }}</p>
+      {{ partial "latest.html" .latest }}
+    </article>
+    <article class="panel play">
+      <h2>{{ $d.play.title }}</h2>
+      <p>{{ partial "md.html" (dict "s" $d.play.text "n" $n) }}</p>
+      <svg class="waves" viewBox="0 0 300 80" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M0 50 Q25 30 50 50 T100 50 T150 50 T200 50 T250 50 T300 50"/>
+        <path d="M0 65 Q25 45 50 65 T100 65 T150 65 T200 65 T250 65 T300 65"/>
+      </svg>
+    </article>
+  </section>
+
+  <section class="wrap">
+    <h2>{{ $d.focusTitle }}</h2>
+    <ol class="c-focus">{{ range $i, $f := $d.focus }}<li><span class="num">0{{ add $i 1 }}</span><b>{{ $f.t }}</b><p>{{ $f.d }}</p></li>{{ end }}</ol>
+    <ul class="chips">{{ range $d.skills }}<li>{{ . }}</li>{{ end }}</ul>
+  </section>
+
+  <section class="wrap">
+    <h2>{{ $d.pathTitle }}</h2>
+    <ol class="c-path">{{ range $d.path }}<li><span class="y">{{ .years }}</span><b>{{ .r }}</b> <span class="o">{{ .o }}</span><p>{{ .d }}</p></li>{{ end }}</ol>
+  </section>
+
+  <footer class="wrap c-foot"><p>{{ partial "md.html" (dict "s" $d.elsewhere "n" $n) }}</p></footer>
+</div>

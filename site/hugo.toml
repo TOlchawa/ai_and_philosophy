@@ -5,6 +5,10 @@ defaultContentLanguageInSubdir = false
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
+[params]
+  # Look of the start page: "a" (Essay), "b" (Bento) or "c" (Stage). Text is in data/about/.
+  homeVariant = "a"
+
 [languages.en]
   languageName = "English"
   weight = 1

@@ -1,0 +1,74 @@
+# Texte de la page d'accueil (olchawa.net/fr/) en français. Mêmes clés que en.yaml.
+name: Tomasz Olchawa
+role: Tech Lead · architecture de solutions GenAI
+place: Cracovie, Pologne
+hello: Bonjour, je suis Tomasz.
+lead: Je conçois et je construis des systèmes d'IA qui doivent encore fonctionner le lundi matin, pas seulement pendant la démo.
+now: Lead Software Engineer chez Infosys, pour un client mondial du paiement · Go sur AWS
+nowLabel: En ce moment
+aboutTitle: À propos
+story:
+  - Depuis vingt ans, je construis des logiciels sur lesquels tournent de vraies entreprises — la messagerie du voyage chez Sabre, la banque privée pour UBS, les enchères publicitaires en temps réel chez OpenX, le e-commerce sur quatre marchés chez QVC. Aujourd'hui, je dirige une équipe d'ingénieurs pour un client mondial du paiement, et j'écris toujours le code moi-même.
+  - Depuis l'arrivée des modèles de langage, l'essentiel de mon travail se situe là où ils rencontrent les systèmes d'entreprise — recommandations fondées sur les embeddings et le RAG, agents dotés d'outils et de mémoire, serveurs MCP qui donnent au modèle un vrai contexte. Ce qui m'importe le plus, c'est la partie la moins spectaculaire — une spécification avant le code, la discipline de la revue, et la vérification de ce que le modèle a réellement produit.
+  - Je réfléchis à voix haute [sur mon blog](/fr/blog/) — {posts} courts essais sur ce que l'IA change dans le métier d'ingénieur, et sur la raison pour laquelle la philosophie revient sans cesse.
+  - Et quand je veux voir des agents improviser au lieu de suivre une spécification, je leur construis des mondes. [memoritta.com](https://memoritta.com/) est ma plateforme de récits multi-agents, où des agents indépendants jouent des personnages dotés de leur propre mémoire — et [Kapitanat](https://memoritta.com/gry/kapitanat/) est le jeu que j'y construis. Venez jouer.
+writing:
+  title: J'écris
+  text: De nouveaux essais toutes les une ou deux semaines, en français, anglais, polonais et allemand. [Lire le blog](/fr/blog/) ou [le suivre par RSS](/fr/blog/index.xml).
+  latest: Derniers articles
+play:
+  title: Je joue
+  text: "[Kapitanat](https://memoritta.com/gry/kapitanat/), c'est là que mes expériences avec les agents deviennent un jeu — des personnages dotés de mémoire et de leurs propres objectifs, une histoire que personne n'a entièrement écrite."
+focusTitle: Ce que je fais
+focus:
+  - t: Architecture GenAI
+    d: Conception de bout en bout — choix du modèle, embeddings, RAG, bases vectorielles, API et déploiement.
+  - t: IA agentique
+    d: Flux multi-agents avec outils, mémoire, état, orchestration et humain dans la boucle.
+  - t: MCP et extensibilité
+    d: Serveurs et clients MCP, outils et ressources sur mesure, skills, commandes et hooks d'agents.
+  - t: Systèmes d'entreprise
+    d: Systèmes distribués, intégration événementielle, contrats d'API et revues d'architecture.
+  - t: Leadership technique
+    d: Direction technique, mentorat, culture de la revue de code et responsabilité de la production.
+skillsTitle: Mes outils
+skills: [Java, Go, Python, TypeScript, Spring AI, LangChain4j, LangGraph, MCP, Claude Code, Azure OpenAI, AWS, Kubernetes, Neo4j, recherche vectorielle]
+pathTitle: Le parcours
+path:
+  - years: 2026 – aujourd'hui
+    r: Lead Software Engineer
+    o: Infosys · client Visa
+    d: Service en Go sur AWS ; la pratique de l'équipe pour le développement assisté par l'IA.
+  - years: 2021 – 2026
+    r: Senior Software Engineer
+    o: QVC
+    d: Recommandations fondées sur les LLM, les embeddings et le RAG ; e-commerce pour les États-Unis, le Japon, l'Allemagne et le Royaume-Uni.
+  - years: 2020 – 2021
+    r: Senior Software Engineer
+    o: OpenX
+    d: Microservices d'enchères publicitaires en temps réel sur la JVM et BEAM.
+  - years: 2018 – 2020
+    r: Software Developer
+    o: ASSA ABLOY
+    d: Gestion de clés intelligentes CLIQ.
+  - years: 2016 – 2018
+    r: Senior Software Developer
+    o: Luxoft · client UBS
+    d: Intégration par messages entre les systèmes de banque privée.
+  - years: 2006 – 2016
+    r: Lead Software Developer
+    o: Sabre
+    d: La messagerie mondiale derrière Sabre Web Services ; j'ai dirigé l'équipe qui l'a construite.
+  - years: avant
+    r: Développeur, chef de projet
+    o: Parasoft, Comarch
+    d: Master d'informatique, Université Jagellonne — un algorithme évolutionnaire de fusion de graphes.
+stats:
+  - num: "20+"
+    label: ans à construire des logiciels
+  - num: "5"
+    label: secteurs
+  - num: "{posts}"
+    label: essais sur le blog
+elsewhereTitle: Ailleurs
+elsewhere: Hors écran — philosophie, science-fiction et natation. En ligne — [LinkedIn](https://www.linkedin.com/in/olchawatomasz/) et [GitHub](https://github.com/TOlchawa).

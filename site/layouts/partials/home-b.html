@@ -1,0 +1,57 @@
+{{/* Variant B, "Bento": a grid of tiles, one subject per tile. */}}
+{{ $d := .d }}{{ $n := .n }}
+<div class="b">
+  <section class="tile b-hero">
+    <div class="mono" aria-hidden="true">TO</div>
+    <h1>{{ $d.hello }}</h1>
+    <p class="b-lead">{{ $d.lead }}</p>
+    <p class="b-tags"><span>{{ $d.role }}</span><span>{{ $d.place }}</span></p>
+  </section>
+
+  <section class="tile b-now">
+    <p class="label"><span class="dot" aria-hidden="true"></span>{{ $d.nowLabel }}</p>
+    <p>{{ $d.now }}</p>
+  </section>
+
+  <section class="tile b-stats">
+    {{ range $d.stats }}<p><b>{{ replace .num "{posts}" $n }}</b><span>{{ .label }}</span></p>{{ end }}
+  </section>
+
+  <section class="tile b-story">
+    <p class="label">{{ $d.aboutTitle }}</p>
+    {{ range $d.story }}<p>{{ partial "md.html" (dict "s" . "n" $n) }}</p>{{ end }}
+  </section>
+
+  <section class="tile b-write">
+    <p class="label">{{ $d.writing.title }}</p>
+    <p>{{ partial "md.html" (dict "s" $d.writing.text "n" $n) }}</p>
+    {{ partial "latest.html" .latest }}
+  </section>
+
+  <section class="tile b-play">
+    <svg class="compass" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="38"/>
+      <path d="M60 8v14M60 98v14M8 60h14M98 60h14"/>
+      <path class="needle" d="M60 26l9 34-9 34-9-34z"/>
+    </svg>
+    <p class="label">{{ $d.play.title }}</p>
+    <p>{{ partial "md.html" (dict "s" $d.play.text "n" $n) }}</p>
+  </section>
+
+  <section class="tile b-focus">
+    <p class="label">{{ $d.focusTitle }}</p>
+    <ul>{{ range $d.focus }}<li><b>{{ .t }}</b><span>{{ .d }}</span></li>{{ end }}</ul>
+  </section>
+
+  <section class="tile b-path">
+    <p class="label">{{ $d.pathTitle }}</p>
+    <ol>{{ range $d.path }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span></li>{{ end }}</ol>
+  </section>
+
+  <section class="tile b-skills">
+    <p class="label">{{ $d.skillsTitle }}</p>
+    <ul class="chips">{{ range $d.skills }}<li>{{ . }}</li>{{ end }}</ul>
+  </section>
+
+  <footer class="tile b-foot"><p>{{ partial "md.html" (dict "s" $d.elsewhere "n" $n) }}</p></footer>
+</div>

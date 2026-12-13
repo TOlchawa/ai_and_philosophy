@@ -1,0 +1,75 @@
+# Text of the start page (olchawa.net/) in English. Same keys in pl/fr/de.yaml.
+# Paragraphs are Markdown: links go inline. {posts} becomes the number of blog posts.
+name: Tomasz Olchawa
+role: Tech Lead · GenAI solution architecture
+place: Kraków, Poland
+hello: Hi, I'm Tomasz.
+lead: I design and build AI systems that still have to work on Monday morning, not only in the demo.
+now: Lead Software Engineer at Infosys, for a global payments client · Go on AWS
+nowLabel: Now
+aboutTitle: About
+story:
+  - For twenty years I have built software that real businesses run on — travel messaging at Sabre, wealth-management banking for UBS, real-time ad bidding at OpenX, e-commerce for four markets at QVC. Today I lead an engineering team for a global payments client and still write the code myself.
+  - Since language models arrived, most of my work sits where they meet enterprise systems — recommendations built on embeddings and RAG, agents with tools and memory, MCP servers that give a model real context. I care most about the unglamorous part — a spec before the code, review discipline, and checking what the model actually produced.
+  - I think out loud [on my blog](/blog/) — {posts} short essays on what AI changes in the way engineers work, and why philosophy keeps showing up when it does.
+  - And when I want to see agents improvise instead of following a spec, I build worlds for them. [memoritta.com](https://memoritta.com/) is my multi-agent storytelling platform, where independent agents play characters with their own memory — and [Kapitanat](https://memoritta.com/gry/kapitanat/) is the game I am building there. Come and play.
+writing:
+  title: Writing
+  text: New essays every week or two, in English, Polish, French and German. [Read the blog](/blog/) or [follow it by RSS](/blog/index.xml).
+  latest: Latest posts
+play:
+  title: Playing
+  text: "[Kapitanat](https://memoritta.com/gry/kapitanat/) is where my experiments with agents become a game: characters with memory and their own goals, a story nobody fully scripted."
+focusTitle: What I work on
+focus:
+  - t: GenAI architecture
+    d: End-to-end design — model choice, embeddings, RAG, vector stores, APIs and deployment.
+  - t: Agentic AI
+    d: Multi-agent workflows with tools, memory, state, orchestration and a human in the loop.
+  - t: MCP and extensibility
+    d: MCP servers and clients, custom tools and resources, agent skills, commands and hooks.
+  - t: Enterprise systems
+    d: Distributed, event-driven integration, API contracts and architecture reviews.
+  - t: Technical leadership
+    d: Direction, mentoring, a code review culture and ownership of production.
+skillsTitle: Tools I reach for
+skills: [Java, Go, Python, TypeScript, Spring AI, LangChain4j, LangGraph, MCP, Claude Code, Azure OpenAI, AWS, Kubernetes, Neo4j, vector search]
+pathTitle: The path so far
+path:
+  - years: 2026 – now
+    r: Lead Software Engineer
+    o: Infosys · client Visa
+    d: Go service on AWS; the team's practice for AI-assisted development.
+  - years: 2021 – 2026
+    r: Senior Software Engineer
+    o: QVC
+    d: LLM-based recommendations with embeddings and RAG; e-commerce for the US, Japan, Germany and the UK.
+  - years: 2020 – 2021
+    r: Senior Software Engineer
+    o: OpenX
+    d: Real-time bidding microservices on the JVM and BEAM.
+  - years: 2018 – 2020
+    r: Software Developer
+    o: ASSA ABLOY
+    d: CLIQ smart key management.
+  - years: 2016 – 2018
+    r: Senior Software Developer
+    o: Luxoft · client UBS
+    d: Message-driven integration between wealth-management banking systems.
+  - years: 2006 – 2016
+    r: Lead Software Developer
+    o: Sabre
+    d: The global messaging behind Sabre Web Services; led the team that built it.
+  - years: earlier
+    r: Developer, project manager
+    o: Parasoft, Comarch
+    d: MSc in Computer Science, Jagiellonian University — an evolutionary algorithm for merging graphs.
+stats:
+  - num: "20+"
+    label: years building software
+  - num: "5"
+    label: industries
+  - num: "{posts}"
+    label: essays on the blog
+elsewhereTitle: Elsewhere
+elsewhere: Off screen — philosophy, science fiction and swimming. Online — [LinkedIn](https://www.linkedin.com/in/olchawatomasz/) and [GitHub](https://github.com/TOlchawa).

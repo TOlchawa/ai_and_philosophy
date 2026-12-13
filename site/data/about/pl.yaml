@@ -1,0 +1,74 @@
+# Treść strony startowej (olchawa.net/pl/) po polsku. Te same klucze co en.yaml.
+name: Tomasz Olchawa
+role: Tech Lead · architektura rozwiązań GenAI
+place: Kraków
+hello: Cześć, jestem Tomasz.
+lead: Projektuję i buduję systemy AI, które mają działać w poniedziałek rano, a nie tylko na demo.
+now: Lead Software Engineer w Infosys, dla globalnego klienta z branży płatności · Go na AWS
+nowLabel: Teraz
+aboutTitle: O mnie
+story:
+  - Od dwudziestu lat tworzę oprogramowanie, na którym działają prawdziwe firmy — komunikację dla branży turystycznej w Sabre, bankowość dla UBS, aukcje reklam w czasie rzeczywistym w OpenX, e-commerce na cztery rynki w QVC. Dziś prowadzę zespół inżynierów dla globalnego klienta z branży płatności i nadal sam piszę kod.
+  - Odkąd pojawiły się modele językowe, większość mojej pracy dzieje się tam, gdzie spotykają się one z systemami firmowymi — rekomendacje oparte na embeddingach i RAG, agenci z narzędziami i pamięcią, serwery MCP, które dają modelowi prawdziwy kontekst. Najbardziej dbam o tę mniej efektowną część — specyfikację przed kodem, dyscyplinę code review i sprawdzanie, co model naprawdę wyprodukował.
+  - Myślę na głos [na blogu](/pl/blog/) — {posts} krótkich esejów o tym, co AI zmienia w pracy inżyniera i dlaczego przy tym ciągle wraca filozofia.
+  - A kiedy chcę zobaczyć, jak agenci improwizują zamiast wykonywać specyfikację, buduję dla nich światy. [memoritta.com](https://memoritta.com/) to moja platforma do opowieści wieloagentowych, w której niezależni agenci grają postacie z własną pamięcią — a [Kapitanat](https://memoritta.com/gry/kapitanat/) to gra, którą tam tworzę. Zapraszam do gry.
+writing:
+  title: Piszę
+  text: Nowe eseje co tydzień lub dwa, po polsku, angielsku, francusku i niemiecku. [Zajrzyj na bloga](/pl/blog/) albo [śledź go przez RSS](/pl/blog/index.xml).
+  latest: Najnowsze wpisy
+play:
+  title: Gram
+  text: "[Kapitanat](https://memoritta.com/gry/kapitanat/) to miejsce, w którym moje eksperymenty z agentami stają się grą — postacie z pamięcią i własnymi celami, historia, której nikt nie napisał do końca."
+focusTitle: Czym się zajmuję
+focus:
+  - t: Architektura GenAI
+    d: Projekt od początku do końca — wybór modelu, embeddingi, RAG, bazy wektorowe, API i wdrożenie.
+  - t: Agentowe AI
+    d: Przepływy wieloagentowe z narzędziami, pamięcią, stanem, orkiestracją i człowiekiem w pętli.
+  - t: MCP i rozszerzalność
+    d: Serwery i klienty MCP, własne narzędzia i zasoby, skille, komendy i hooki agentów.
+  - t: Systemy enterprise
+    d: Systemy rozproszone, integracja oparta na zdarzeniach, kontrakty API i przeglądy architektury.
+  - t: Przywództwo techniczne
+    d: Kierunek techniczny, mentoring, kultura code review i odpowiedzialność za produkcję.
+skillsTitle: Narzędzia, po które sięgam
+skills: [Java, Go, Python, TypeScript, Spring AI, LangChain4j, LangGraph, MCP, Claude Code, Azure OpenAI, AWS, Kubernetes, Neo4j, wyszukiwanie wektorowe]
+pathTitle: Dotychczasowa droga
+path:
+  - years: 2026 – dziś
+    r: Lead Software Engineer
+    o: Infosys · klient Visa
+    d: Serwis w Go na AWS; sposób pracy zespołu z AI przy tworzeniu kodu.
+  - years: 2021 – 2026
+    r: Senior Software Engineer
+    o: QVC
+    d: Rekomendacje oparte na LLM, embeddingach i RAG; e-commerce dla USA, Japonii, Niemiec i Wielkiej Brytanii.
+  - years: 2020 – 2021
+    r: Senior Software Engineer
+    o: OpenX
+    d: Mikroserwisy do aukcji reklam w czasie rzeczywistym na JVM i BEAM.
+  - years: 2018 – 2020
+    r: Software Developer
+    o: ASSA ABLOY
+    d: System zarządzania inteligentnymi kluczami CLIQ.
+  - years: 2016 – 2018
+    r: Senior Software Developer
+    o: Luxoft · klient UBS
+    d: Integracja systemów bankowości prywatnej oparta na komunikatach.
+  - years: 2006 – 2016
+    r: Lead Software Developer
+    o: Sabre
+    d: Globalna infrastruktura komunikatów za Sabre Web Services; prowadziłem zespół, który ją zbudował.
+  - years: wcześniej
+    r: Programista, kierownik projektu
+    o: Parasoft, Comarch
+    d: Magisterium z informatyki na Uniwersytecie Jagiellońskim — algorytm ewolucyjny do łączenia grafów.
+stats:
+  - num: "20+"
+    label: lat tworzenia oprogramowania
+  - num: "5"
+    label: branż
+  - num: "{posts}"
+    label: esejów na blogu
+elsewhereTitle: Poza tym
+elsewhere: Poza ekranem — filozofia, science fiction i pływanie. W sieci — [LinkedIn](https://www.linkedin.com/in/olchawatomasz/) i [GitHub](https://github.com/TOlchawa).

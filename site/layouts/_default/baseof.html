@@ -9,11 +9,14 @@
   <script src="/theme.js"></script>
   <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  {{ $v := site.Params.homeVariant | default "a" }}
+  {{ if .IsHome }}<link rel="stylesheet" href="/home-{{ $v }}.css">
+  {{ with index site.Data.about site.Language.Lang }}<meta name="description" content="{{ .name }} · {{ .role }}. {{ .lead }}">{{ end }}{{ end }}
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">{{ end }}
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
   {{ end }}
 </head>
-<body>
+<body{{ if .IsHome }} class="home v-{{ $v }}"{{ end }}>
   <header>
     <a class="site" href="{{ "/" | relLangURL }}">{{ .Site.Title }}</a>
     <nav>
