@@ -77,8 +77,8 @@ elsewhere: Off screen — philosophy, science fiction and swimming. Online — [
 # --- Variant D "Specialist" (see pl.yaml) ---
 pro:
   eyebrow: "Tomasz Olchawa · Tech Lead · AI solution architect · Kraków"
-  title: "I connect modern AI with the systems businesses run on."
-  lead: "20+ years across seven industries — from Sabre messaging and UBS banking to LLM-based recommendations and MCP agents. I take problems that don't fit into one technology and get them to production."
+  title: "Production AI for complex products and enterprise systems."
+  lead: "AI solution architecture, RAG, MCP-based agents and enterprise integration — from product requirement to stable production, backed by 20+ years of building software in seven industries."
   ctaMain: "Let's talk on LinkedIn"
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: "Read how I think"
