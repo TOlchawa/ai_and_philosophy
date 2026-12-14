@@ -1,34 +1,25 @@
-{{/* Start page with the portfolio layer (recruiter-audit proposal): hero with target roles, seniority numbers,
-     problems linked to selected work, case studies, how I lead, technologies, experience, lab, contact.
-     Text: data/portfolio/<lang>.yaml + the pro block of data/about/<lang>.yaml (problems, lab, tech groups). */}}
+{{/* Start page as a portfolio for a full-time AI Solution Architect / Tech Lead role. Reader: a Product Owner or
+     hiring manager. Order: hero, numbers, what I deliver, evidence (case studies), agents and MCP by status,
+     how I lead, experience, technologies, writing, contact. Text: data/portfolio/<lang>.yaml
+     ([[...]] = still to confirm, shown highlighted); tech groups from data/about/<lang>.yaml, tech list from data/tech.yaml. */}}
 {{ $d := .d }}{{ $p := $d.pro }}{{ $v := .v }}{{ $n := .n }}
 {{ $tech := 0 }}{{ range site.Data.tech.groups }}{{ $tech = add $tech (len .items) }}{{ end }}
 <div class="d">
 
   <section class="d-hero">
     <p class="d-eyebrow"><span class="dot" aria-hidden="true"></span>{{ $v.eyebrow }}</p>
-    <h1>{{ $p.title }}</h1>
+    <h1>{{ $v.title }}</h1>
     <p class="e-roles">{{ $v.roles }}</p>
     <p class="d-lead">{{ $v.lead }}</p>
     <p class="d-cta">{{ range $v.cta }}{{ partial "btn.html" . }}{{ end }}</p>
   </section>
 
-  <ul class="d-nums">{{ range $v.numbers }}<li><b>{{ .num }}</b><span>{{ partial "todo.html" .label }}</span></li>{{ end }}</ul>
+  <ul class="d-nums">{{ range $v.numbers }}<li><b>{{ partial "todo.html" .num }}</b><span>{{ partial "todo.html" .label }}</span></li>{{ end }}</ul>
 
   <section class="d-sec">
-    <p class="kicker">{{ $p.problemsKicker }}</p>
-    <h2>{{ $p.problemsTitle }}</h2>
-    <div class="d-problems">
-      {{ range $i, $c := $p.problems }}
-      <article class="card{{ if .ai }} ai{{ end }}">
-        {{ if .ai }}<span class="ai-badge">AI</span>{{ end }}
-        <h3>{{ .q }}</h3>
-        <p>{{ .a }}</p>
-        <ul class="tags">{{ range .t }}<li>{{ . }}</li>{{ end }}</ul>
-        {{ with index $v.problemCases $i }}<a class="e-caselink" href="#case-{{ . }}">{{ $v.caseLink }} →</a>{{ end }}
-      </article>
-      {{ end }}
-    </div>
+    <p class="kicker">{{ $v.deliverKicker }}</p>
+    <h2>{{ $v.deliverTitle }}</h2>
+    <ol class="e-deliver">{{ range $v.deliver }}<li><h3>{{ .t }}</h3><p>{{ .d }}</p></li>{{ end }}</ol>
   </section>
 
   <section class="d-sec" id="work">
@@ -36,26 +27,42 @@
     <h2>{{ $v.workTitle }}</h2>
     <div class="e-cases">
       {{ range $c := $v.cases }}
-      <article class="e-case" id="case-{{ $c.id }}">
+      <article class="e-case{{ if $c.main }} e-main{{ end }}" id="case-{{ $c.id }}">
         <div class="e-head">
           <p class="e-org"><b>{{ $c.org }}</b> · {{ $c.years }}</p>
           <h3>{{ $c.t }}</h3>
           <ul class="tags">{{ range $c.tags }}<li>{{ . }}</li>{{ end }}</ul>
         </div>
-        <dl>
-          {{ range $k := slice "problem" "role" "solution" "decision" "quality" "result" }}
-          <div class="e-row e-{{ $k }}"><dt>{{ index $v.labels $k }}</dt><dd>{{ partial "todo.html" (index $c $k) }}</dd></div>
+        <div>
+          {{ with $c.flow }}
+          <figure class="e-flow">
+            <ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol>
+            <figcaption>{{ $c.flowNote }}</figcaption>
+          </figure>
           {{ end }}
-        </dl>
+          <dl>{{ range $c.rows }}<div class="e-row"><dt>{{ .l }}</dt><dd>{{ partial "todo.html" .v }}</dd></div>{{ end }}</dl>
+        </div>
       </article>
       {{ end }}
     </div>
   </section>
 
   <section class="d-sec">
+    <p class="kicker">{{ $v.agentsKicker }}</p>
+    <h2>{{ $v.agentsTitle }}</h2>
+    <ul class="e-agents">{{ range $v.agents }}<li><span class="e-status s-{{ .status }}">{{ index $v.statusNames .status }}</span><h3>{{ partial "todo.html" .t }}</h3><p>{{ partial "todo.html" .d }}</p></li>{{ end }}</ul>
+  </section>
+
+  <section class="d-sec">
     <p class="kicker">{{ $v.leadKicker }}</p>
     <h2>{{ $v.leadTitle }}</h2>
     <ol class="e-principles">{{ range $v.principles }}<li><h3>{{ .t }}</h3><p>{{ partial "todo.html" .d }}</p></li>{{ end }}</ol>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $v.expKicker }}</p>
+    <h2>{{ $v.expTitle }}</h2>
+    <ol class="e-exp">{{ range $v.exp }}<li><span class="y">{{ .years }}</span><span class="b">{{ .b }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}</span></li>{{ end }}</ol>
   </section>
 
   <section class="d-sec">
@@ -72,30 +79,19 @@
     </div>
   </section>
 
-  <section class="d-sec">
-    <p class="kicker">{{ $v.expKicker }}</p>
-    <h2>{{ $v.expTitle }}</h2>
-    <ol class="e-exp">{{ range $v.exp }}<li><span class="y">{{ .years }}</span><span class="b">{{ .b }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}</span></li>{{ end }}</ol>
-  </section>
-
-  <section class="d-sec">
-    <p class="kicker">{{ $p.labKicker }}</p>
-    <h2>{{ $p.labTitle }}</h2>
-    <div class="d-lab">
-      {{ range $p.lab }}
-      <a class="lab" href="{{ .u }}"><h3>{{ replace .t "{posts}" $n }} <span aria-hidden="true">↗</span></h3><p>{{ .d }}</p></a>
-      {{ end }}
+  <section class="d-sec e-writing">
+    <div>
+      <p class="kicker">{{ $v.writingKicker }}</p>
+      <h2>{{ $v.writingTitle }}</h2>
+      <p>{{ replace $v.writingText "{posts}" $n }}</p>
+      <p><a class="btn" href="{{ $v.writingLink.u }}">{{ $v.writingLink.t }}</a></p>
     </div>
-    <div class="d-latest">
-      <p class="kicker">{{ $d.writing.latest }}</p>
-      {{ partial "latest.html" .latest }}
-    </div>
+    <div class="d-latest">{{ partial "latest.html" .latest }}</div>
   </section>
 
   <section class="d-end" id="contact">
     <h2>{{ $v.contactTitle }}</h2>
     <p>{{ $v.contactText }}</p>
     <p class="d-cta">{{ range $v.contactBtns }}{{ partial "btn.html" . }}{{ end }}</p>
-    <p class="e-meta">{{ $v.contactMeta }}</p>
   </section>
 </div>

@@ -1,56 +1,65 @@
-# Warstwa portfolio strony startowej (podgląd propozycji po audycie). PL.
+# Strona startowa jako portfolio (podgląd). Odbiorca: Product Owner / osoba zatrudniająca. Etat, nie konsulting.
 # [[...]] = fakt do uzupełnienia lub potwierdzenia przez właściciela; na stronie podświetlony.
-eyebrow: "Tomasz Olchawa · Kraków · hybrydowo lub zdalnie"
-roles: "Tech Lead i architekt rozwiązań AI: produkcyjne GenAI zintegrowane z systemami firmy."
-lead: "20+ lat dostarczania oprogramowania w siedmiu branżach. Rekomendacje oparte na LLM w produkcji, agenci z MCP i standardy pracy zespołu z AI przy kodzie, w zespołach do sześciu inżynierów."
+seoTitle: "Tomasz Olchawa — AI Solution Architect i Tech Lead"
+eyebrow: "Tomasz Olchawa · AI Solution Architect i Tech Lead · Kraków"
+title: "AI na produkcji dla złożonych produktów i systemów enterprise."
+roles: "Projektuję i wdrażam systemy AI dla złożonych produktów i środowisk enterprise."
+lead: "Jako AI Solution Architect i Tech Lead łączę architekturę RAG, agentów MCP i integrację systemów z ponad 20-letnim doświadczeniem w budowie oprogramowania produkcyjnego."
 cta:
   - {t: "Wybrane wdrożenia", u: "#work", main: true}
   - {t: "Pobierz CV", u: "[[/cv/TomaszOlchawa-CV.pdf]]"}
   - {t: "LinkedIn", u: "https://www.linkedin.com/in/olchawatomasz/"}
 numbers:
-  - {num: "20+", label: "lat w produkcji"}
+  - {num: "20+", label: "lat budowy oprogramowania produkcyjnego"}
   - {num: "7", label: "branż"}
-  - {num: "6", label: "inżynierów w prowadzonych zespołach"}
-  - {num: "10+", label: "lat jako lider zespołu [[potwierdź]]"}
-caseLink: "Zobacz wdrożenie"
+  - {num: "[[X]]", label: "inżynierów w prowadzonym zespole"}
+deliverKicker: "Co dostarczam"
+deliverTitle: "Od wymagania produktowego do AI, które działa na produkcji"
+deliver:
+  - {t: "Architektura AI dla prawdziwych produktów", d: "Przekładam wymagania produktowe na architekturę rozwiązania, wybór technologii i ścieżkę wdrożenia."}
+  - {t: "AI zintegrowane z systemami enterprise", d: "Łączę systemy RAG i agentów z istniejącymi danymi, API, uprawnieniami i procesami biznesowymi."}
+  - {t: "Od obiecującego AI do niezawodnej produkcji", d: "Poprawiam integrację, ewaluację, niezawodność i obserwowalność istniejących rozwiązań AI."}
+  - {t: "Przywództwo techniczne", d: "Prowadzę zespoły inżynierskie, podejmuję decyzje architektoniczne i wprowadzam praktyczne standardy pracy z AI przy kodzie."}
 workKicker: "Wybrane wdrożenia"
-workTitle: "Co dostarczyłem, jak zdecydowałem, jaki był wynik"
-labels: {problem: "Problem", role: "Moja rola", solution: "Rozwiązanie", decision: "Decyzja", quality: "Jakość i ryzyko", result: "Wynik"}
+workTitle: "Dowody"
 cases:
   - id: qvc
+    main: true
     org: "QVC"
     years: "2021–2026"
     t: "Rekomendacje oparte na LLM dla e-commerce na czterech rynkach"
-    tags: ["LLM", "embeddingi", "RAG", "Azure OpenAI", "Java"]
-    problem: "Rekomendacje dla platformy w USA, Japonii, Niemczech i Wielkiej Brytanii — setki tysięcy użytkowników tygodniowo."
-    role: "Senior engineer i lider techniczny w zespole 4–6 osób. [[Które decyzje architektoniczne były Twoje?]]"
-    solution: "Historia zakupów → profil zainteresowań napisany przez LLM → embeddingi → wektory rekomendacji. Do tego automatyczne opisy wideo i rozpoznawanie prowadzących."
-    decision: "[[Dlaczego profil tekstowy z LLM zamiast embeddingów liczonych wprost z zakupów?]]"
-    quality: "Ścieżki awaryjne utrzymywały działanie stron klienta przy awariach backendu. [[Jak mierzyliście jakość profili?]]"
-    result: "[[CTR, konwersja, czas pracy redakcji — co można podać?]]"
+    tags: ["LLM", "embeddingi", "wyszukiwanie wektorowe", "Azure OpenAI", "Java"]
+    flow: ["Historia zakupów", "Profil zainteresowań z LLM", "Embeddingi", "Wyszukiwanie wektorowe", "API rekomendacji", "Sklep · USA, JP, DE, UK"]
+    flowNote: "Ogólna architektura, bez danych poufnych. Ścieżka awaryjna utrzymuje działanie sklepu przy awarii backendu."
+    rows:
+      - {l: "Problem produktowy", v: "[[Jaki problem produktu rozwiązywały rekomendacje?]]"}
+      - {l: "Moje decyzje architektoniczne", v: "[[Które decyzje były Twoje?]]"}
+      - {l: "Co implementowałem", v: "[[Które elementy budowałeś sam?]]"}
+      - {l: "Integracja i ograniczenia", v: "IBM MQ, Couchbase i starsze systemy mainframe; ścieżki awaryjne na wypadek awarii backendu. [[Co jeszcze przed wdrożeniem?]]"}
+      - {l: "Wynik", v: "Na produkcji dla platformy z setkami tysięcy użytkowników tygodniowo. [[Jakość, konwersja lub zaangażowanie — liczba albo opis zmiany]]"}
   - id: openx
     org: "OpenX"
     years: "2020–2021"
     t: "Aukcje reklam w czasie rzeczywistym liczone w milisekundach"
-    tags: ["JVM", "BEAM", "BigQuery", "Kubernetes"]
-    problem: "Giełda reklam, w której odpowiedź wolniejsza niż kilkadziesiąt milisekund (p95) oznacza przegraną aukcję."
-    role: "Senior engineer: mikroserwisy na JVM i BEAM, potoki analityczne w BigQuery dla Ameryki Północnej, Europy i Azji."
-    solution: "Rozproszone przetwarzanie dużego wolumenu mikrotransakcji; rozliczenia z dokładnością do mikrocenta w wielu walutach."
-    decision: "Zaokrąglanie przy tej skali to pięciocyfrowa dzienna ekspozycja przychodu, więc dokładność rozliczeń była wymaganiem projektu, a nie detalem."
-    quality: "[[Jak sprawdzaliście poprawność rozliczeń?]]"
-    result: "[[Opóźnienie, błędy rozliczeń, koszt — co się poprawiło?]]"
+    tags: ["JVM", "BEAM", "BigQuery"]
+    rows:
+      - {l: "Problem", v: "Giełda reklam, w której odpowiedź wolniejsza niż kilkadziesiąt milisekund (p95) oznacza przegraną aukcję."}
+      - {l: "Zakres", v: "Mikroserwisy na JVM i BEAM; rozliczenia z dokładnością do mikrocenta w wielu walutach, gdzie zaokrąglenia to pięciocyfrowa dzienna ekspozycja przychodu."}
   - id: sabre
     org: "Sabre"
     years: "2006–2016"
-    t: "Globalna infrastruktura komunikatów i dziesięć lat prowadzenia zespołu"
-    tags: ["Java", "JMS", "IBM MQ", "TIBCO", "Oracle"]
-    problem: "Partnerzy branży turystycznej na całym świecie komunikujący się z Sabre Web Services."
-    role: "Lider zespołu 2–5 programistów przez prawie dekadę: projekt, wdrożenie, wydania i utrzymanie produkcji."
-    solution: "Infrastruktura komunikatów na JMS, IBM MQ i TIBCO nad Oracle."
-    decision: "[[Jeden kompromis, który możesz opisać]]"
-    quality: "Pełny cykl dostarczania po stronie zespołu, łącznie z utrzymaniem produkcji przez lata wzrostu platformy."
-    result: "[[Wolumen komunikatów, dostępność, liczba partnerów — co można podać?]]"
-problemCases: [qvc, "", "", "", openx, sabre]
+    t: "Globalna infrastruktura komunikatów; dziesięć lat prowadzenia zespołu"
+    tags: ["Java", "JMS", "IBM MQ", "TIBCO"]
+    rows:
+      - {l: "Problem", v: "Partnerzy branży turystycznej na całym świecie łączący się z Sabre Web Services."}
+      - {l: "Zakres", v: "Lider zespołu 2–5 programistów przez prawie dekadę: projekt, wdrożenie, wydania i utrzymanie produkcji."}
+agentsKicker: "Agenci i MCP"
+agentsTitle: "Co istnieje i jak daleko doszło"
+statusNames: {internal: "Używane wewnętrznie", demo: "Działające demo", poc: "Proof of concept", design: "Projekt architektury"}
+agents:
+  - {status: internal, t: "[[Nazwa wewnętrznego agenta / rozwiązania MCP]]", d: "[[Co robi i kto używa — zespół czy organizacja]]"}
+  - {status: internal, t: "System wiedzy z AI do codziennej pracy", d: "Własne skille, komendy i hooki Claude Code utrzymujące automatycznie aktualizowaną, powiązaną bazę wiedzy. [[Potwierdź, że można to tu pokazać]]"}
+  - {status: poc, t: "[[Kolejne rozwiązanie]]", d: "[[Jedno zdanie]]"}
 leadKicker: "Jak prowadzę zespół"
 leadTitle: "Cztery zasady, które wnoszę do zespołu"
 principles:
@@ -60,7 +69,7 @@ principles:
   - {t: "Decyzje z kompromisem na piśmie", d: "[[Jeden zapis decyzji, który możesz pokazać]]"}
 techNote: "Większe są te, których używam częściej, świeżej i dłużej."
 expKicker: "Doświadczenie"
-expTitle: "Siedem branż, jedna zasada — działa w produkcji"
+expTitle: "Siedem branż, jedna zasada — działa na produkcji"
 exp:
   - {years: "2026 – dziś", b: "Płatności", o: "Infosys · klient Visa", r: "Lead Software Engineer", d: "Prowadzenie techniczne zespołu i standardy pracy z AI."}
   - {years: "2021 – 2026", b: "E-commerce", o: "QVC", r: "Senior Software Engineer", d: "Rekomendacje oparte na LLM; cztery rynki."}
@@ -69,12 +78,14 @@ exp:
   - {years: "2016 – 2018", b: "Bankowość", o: "Luxoft · klient UBS", r: "Senior Software Developer", d: "Integracja systemów bankowości prywatnej oparta na komunikatach."}
   - {years: "2006 – 2016", b: "Turystyka", o: "Sabre", r: "Lead Software Developer", d: "Globalna infrastruktura komunikatów Sabre Web Services; prowadzenie zespołu."}
   - {years: "1997 – 2006", b: "Testowanie automatyczne", o: "Parasoft, Comarch", r: "Programista, lider zespołu, kierownik projektu", d: "Narzędzia do automatycznego testowania baz danych, wspomaganie decyzji, CRM."}
-contactTitle: "Masz problem, który nie mieści się w jednej technologii?"
-contactText: "Jestem otwarty na role Tech Leada i architekta rozwiązań AI."
-contactMeta: "Kraków · hybrydowo lub zdalnie · umowa o pracę"
+writingKicker: "Publikacje"
+writingTitle: "Notatki o AI i praktyce inżynierskiej"
+writingText: "{posts} esejów o weryfikacji, code review i o tym, jak LLM zmieniają pracę inżyniera."
+writingLink: {t: "Czytaj bloga", u: "/pl/blog/"}
+contactTitle: "Jestem otwarty na role AI Solution Architect i Tech Lead."
+contactText: "Etat, Kraków, hybrydowo lub zdalnie."
 contactBtns:
   - {t: "Pobierz CV", u: "[[/cv/TomaszOlchawa-CV.pdf]]", main: true}
   - {t: "LinkedIn", u: "https://www.linkedin.com/in/olchawatomasz/"}
   - {t: "E-mail", u: "[[mailto:adres]]"}
   - {t: "GitHub", u: "https://github.com/TOlchawa"}
-seoTitle: "Tomasz Olchawa — Tech Lead i architekt rozwiązań AI"
