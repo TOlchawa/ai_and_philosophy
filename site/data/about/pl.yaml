@@ -38,7 +38,7 @@ path:
   - years: 2026 – dziś
     r: Lead Software Engineer
     o: Infosys · klient Visa
-    d: Serwis w Go na AWS; sposób pracy zespołu z AI przy tworzeniu kodu.
+    d: Prowadzenie techniczne zespołu i standardy pracy z AI.
   - years: 2021 – 2026
     r: Senior Software Engineer
     o: QVC
@@ -82,16 +82,6 @@ pro:
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: Czytaj, jak myślę
   ctaSecondUrl: /pl/blog/
-  diagramTitle: system, który projektuję
-  diagram:
-    - l: Agenci i LLM
-      t: MCP · LangGraph · Claude
-    - l: Wiedza i kontekst
-      t: RAG · embeddingi · wektory
-    - l: Usługi i zdarzenia
-      t: Java · Go · API · messaging
-    - l: Chmura i dane
-      t: AWS · Kubernetes · Neo4j
   numbers:
     - num: "20+"
       label: lat w produkcji
@@ -118,7 +108,7 @@ pro:
       t: [MCP, LangGraph, LangChain4j, agenci]
     - ai: true
       q: „Zespół pisze kod z AI, a jakość spada.”
-      a: Wprowadzam sposób pracy z asystentami kodu — skille, komendy, hooki, kultura code review. Robię to teraz w zespole dla klienta z branży płatności.
+      a: Wprowadzam sposób pracy z asystentami kodu — skille, komendy, hooki, kultura code review.
       t: [Claude Code, code review, Go]
     - q: „System ma działać w czasie rzeczywistym i w skali.”
       a: Mikroserwisy aukcji reklam liczone w milisekundach (OpenX), globalna infrastruktura komunikatów za Sabre Web Services.

@@ -38,7 +38,7 @@ path:
   - years: 2026 – aujourd'hui
     r: Lead Software Engineer
     o: Infosys · client Visa
-    d: Service en Go sur AWS ; la pratique de l'équipe pour le développement assisté par l'IA.
+    d: "Direction technique de l'équipe ; standards de travail avec l'IA."
   - years: 2021 – 2026
     r: Senior Software Engineer
     o: QVC
@@ -82,16 +82,6 @@ pro:
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: "Lire comment je pense"
   ctaSecondUrl: /fr/blog/
-  diagramTitle: "un système que je conçois"
-  diagram:
-    - l: "Agents et LLM"
-      t: "MCP · LangGraph · Claude"
-    - l: "Savoir et contexte"
-      t: "RAG · embeddings · vecteurs"
-    - l: "Services et événements"
-      t: "Java · Go · API · messaging"
-    - l: "Cloud et données"
-      t: "AWS · Kubernetes · Neo4j"
   numbers:
     - num: "20+"
       label: "ans en production"
@@ -118,7 +108,7 @@ pro:
       t: ["MCP", "LangGraph", "LangChain4j", "agents"]
     - ai: true
       q: "« L'équipe code avec l'IA et la qualité baisse. »"
-      a: "J'installe une façon de travailler avec les assistants de code — skills, commandes, hooks, culture de la revue de code. Je le fais en ce moment pour un client du paiement."
+      a: "J'installe une façon de travailler avec les assistants de code — skills, commandes, hooks, culture de la revue de code."
       t: ["Claude Code", "revue de code", "Go"]
     - q: "« Il faut que ça tourne en temps réel, à grande échelle. »"
       a: "Des microservices d'enchères publicitaires mesurés en millisecondes (OpenX), l'infrastructure mondiale de messagerie derrière Sabre Web Services."

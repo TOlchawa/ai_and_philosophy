@@ -39,7 +39,7 @@ path:
   - years: 2026 – now
     r: Lead Software Engineer
     o: Infosys · client Visa
-    d: Go service on AWS; the team's practice for AI-assisted development.
+    d: Technical lead of the team; standards for working with AI.
   - years: 2021 – 2026
     r: Senior Software Engineer
     o: QVC
@@ -83,16 +83,6 @@ pro:
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: "Read how I think"
   ctaSecondUrl: /blog/
-  diagramTitle: "a system I design"
-  diagram:
-    - l: "Agents & LLMs"
-      t: "MCP · LangGraph · Claude"
-    - l: "Knowledge & context"
-      t: "RAG · embeddings · vectors"
-    - l: "Services & events"
-      t: "Java · Go · API · messaging"
-    - l: "Cloud & data"
-      t: "AWS · Kubernetes · Neo4j"
   numbers:
     - num: "20+"
       label: "years in production"
@@ -119,7 +109,7 @@ pro:
       t: ["MCP", "LangGraph", "LangChain4j", "agents"]
     - ai: true
       q: "“The team codes with AI and quality is dropping.”"
-      a: "I set up a way of working with coding assistants — skills, commands, hooks, a code-review culture. I'm doing this now in a team for a payments client."
+      a: "I set up a way of working with coding assistants — skills, commands, hooks, a code-review culture."
       t: ["Claude Code", "code review", "Go"]
     - q: "“It has to run in real time, at scale.”"
       a: "Ad-auction microservices measured in milliseconds (OpenX), global messaging infrastructure behind Sabre Web Services."

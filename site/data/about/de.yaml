@@ -38,7 +38,7 @@ path:
   - years: 2026 – heute
     r: Lead Software Engineer
     o: Infosys · Kunde Visa
-    d: Go-Service auf AWS; die Arbeitsweise des Teams mit KI-gestützter Entwicklung.
+    d: Technische Leitung des Teams; Standards für die Arbeit mit KI.
   - years: 2021 – 2026
     r: Senior Software Engineer
     o: QVC
@@ -82,16 +82,6 @@ pro:
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: "Lesen, wie ich denke"
   ctaSecondUrl: /de/blog/
-  diagramTitle: "ein System, das ich entwerfe"
-  diagram:
-    - l: "Agenten und LLMs"
-      t: "MCP · LangGraph · Claude"
-    - l: "Wissen und Kontext"
-      t: "RAG · Embeddings · Vektoren"
-    - l: "Dienste und Events"
-      t: "Java · Go · API · Messaging"
-    - l: "Cloud und Daten"
-      t: "AWS · Kubernetes · Neo4j"
   numbers:
     - num: "20+"
       label: "Jahre in Produktion"
@@ -118,7 +108,7 @@ pro:
       t: ["MCP", "LangGraph", "LangChain4j", "Agenten"]
     - ai: true
       q: "„Das Team programmiert mit KI, und die Qualität sinkt.“"
-      a: "Ich führe eine Arbeitsweise mit Coding-Assistenten ein — Skills, Befehle, Hooks, Code-Review-Kultur. Genau das mache ich gerade für einen Kunden aus der Zahlungsbranche."
+      a: "Ich führe eine Arbeitsweise mit Coding-Assistenten ein — Skills, Befehle, Hooks, Code-Review-Kultur."
       t: ["Claude Code", "Code-Review", "Go"]
     - q: "„Es muss in Echtzeit und im großen Maßstab laufen.“"
       a: "Microservices für Werbeauktionen im Millisekundenbereich (OpenX), globale Messaging-Infrastruktur hinter Sabre Web Services."
