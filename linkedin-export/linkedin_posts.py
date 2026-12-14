@@ -243,8 +243,8 @@ def main(argv: list[str] | None = None) -> int | str:
                     help="also write reposts without your own words")
     ap.add_argument("--link", action="store_true",
                     help="end each file with a link to the post on LinkedIn")
-    ap.add_argument("--compare-with", type=Path, default=HERE.parent,
-                    help="folder with the blog posts (default: the repository root)")
+    ap.add_argument("--compare-with", type=Path, default=HERE.parent / "notes",
+                    help="folder with the blog posts (default: notes/)")
     args = ap.parse_args(argv)
 
     posts = []

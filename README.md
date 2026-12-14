@@ -33,13 +33,13 @@ hugo server
 
 Hugo prints the local preview address after startup.
 
-To add a note, create the appropriate Markdown files in the repository root and push them to `main`. Front matter can override the title or mark a note as a draft. Detailed instructions are in [site/README.md](site/README.md).
+To add a note, create the appropriate Markdown files in `notes/` and push them to `main`. Front matter can override the title or mark a note as a draft. Detailed instructions are in [site/README.md](site/README.md).
 
 ## Repository structure
 
 | Path | Purpose |
 |---|---|
-| `*.md` | source notes in four languages |
+| `notes/` | source notes in four languages |
 | `site/` | Hugo configuration, layouts, content preparation, and homepage data |
 | `deploy/` | deployment configuration and synchronization scripts |
 | `linkedin-export/` | tools for processing LinkedIn exports |

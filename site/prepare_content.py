@@ -1,4 +1,4 @@
-"""Turn the posts in the repository root into Hugo content.
+"""Turn the posts in notes/ into Hugo content.
 
 The posts stay untouched. This script reads files named like
 `32.20260419.md` (English), `32.20260419.pl.md` (Polish), `.fr.md` (French)
@@ -25,6 +25,7 @@ import re
 import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
+POSTS = ROOT / "notes"
 OUT = Path(__file__).resolve().parent / "content" / "blog"
 
 LANGS = ("en", "pl", "fr", "de")  # "en" has no suffix; keep in sync with hugo.toml
@@ -120,7 +121,7 @@ def main() -> None:
     OUT.mkdir(parents=True)
 
     count = 0
-    for path in sorted(ROOT.glob("*.md")):
+    for path in sorted(POSTS.glob("*.md")):
         m = POST_NAME.match(path.name)
         if not m:
             continue

@@ -28,7 +28,7 @@ class Convert(unittest.TestCase):
     def run_tool(self, *sources, extra=()):
         out = Path(tempfile.mkdtemp())
         rc = lp.main([*map(str, sources), "--out", str(out), "--compare-with",
-                      str(HERE.parent.parent), *extra])
+                      str(HERE.parent.parent / "notes"), *extra])
         self.assertEqual(rc, 0)
         return out, json.loads((out / "posts.json").read_text(encoding="utf-8"))
 

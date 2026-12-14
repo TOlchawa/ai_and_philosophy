@@ -1,6 +1,6 @@
 # Strona olchawa.net
 
-Strona jest budowana z wpisów w głównym katalogu repo przez [Hugo](https://gohugo.io).
+Strona jest budowana z wpisów w katalogu `notes/` przez [Hugo](https://gohugo.io).
 
 | Adres | Skąd |
 |---|---|
@@ -11,7 +11,7 @@ Strona jest budowana z wpisów w głównym katalogu repo przez [Hugo](https://go
 | `olchawa.net/de/blog/` | wpisy `N.RRRRMMDD.de.md` |
 
 ## Nowy wpis
-Dodaj `33.RRRRMMDD.md` i/lub tłumaczenia `33.RRRRMMDD.pl.md`, `.fr.md`, `.de.md`, push do `main`. Gotowe.
+Dodaj `notes/33.RRRRMMDD.md` i/lub tłumaczenia `33.RRRRMMDD.pl.md`, `.fr.md`, `.de.md`, push do `main`. Gotowe.
 Brakujące tłumaczenie nie psuje strony: wpis po prostu nie pojawi się w tym języku.
 Tytuł to pierwsza linijka (np. `**Tytuł**`). Żeby go nadpisać, zacznij plik od:
 
