@@ -1,6 +1,0 @@
-# Links on the start page (olchawa.net/). Add a link = add two lines.
-# url starting with "/" points inside this site.
-- name: Blog
-  url: /blog/
-- name: Kapitanat (gra)
-  url: https://memoritta.com/gry/kapitanat/

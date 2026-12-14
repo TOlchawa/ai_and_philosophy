@@ -1,0 +1,170 @@
+# Text der Startseite (olchawa.net/de/) auf Deutsch. Gleiche Schlüssel wie en.yaml.
+name: Tomasz Olchawa
+role: Tech Lead · GenAI-Lösungsarchitektur
+place: Krakau, Polen
+hello: Hallo, ich bin Tomasz.
+lead: Ich entwerfe und baue KI-Systeme, die auch am Montagmorgen noch funktionieren müssen, nicht nur in der Demo.
+now: Lead Software Engineer bei Infosys, für einen globalen Zahlungskunden · Go auf AWS
+nowLabel: Aktuell
+aboutTitle: Über mich
+story:
+  - Seit zwanzig Jahren baue ich Software, auf der echte Unternehmen laufen — Reise-Messaging bei Sabre, Private Banking für UBS, Echtzeit-Werbeauktionen bei OpenX, E-Commerce für vier Märkte bei QVC. Heute leite ich ein Engineering-Team für einen globalen Zahlungskunden und schreibe den Code weiterhin selbst.
+  - Seit es Sprachmodelle gibt, liegt der Großteil meiner Arbeit dort, wo sie auf Unternehmenssysteme treffen — Empfehlungen auf Basis von Embeddings und RAG, Agenten mit Werkzeugen und Gedächtnis, MCP-Server, die einem Modell echten Kontext geben. Am wichtigsten ist mir der unspektakuläre Teil — eine Spezifikation vor dem Code, Disziplin im Review und die Prüfung dessen, was das Modell tatsächlich erzeugt hat.
+  - Ich denke laut [in meinem Blog](/de/blog/) — {posts} kurze Essays darüber, was KI an der Arbeit von Ingenieuren verändert, und warum dabei immer wieder die Philosophie auftaucht.
+  - Und wenn ich sehen will, wie Agenten improvisieren statt eine Spezifikation abzuarbeiten, baue ich ihnen Welten. [memoritta.com](https://memoritta.com/) ist meine Plattform für Multi-Agenten-Geschichten, in der unabhängige Agenten Figuren mit eigenem Gedächtnis spielen — und [Kapitanat](https://memoritta.com/gry/kapitanat/) ist das Spiel, das ich dort baue. Spielen Sie mit.
+writing:
+  title: Ich schreibe
+  text: Neue Essays alle ein bis zwei Wochen, auf Deutsch, Englisch, Polnisch und Französisch. [Zum Blog](/de/blog/) oder [per RSS folgen](/de/blog/index.xml).
+  latest: Neueste Beiträge
+play:
+  title: Ich spiele
+  text: "[Kapitanat](https://memoritta.com/gry/kapitanat/) ist der Ort, an dem meine Experimente mit Agenten zum Spiel werden — Figuren mit Gedächtnis und eigenen Zielen, eine Geschichte, die niemand ganz geschrieben hat."
+focusTitle: Woran ich arbeite
+focus:
+  - t: GenAI-Architektur
+    d: Entwurf von Anfang bis Ende — Modellwahl, Embeddings, RAG, Vektordatenbanken, APIs und Deployment.
+  - t: Agentische KI
+    d: Multi-Agenten-Workflows mit Werkzeugen, Gedächtnis, Zustand, Orchestrierung und einem Menschen in der Schleife.
+  - t: MCP und Erweiterbarkeit
+    d: MCP-Server und -Clients, eigene Werkzeuge und Ressourcen, Skills, Befehle und Hooks für Agenten.
+  - t: Unternehmenssysteme
+    d: Verteilte Systeme, ereignisgesteuerte Integration, API-Verträge und Architektur-Reviews.
+  - t: Technische Führung
+    d: Technische Richtung, Mentoring, eine Code-Review-Kultur und Verantwortung für die Produktion.
+skillsTitle: Meine Werkzeuge
+skills: [Java, Go, Python, TypeScript, Spring AI, LangChain4j, LangGraph, MCP, Claude Code, Azure OpenAI, AWS, Kubernetes, Neo4j, Vektorsuche]
+pathTitle: Der bisherige Weg
+path:
+  - years: 2026 – heute
+    r: Lead Software Engineer
+    o: Infosys · Kunde Visa
+    d: Go-Service auf AWS; die Arbeitsweise des Teams mit KI-gestützter Entwicklung.
+  - years: 2021 – 2026
+    r: Senior Software Engineer
+    o: QVC
+    d: LLM-basierte Empfehlungen mit Embeddings und RAG; E-Commerce für die USA, Japan, Deutschland und Großbritannien.
+  - years: 2020 – 2021
+    r: Senior Software Engineer
+    o: OpenX
+    d: Microservices für Echtzeit-Werbeauktionen auf JVM und BEAM.
+  - years: 2018 – 2020
+    r: Software Developer
+    o: ASSA ABLOY
+    d: Das Schlüsselverwaltungssystem CLIQ.
+  - years: 2016 – 2018
+    r: Senior Software Developer
+    o: Luxoft · Kunde UBS
+    d: Nachrichtenbasierte Integration zwischen Private-Banking-Systemen.
+  - years: 2006 – 2016
+    r: Lead Software Developer
+    o: Sabre
+    d: Das globale Messaging hinter Sabre Web Services; ich habe das Team geleitet, das es gebaut hat.
+  - years: davor
+    r: Entwickler, Projektleiter
+    o: Parasoft, Comarch
+    d: Master in Informatik, Jagiellonen-Universität — ein evolutionärer Algorithmus zum Zusammenführen von Graphen.
+stats:
+  - num: "20+"
+    label: Jahre Softwareentwicklung
+  - num: "5"
+    label: Branchen
+  - num: "{posts}"
+    label: Essays im Blog
+elsewhereTitle: Sonst noch
+elsewhere: Abseits des Bildschirms — Philosophie, Science-Fiction und Schwimmen. Online — [LinkedIn](https://www.linkedin.com/in/olchawatomasz/) und [GitHub](https://github.com/TOlchawa).
+
+# --- Variant D "Specialist" (see pl.yaml) ---
+pro:
+  eyebrow: "Tomasz Olchawa · Tech Lead · KI-Lösungsarchitekt · Krakau"
+  title: "Ich verbinde moderne KI mit den Systemen, auf denen Unternehmen laufen."
+  lead: "Über 20 Jahre in sechs Branchen — von Sabre-Messaging und UBS-Banking bis zu LLM-Empfehlungen und MCP-Agenten. Ich nehme Probleme an, die nicht in eine einzige Technologie passen, und bringe sie in Produktion."
+  ctaMain: "Sprechen wir auf LinkedIn"
+  ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
+  ctaSecond: "Lesen, wie ich denke"
+  ctaSecondUrl: /de/blog/
+  diagramTitle: "ein System, das ich entwerfe"
+  diagram:
+    - l: "Agenten und LLMs"
+      t: "MCP · LangGraph · Claude"
+    - l: "Wissen und Kontext"
+      t: "RAG · Embeddings · Vektoren"
+    - l: "Dienste und Events"
+      t: "Java · Go · API · Messaging"
+    - l: "Cloud und Daten"
+      t: "AWS · Kubernetes · Neo4j"
+  numbers:
+    - num: "20+"
+      label: "Jahre in Produktion"
+    - num: "6"
+      label: "Branchen"
+    - num: "4"
+      label: "Programmiersprachen"
+    - num: "{posts}"
+      label: "Essays über KI"
+  problemsKicker: "Womit Teams zu mir kommen"
+  problemsTitle: "Probleme, die ich löse"
+  problems:
+    - ai: true
+      q: "„Wir wollen KI im Produkt — wo fangen wir an?“"
+      a: "Ich entwerfe die GenAI-Lösung von Anfang bis Ende — Modellwahl, Embeddings, RAG, Vektordatenbank, API und Deployment. So entstanden die LLM-basierten Empfehlungen bei QVC."
+      t: ["RAG", "Embeddings", "Azure OpenAI", "Spring AI"]
+    - ai: true
+      q: "„Die Demo läuft, die Produktion nicht.“"
+      a: "Spezifikation vor dem Code, Tests dessen, was das Modell wirklich liefert, Observability und ein Mensch in der Schleife, wo ein Fehler teuer ist."
+      t: ["Evaluation", "Guardrails", "Observability"]
+    - ai: true
+      q: "„Agenten sollen unsere Systeme nutzen.“"
+      a: "Multi-Agenten-Abläufe mit Werkzeugen, Gedächtnis und Zustand; MCP-Server, die dem Modell echten Unternehmenskontext geben — sicher."
+      t: ["MCP", "LangGraph", "LangChain4j", "Agenten"]
+    - ai: true
+      q: "„Das Team programmiert mit KI, und die Qualität sinkt.“"
+      a: "Ich führe eine Arbeitsweise mit Coding-Assistenten ein — Skills, Befehle, Hooks, Code-Review-Kultur. Genau das mache ich gerade für einen Kunden aus der Zahlungsbranche."
+      t: ["Claude Code", "Code-Review", "Go"]
+    - q: "„Es muss in Echtzeit und im großen Maßstab laufen.“"
+      a: "Microservices für Werbeauktionen im Millisekundenbereich (OpenX), globale Messaging-Infrastruktur hinter Sabre Web Services."
+      t: ["JVM", "BEAM", "Kubernetes", "AWS"]
+    - q: "„Wir haben viele Systeme, die miteinander reden müssen.“"
+      a: "Nachrichten- und eventbasierte Integration, API-Verträge, Architektur-Reviews — vom Private Banking bis zur Verwaltung smarter Schlüssel."
+      t: ["event-driven", "API", "Java"]
+  stackKicker: "Breit, mit klarem Schwerpunkt"
+  stackTitle: "Technologien"
+  stack:
+    - g: "KI und LLMs"
+      ai: true
+      items: ["Claude Code", "MCP", "LangGraph", "LangChain4j", "Spring AI", "Azure OpenAI", "RAG", "Embeddings", "Vektorsuche", "Agenten"]
+    - g: "Sprachen"
+      items: ["Java", "Go", "Python", "TypeScript"]
+    - g: "Architektur"
+      items: ["Microservices", "event-driven", "Messaging", "API-Verträge"]
+    - g: "Cloud und Daten"
+      items: ["AWS", "Kubernetes", "Neo4j"]
+  industriesKicker: "Erfahrung"
+  industriesTitle: "Sechs Branchen, eine Regel — es läuft in Produktion"
+  industries:
+    - b: "Zahlungen"
+      o: "Visa (über Infosys)"
+    - b: "E-Commerce"
+      o: "QVC · 4 Märkte"
+    - b: "Echtzeit-Werbung"
+      o: "OpenX"
+    - b: "Sicherheit"
+      o: "ASSA ABLOY"
+    - b: "Banking"
+      o: "UBS (über Luxoft)"
+    - b: "Reisen"
+      o: "Sabre · 10 Jahre"
+  labKicker: "Nach Feierabend"
+  labTitle: "Labor"
+  lab:
+    - t: "memoritta.com"
+      u: https://memoritta.com/
+      d: "Meine Plattform für Multi-Agenten-Geschichten — unabhängige Agenten spielen Figuren mit eigenem Gedächtnis und eigenen Zielen."
+    - t: "Kapitanat"
+      u: https://memoritta.com/gry/kapitanat/
+      d: "Ein Spiel auf dieser Plattform — eine Geschichte, die niemand zu Ende geschrieben hat. Spielen Sie mit."
+    - t: "Blog · {posts} Essays"
+      u: /de/blog/
+      d: "Was KI an der Arbeit von Ingenieuren verändert und warum die Philosophie immer wiederkehrt. Auf Deutsch, Englisch, Polnisch und Französisch."
+  pathTitle: "Der Weg in Kürze"
+  endTitle: "Ein Problem, das nicht in eine Technologie passt?"
+  endText: "Schreiben Sie mir auf LinkedIn oder schauen Sie auf GitHub vorbei."

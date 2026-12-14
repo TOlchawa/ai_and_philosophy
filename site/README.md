@@ -4,7 +4,7 @@ Strona jest budowana z wpisów w głównym katalogu repo przez [Hugo](https://go
 
 | Adres | Skąd |
 |---|---|
-| `olchawa.net/` | `site/layouts/index.html` + linki z `site/data/links.yaml` |
+| `olchawa.net/` | strona o mnie: tekst w `site/data/about/<język>.yaml`, wygląd w `site/layouts/partials/home-<wariant>.html` + `site/static/home-<wariant>.css` |
 | `olchawa.net/blog/` | wpisy `N.RRRRMMDD.md` |
 | `olchawa.net/pl/blog/` | wpisy `N.RRRRMMDD.pl.md` |
 | `olchawa.net/fr/blog/` | wpisy `N.RRRRMMDD.fr.md` |
@@ -28,8 +28,10 @@ Jeśli w treści jest linijka z tym samym tytułem, zostanie pominięta (żeby t
 ## Nowy język
 Blok `[languages.xx]` w `site/hugo.toml` + kod `xx` w `LANGS` i w wyrażeniach w `site/prepare_content.py`.
 
-## Nowy link na stronie startowej
-Dopisz dwie linijki w `site/data/links.yaml`.
+## Strona startowa (o mnie)
+Treść zmieniasz w `site/data/about/en.yaml`, `pl.yaml`, `fr.yaml`, `de.yaml` (te same klucze w każdym).
+Akapity to Markdown, więc link wstawiasz w zdaniu: `[na blogu](/pl/blog/)`. `{posts}` zamienia się w liczbę wpisów.
+Wygląd „Specjalista” (problemy, technologie, nacisk na AI): `layouts/partials/home-d.html` i `static/home-d.css`; treść w bloku `pro` w `data/about/*.yaml`. Strona startowa jest zawsze jasna (bez przełącznika motywu).
 
 ## Podgląd lokalnie
 ```

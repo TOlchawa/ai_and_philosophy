@@ -1,0 +1,2 @@
+{{/* Markdown line from data/about with {posts} replaced by the number of posts. */}}
+{{ return (replace .s "{posts}" .n | markdownify) }}

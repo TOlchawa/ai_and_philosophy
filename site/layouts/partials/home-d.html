@@ -1,0 +1,88 @@
+{{/* Variant D, "Specialist": problems → solutions → technologies, with AI as the centre of gravity.
+     Text: the `pro` block in data/about/<lang>.yaml (plus `path` and `elsewhere` shared with A–C). */}}
+{{ $d := .d }}{{ $p := $d.pro }}{{ $n := .n }}
+<div class="d">
+
+  <section class="d-hero">
+    <div class="d-hero-text">
+      <p class="d-eyebrow"><span class="dot" aria-hidden="true"></span>{{ $p.eyebrow }}</p>
+      <h1>{{ $p.title }}</h1>
+      <p class="d-lead">{{ $p.lead }}</p>
+      <p class="d-cta">
+        <a class="btn btn-main" href="{{ $p.ctaMainUrl }}">{{ $p.ctaMain }} <span aria-hidden="true">→</span></a>
+        <a class="btn" href="{{ $p.ctaSecondUrl }}">{{ $p.ctaSecond }}</a>
+      </p>
+      <p class="d-now"><b>{{ $d.nowLabel }}:</b> {{ $d.now }}</p>
+    </div>
+    {{/* A system drawn as four layers, AI on top; a pulse travels down the connectors. */}}
+    <figure class="d-sys">
+      <figcaption><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><code>{{ $p.diagramTitle }}</code></figcaption>
+      {{ range $i, $l := $p.diagram }}{{ if $i }}<div class="wire" aria-hidden="true"></div>{{ end }}<div class="layer l{{ $i }}"><b>{{ $l.l }}</b><small>{{ $l.t }}</small></div>{{ end }}
+    </figure>
+  </section>
+
+  <ul class="d-nums">{{ range $p.numbers }}<li><b>{{ replace .num "{posts}" $n }}</b><span>{{ .label }}</span></li>{{ end }}</ul>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $p.problemsKicker }}</p>
+    <h2>{{ $p.problemsTitle }}</h2>
+    <div class="d-problems">
+      {{ range $p.problems }}
+      <article class="card{{ if .ai }} ai{{ end }}">
+        {{ if .ai }}<span class="ai-badge">AI</span>{{ end }}
+        <h3>{{ .q }}</h3>
+        <p>{{ .a }}</p>
+        <ul class="tags">{{ range .t }}<li>{{ . }}</li>{{ end }}</ul>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="d-sec d-split">
+    <div>
+      <p class="kicker">{{ $p.stackKicker }}</p>
+      <h2>{{ $p.stackTitle }}</h2>
+      <div class="d-stackgrid">
+        {{ range $p.stack }}
+        <div class="group{{ if .ai }} ai{{ end }}">
+          <h3>{{ .g }}</h3>
+          <ul class="tags">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+    <div>
+      <p class="kicker">{{ $p.industriesKicker }}</p>
+      <h2>{{ $p.industriesTitle }}</h2>
+      <ul class="d-ind">{{ range $p.industries }}<li><b>{{ .b }}</b><span>{{ .o }}</span></li>{{ end }}</ul>
+    </div>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $p.labKicker }}</p>
+    <h2>{{ $p.labTitle }}</h2>
+    <div class="d-lab">
+      {{ range $p.lab }}
+      <a class="lab" href="{{ .u }}"><h3>{{ replace .t "{posts}" $n }} <span aria-hidden="true">↗</span></h3><p>{{ .d }}</p></a>
+      {{ end }}
+    </div>
+    <div class="d-latest">
+      <p class="kicker">{{ $d.writing.latest }}</p>
+      {{ partial "latest.html" .latest }}
+    </div>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $p.pathTitle }}</p>
+    <ol class="d-path">{{ range $d.path }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="t">{{ .d }}</span></li>{{ end }}</ol>
+  </section>
+
+  <section class="d-end">
+    <h2>{{ $p.endTitle }}</h2>
+    <p>{{ $p.endText }}</p>
+    <p class="d-cta">
+      <a class="btn btn-main" href="{{ $p.ctaMainUrl }}">LinkedIn <span aria-hidden="true">→</span></a>
+      <a class="btn" href="https://github.com/TOlchawa">GitHub</a>
+    </p>
+  </section>
+</div>
