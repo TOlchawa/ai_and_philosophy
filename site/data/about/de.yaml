@@ -76,8 +76,8 @@ elsewhere: Abseits des Bildschirms — Philosophie, Science-Fiction und Schwimme
 # --- Variant D "Specialist" (see pl.yaml) ---
 pro:
   eyebrow: "Tomasz Olchawa · Tech Lead · KI-Lösungsarchitekt · Krakau"
-  title: "Ich verbinde moderne KI mit den Systemen, auf denen Unternehmen laufen."
-  lead: "Über 20 Jahre in sieben Branchen — von Sabre-Messaging und UBS-Banking bis zu LLM-Empfehlungen und MCP-Agenten. Ich nehme Probleme an, die nicht in eine einzige Technologie passen, und bringe sie in Produktion."
+  title: "Produktive KI, integriert in die Systeme, auf denen Unternehmen laufen."
+  lead: "KI-Lösungsarchitektur und technische Führung: RAG, MCP-basierte Agenten und LLM-Funktionen, eingebaut in Unternehmenssysteme und bis in den stabilen Produktivbetrieb gebracht. Dahinter stehen über 20 Jahre Softwareentwicklung in sieben Branchen."
   ctaMain: "Sprechen wir auf LinkedIn"
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: "Lesen, wie ich denke"
