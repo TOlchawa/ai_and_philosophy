@@ -39,23 +39,16 @@
     </div>
   </section>
 
-  {{/* Technology map: every technology from the CVs (data/tech.yaml). The style of a chip says when I used it:
-       solid = daily, outlined = recent years, dashed and faded = earlier (quick to refresh), with the years. */}}
+  {{/* Technology mosaic: every technology from the CVs (data/tech.yaml), one tile each.
+       Tile size = w (how recently and how long I used it); biggest first. AI tiles carry the accent. */}}
+  {{ $all := slice }}
+  {{ range site.Data.tech.groups }}{{ $ai := eq .id "ai" }}{{ range .items }}{{ $all = $all | append (merge . (dict "ai" $ai)) }}{{ end }}{{ end }}
   <section class="d-sec">
     <p class="kicker">{{ $p.stackKicker }}</p>
     <h2>{{ $p.stackTitle }} <span class="d-count">{{ $tech }}</span></h2>
-    <div class="d-techhead">
-      <p class="d-technote">{{ $p.techNote }}</p>
-      <ul class="d-legend">{{ range slice "now" "recent" "past" }}<li><span class="t t-{{ . }}">Aa</span>{{ index $p.tiers . }}</li>{{ end }}</ul>
-    </div>
-    <div class="d-techmap">
-      {{ range site.Data.tech.groups }}
-      <div class="group{{ if eq .id "ai" }} ai{{ end }}">
-        <h3>{{ index $p.techGroups .id }}</h3>
-        <ul class="tech">{{ range .items }}<li class="t t-{{ .tier }}" title="{{ index $p.tiers .tier }}{{ with .when }} · {{ . }}{{ end }}">{{ .name }}{{ with .when }}<small>{{ . }}</small>{{ end }}</li>{{ end }}</ul>
-      </div>
-      {{ end }}
-    </div>
+    <ul class="d-mosaic">
+      {{ range sort $all "w" "desc" }}<li class="w{{ .w }}{{ if .ai }} ai{{ end }}"{{ with .when }} title="{{ . }}"{{ end }}>{{ .name }}{{ with .when }}<small>{{ . }}</small>{{ end }}</li>{{ end }}
+    </ul>
   </section>
 
   <section class="d-sec">

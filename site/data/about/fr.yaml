@@ -128,19 +128,6 @@ pro:
       t: ["event-driven", "API", "Java"]
   stackKicker: "Large, avec un centre de gravité"
   stackTitle: "Technologies"
-  techNote: "Près de trois décennies, cela fait beaucoup de technologies. Certaines me servent tous les jours ; d'autres — comme Erlang ou Elixir — je les connais de projets antérieurs et je les reprends après une courte remise à niveau. Les années indiquent quand elles faisaient partie de mon atelier."
-  tiers:
-    now: "au quotidien"
-    recent: "ces dernières années"
-    past: "plus tôt — vite remis à niveau"
-  techGroups:
-    ai: "IA et LLM"
-    lang: "Langages"
-    frameworks: "Frameworks"
-    cloud: "Cloud et DevOps"
-    data: "Données"
-    integration: "Intégration"
-    quality: "Qualité et tests"
   industriesKicker: "Expérience"
   industriesTitle: "Sept secteurs, une règle — ça marche en production"
   industries:
