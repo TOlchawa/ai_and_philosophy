@@ -53,7 +53,7 @@ body.v-d { --bg: #fbfaf7; --fg: #1f1f1f; --muted: #5f5f5f; --link: #1d4fa3; --li
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .d-nums li { display: flex; flex-direction: column; }
 .d-nums b { width: fit-content; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 780; letter-spacing: -.04em; line-height: 1.1;
-  background: var(--ai); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  background: var(--fill); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .d-nums span { font-size: .9rem; color: var(--muted); }
 
 /* Problems */
@@ -78,7 +78,7 @@ body.v-d { --bg: #fbfaf7; --fg: #1f1f1f; --muted: #5f5f5f; --link: #1d4fa3; --li
 .group h3 { font-size: .85rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: .1em;
   color: var(--muted); font-weight: 600; margin-bottom: .55rem; }
 .group.ai { padding: 1.2rem; border-radius: 1rem; background: var(--ai-soft); }
-.group.ai h3 { background: var(--ai); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.group.ai h3 { background: var(--fill); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .group.ai .tags li { background: var(--card); font-size: .82rem; padding: .3rem .65rem; }
 .d-ind { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
 .d-ind li { display: flex; flex-direction: column; padding: 1rem 1.1rem; border-radius: .9rem; border: 1px solid var(--line); background: var(--card); }
