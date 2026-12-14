@@ -21,7 +21,7 @@ deliver:
   - {t: "From promising AI to reliable production", d: "Improving integration, evaluation, reliability and observability of existing AI solutions."}
   - {t: "Technical leadership", d: "Leading engineering teams, making architectural decisions and setting practical standards for AI-assisted development."}
 workKicker: "Selected work"
-workTitle: "Evidence"
+workTitle: "Projects I designed and delivered"
 cases:
   - id: qvc
     main: true

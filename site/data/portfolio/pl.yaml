@@ -20,8 +20,8 @@ deliver:
   - {t: "AI zintegrowane z systemami enterprise", d: "Łączę systemy RAG i agentów z istniejącymi danymi, API, uprawnieniami i procesami biznesowymi."}
   - {t: "Od obiecującego AI do niezawodnej produkcji", d: "Poprawiam integrację, ewaluację, niezawodność i obserwowalność istniejących rozwiązań AI."}
   - {t: "Przywództwo techniczne", d: "Prowadzę zespoły inżynierskie, podejmuję decyzje architektoniczne i wprowadzam praktyczne standardy pracy z AI przy kodzie."}
-workKicker: "Wybrane wdrożenia"
-workTitle: "Dowody"
+workKicker: "Wybrane projekty"
+workTitle: "Realizacje"
 cases:
   - id: qvc
     main: true
