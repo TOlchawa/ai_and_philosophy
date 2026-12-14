@@ -1,6 +1,7 @@
 {{/* Variant D, "Specialist": problems → solutions → technologies, with AI as the centre of gravity.
      Text: the `pro` block in data/about/<lang>.yaml (plus `path` and `elsewhere` shared with A–C). */}}
 {{ $d := .d }}{{ $p := $d.pro }}{{ $n := .n }}
+{{ $tech := 0 }}{{ range site.Data.tech.groups }}{{ $tech = add $tech (len .items) }}{{ end }}
 <div class="d">
 
   <section class="d-hero">
@@ -21,7 +22,7 @@
     </figure>
   </section>
 
-  <ul class="d-nums">{{ range $p.numbers }}<li><b>{{ replace .num "{posts}" $n }}</b><span>{{ .label }}</span></li>{{ end }}</ul>
+  <ul class="d-nums">{{ range $p.numbers }}<li><b>{{ replace (replace .num "{posts}" $n) "{tech}" (string $tech) }}</b><span>{{ .label }}</span></li>{{ end }}</ul>
 
   <section class="d-sec">
     <p class="kicker">{{ $p.problemsKicker }}</p>
@@ -38,24 +39,29 @@
     </div>
   </section>
 
-  <section class="d-sec d-split">
-    <div>
-      <p class="kicker">{{ $p.stackKicker }}</p>
-      <h2>{{ $p.stackTitle }}</h2>
-      <div class="d-stackgrid">
-        {{ range $p.stack }}
-        <div class="group{{ if .ai }} ai{{ end }}">
-          <h3>{{ .g }}</h3>
-          <ul class="tags">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
-        </div>
-        {{ end }}
+  {{/* Technology map: every technology from the CVs (data/tech.yaml). The style of a chip says when I used it:
+       solid = daily, outlined = recent years, dashed and faded = earlier (quick to refresh), with the years. */}}
+  <section class="d-sec">
+    <p class="kicker">{{ $p.stackKicker }}</p>
+    <h2>{{ $p.stackTitle }} <span class="d-count">{{ $tech }}</span></h2>
+    <div class="d-techhead">
+      <p class="d-technote">{{ $p.techNote }}</p>
+      <ul class="d-legend">{{ range slice "now" "recent" "past" }}<li><span class="t t-{{ . }}">Aa</span>{{ index $p.tiers . }}</li>{{ end }}</ul>
+    </div>
+    <div class="d-techmap">
+      {{ range site.Data.tech.groups }}
+      <div class="group{{ if eq .id "ai" }} ai{{ end }}">
+        <h3>{{ index $p.techGroups .id }}</h3>
+        <ul class="tech">{{ range .items }}<li class="t t-{{ .tier }}" title="{{ index $p.tiers .tier }}{{ with .when }} · {{ . }}{{ end }}">{{ .name }}{{ with .when }}<small>{{ . }}</small>{{ end }}</li>{{ end }}</ul>
       </div>
+      {{ end }}
     </div>
-    <div>
-      <p class="kicker">{{ $p.industriesKicker }}</p>
-      <h2>{{ $p.industriesTitle }}</h2>
-      <ul class="d-ind">{{ range $p.industries }}<li><b>{{ .b }}</b><span>{{ .o }}</span></li>{{ end }}</ul>
-    </div>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $p.industriesKicker }}</p>
+    <h2>{{ $p.industriesTitle }}</h2>
+    <ul class="d-ind">{{ range $p.industries }}<li><b>{{ .b }}</b><span>{{ .o }}</span></li>{{ end }}</ul>
   </section>
 
   <section class="d-sec">
@@ -74,7 +80,7 @@
 
   <section class="d-sec">
     <p class="kicker">{{ $p.pathTitle }}</p>
-    <ol class="d-path">{{ range $d.path }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="t">{{ .d }}</span></li>{{ end }}</ol>
+    <ol class="d-path">{{ range $d.path }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}</span></li>{{ end }}</ol>
   </section>
 
   <section class="d-end">

@@ -59,10 +59,10 @@ path:
     r: Lead Software Developer
     o: Sabre
     d: Globalna infrastruktura komunikatów za Sabre Web Services; prowadziłem zespół, który ją zbudował.
-  - years: wcześniej
-    r: Programista, kierownik projektu
+  - years: "1997 – 2006"
+    r: "Programista, lider zespołu, kierownik projektu"
     o: Parasoft, Comarch
-    d: Magisterium z informatyki na Uniwersytecie Jagiellońskim — algorytm ewolucyjny do łączenia grafów.
+    d: "Systemy wspomagania decyzji, narzędzia do automatycznego testowania baz danych, CRM. Magisterium z informatyki na UJ — algorytm ewolucyjny do łączenia grafów."
 stats:
   - num: "20+"
     label: lat tworzenia oprogramowania
@@ -97,8 +97,8 @@ pro:
       label: lat w produkcji
     - num: "7"
       label: branż
-    - num: "4"
-      label: języki programowania
+    - num: "{tech}"
+      label: "technologii w praktyce"
     - num: "{posts}"
       label: esejów o AI
   problemsKicker: Z czym przychodzą do mnie zespoły
@@ -126,18 +126,21 @@ pro:
     - q: „Mamy wiele systemów, które muszą się dogadać.”
       a: Integracja oparta na komunikatach i zdarzeniach, kontrakty API, przeglądy architektury — od bankowości prywatnej po zarządzanie kluczami.
       t: [event-driven, API, Java]
-  stackKicker: Szeroko, ale z punktem ciężkości
-  stackTitle: Technologie
-  stack:
-    - g: AI i LLM
-      ai: true
-      items: [Claude Code, MCP, LangGraph, LangChain4j, Spring AI, Azure OpenAI, RAG, embeddingi, wyszukiwanie wektorowe, agenci]
-    - g: Języki
-      items: [Java, Go, Python, TypeScript]
-    - g: Architektura
-      items: [mikroserwisy, event-driven, messaging, kontrakty API]
-    - g: Chmura i dane
-      items: [AWS, Kubernetes, Neo4j]
+  stackKicker: "Szeroko, ale z punktem ciężkości"
+  stackTitle: "Technologie"
+  techNote: "Prawie trzy dekady to dużo technologii. Część używam codziennie, część — jak Erlang czy Elixir — znam z wcześniejszych projektów i wracam do nich po krótkim odświeżeniu. Lata przy technologii mówią, kiedy była w moim warsztacie."
+  tiers:
+    now: "na co dzień"
+    recent: "w ostatnich latach"
+    past: "dawniej — przypomnę sobie szybko"
+  techGroups:
+    ai: "AI i LLM"
+    lang: "Języki"
+    frameworks: "Frameworki"
+    cloud: "Chmura i DevOps"
+    data: "Dane"
+    integration: "Integracja"
+    quality: "Jakość i testy"
   industriesKicker: Doświadczenie
   industriesTitle: Siedem branż, jedna zasada — działa w produkcji
   industries:

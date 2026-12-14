@@ -59,10 +59,10 @@ path:
     r: Lead Software Developer
     o: Sabre
     d: La messagerie mondiale derrière Sabre Web Services ; j'ai dirigé l'équipe qui l'a construite.
-  - years: avant
-    r: Développeur, chef de projet
+  - years: "1997 – 2006"
+    r: "Développeur, chef d'équipe, chef de projet"
     o: Parasoft, Comarch
-    d: Master d'informatique, Université Jagellonne — un algorithme évolutionnaire de fusion de graphes.
+    d: "Systèmes d'aide à la décision, outils de test automatisé de bases de données, CRM. Master d'informatique à l'Université Jagellonne — un algorithme évolutionnaire de fusion de graphes."
 stats:
   - num: "20+"
     label: ans à construire des logiciels
@@ -97,8 +97,8 @@ pro:
       label: "ans en production"
     - num: "7"
       label: "secteurs"
-    - num: "4"
-      label: "langages de programmation"
+    - num: "{tech}"
+      label: "technologies en pratique"
     - num: "{posts}"
       label: "essais sur l'IA"
   problemsKicker: "Ce que les équipes viennent me demander"
@@ -128,16 +128,19 @@ pro:
       t: ["event-driven", "API", "Java"]
   stackKicker: "Large, avec un centre de gravité"
   stackTitle: "Technologies"
-  stack:
-    - g: "IA et LLM"
-      ai: true
-      items: ["Claude Code", "MCP", "LangGraph", "LangChain4j", "Spring AI", "Azure OpenAI", "RAG", "embeddings", "recherche vectorielle", "agents"]
-    - g: "Langages"
-      items: ["Java", "Go", "Python", "TypeScript"]
-    - g: "Architecture"
-      items: ["microservices", "event-driven", "messaging", "contrats d'API"]
-    - g: "Cloud et données"
-      items: ["AWS", "Kubernetes", "Neo4j"]
+  techNote: "Près de trois décennies, cela fait beaucoup de technologies. Certaines me servent tous les jours ; d'autres — comme Erlang ou Elixir — je les connais de projets antérieurs et je les reprends après une courte remise à niveau. Les années indiquent quand elles faisaient partie de mon atelier."
+  tiers:
+    now: "au quotidien"
+    recent: "ces dernières années"
+    past: "plus tôt — vite remis à niveau"
+  techGroups:
+    ai: "IA et LLM"
+    lang: "Langages"
+    frameworks: "Frameworks"
+    cloud: "Cloud et DevOps"
+    data: "Données"
+    integration: "Intégration"
+    quality: "Qualité et tests"
   industriesKicker: "Expérience"
   industriesTitle: "Sept secteurs, une règle — ça marche en production"
   industries:

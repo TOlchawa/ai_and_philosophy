@@ -60,10 +60,10 @@ path:
     r: Lead Software Developer
     o: Sabre
     d: The global messaging behind Sabre Web Services; led the team that built it.
-  - years: earlier
-    r: Developer, project manager
+  - years: "1997 – 2006"
+    r: "Developer, team lead, project manager"
     o: Parasoft, Comarch
-    d: MSc in Computer Science, Jagiellonian University — an evolutionary algorithm for merging graphs.
+    d: "Decision-support systems, automated database testing tools, CRM. MSc in Computer Science, Jagiellonian University — an evolutionary algorithm for merging graphs."
 stats:
   - num: "20+"
     label: years building software
@@ -98,8 +98,8 @@ pro:
       label: "years in production"
     - num: "7"
       label: "industries"
-    - num: "4"
-      label: "programming languages"
+    - num: "{tech}"
+      label: "technologies in practice"
     - num: "{posts}"
       label: "essays on AI"
   problemsKicker: "What teams come to me with"
@@ -129,16 +129,19 @@ pro:
       t: ["event-driven", "API", "Java"]
   stackKicker: "Broad, with a centre of gravity"
   stackTitle: "Technologies"
-  stack:
-    - g: "AI & LLMs"
-      ai: true
-      items: ["Claude Code", "MCP", "LangGraph", "LangChain4j", "Spring AI", "Azure OpenAI", "RAG", "embeddings", "vector search", "agents"]
-    - g: "Languages"
-      items: ["Java", "Go", "Python", "TypeScript"]
-    - g: "Architecture"
-      items: ["microservices", "event-driven", "messaging", "API contracts"]
-    - g: "Cloud & data"
-      items: ["AWS", "Kubernetes", "Neo4j"]
+  techNote: "Almost three decades means a lot of technologies. Some I use every day; others — like Erlang or Elixir — I know from earlier projects and pick up again after a short refresh. The years on a chip say when it was in my toolbox."
+  tiers:
+    now: "daily"
+    recent: "in recent years"
+    past: "earlier — quick to refresh"
+  techGroups:
+    ai: "AI & LLMs"
+    lang: "Languages"
+    frameworks: "Frameworks"
+    cloud: "Cloud & DevOps"
+    data: "Data"
+    integration: "Integration"
+    quality: "Quality & testing"
   industriesKicker: "Experience"
   industriesTitle: "Seven industries, one rule — it works in production"
   industries:

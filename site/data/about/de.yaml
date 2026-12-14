@@ -59,10 +59,10 @@ path:
     r: Lead Software Developer
     o: Sabre
     d: Das globale Messaging hinter Sabre Web Services; ich habe das Team geleitet, das es gebaut hat.
-  - years: davor
-    r: Entwickler, Projektleiter
+  - years: "1997 – 2006"
+    r: "Entwickler, Teamleiter, Projektleiter"
     o: Parasoft, Comarch
-    d: Master in Informatik, Jagiellonen-Universität — ein evolutionärer Algorithmus zum Zusammenführen von Graphen.
+    d: "Entscheidungsunterstützungssysteme, Werkzeuge für automatisierte Datenbanktests, CRM. Master in Informatik an der Jagiellonen-Universität — ein evolutionärer Algorithmus zum Zusammenführen von Graphen."
 stats:
   - num: "20+"
     label: Jahre Softwareentwicklung
@@ -97,8 +97,8 @@ pro:
       label: "Jahre in Produktion"
     - num: "7"
       label: "Branchen"
-    - num: "4"
-      label: "Programmiersprachen"
+    - num: "{tech}"
+      label: "Technologien in der Praxis"
     - num: "{posts}"
       label: "Essays über KI"
   problemsKicker: "Womit Teams zu mir kommen"
@@ -128,16 +128,19 @@ pro:
       t: ["event-driven", "API", "Java"]
   stackKicker: "Breit, mit klarem Schwerpunkt"
   stackTitle: "Technologien"
-  stack:
-    - g: "KI und LLMs"
-      ai: true
-      items: ["Claude Code", "MCP", "LangGraph", "LangChain4j", "Spring AI", "Azure OpenAI", "RAG", "Embeddings", "Vektorsuche", "Agenten"]
-    - g: "Sprachen"
-      items: ["Java", "Go", "Python", "TypeScript"]
-    - g: "Architektur"
-      items: ["Microservices", "event-driven", "Messaging", "API-Verträge"]
-    - g: "Cloud und Daten"
-      items: ["AWS", "Kubernetes", "Neo4j"]
+  techNote: "Fast drei Jahrzehnte bedeuten viele Technologien. Manche nutze ich täglich, andere — wie Erlang oder Elixir — kenne ich aus früheren Projekten und greife sie nach kurzer Auffrischung wieder auf. Die Jahreszahlen zeigen, wann sie in meinem Werkzeugkasten lagen."
+  tiers:
+    now: "täglich"
+    recent: "in den letzten Jahren"
+    past: "früher — schnell wieder aufgefrischt"
+  techGroups:
+    ai: "KI und LLMs"
+    lang: "Sprachen"
+    frameworks: "Frameworks"
+    cloud: "Cloud und DevOps"
+    data: "Daten"
+    integration: "Integration"
+    quality: "Qualität und Tests"
   industriesKicker: "Erfahrung"
   industriesTitle: "Sieben Branchen, eine Regel — es läuft in Produktion"
   industries:
