@@ -78,7 +78,7 @@ elsewhere: Off screen — philosophy, science fiction and swimming. Online — [
 pro:
   eyebrow: "Tomasz Olchawa · Tech Lead · AI solution architect · Kraków"
   title: "I connect modern AI with the systems businesses run on."
-  lead: "20+ years across six industries — from Sabre messaging and UBS banking to LLM-based recommendations and MCP agents. I take problems that don't fit into one technology and get them to production."
+  lead: "20+ years across seven industries — from Sabre messaging and UBS banking to LLM-based recommendations and MCP agents. I take problems that don't fit into one technology and get them to production."
   ctaMain: "Let's talk on LinkedIn"
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: "Read how I think"
@@ -96,7 +96,7 @@ pro:
   numbers:
     - num: "20+"
       label: "years in production"
-    - num: "6"
+    - num: "7"
       label: "industries"
     - num: "4"
       label: "programming languages"
@@ -140,7 +140,7 @@ pro:
     - g: "Cloud & data"
       items: ["AWS", "Kubernetes", "Neo4j"]
   industriesKicker: "Experience"
-  industriesTitle: "Six industries, one rule — it works in production"
+  industriesTitle: "Seven industries, one rule — it works in production"
   industries:
     - b: "Payments"
       o: "Visa (via Infosys)"
@@ -154,6 +154,8 @@ pro:
       o: "UBS (via Luxoft)"
     - b: "Travel"
       o: "Sabre · 10 years"
+    - b: "Test automation"
+      o: "Parasoft · automated testing tools"
   labKicker: "After hours"
   labTitle: "Lab"
   lab:

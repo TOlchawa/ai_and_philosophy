@@ -77,7 +77,7 @@ elsewhere: Abseits des Bildschirms — Philosophie, Science-Fiction und Schwimme
 pro:
   eyebrow: "Tomasz Olchawa · Tech Lead · KI-Lösungsarchitekt · Krakau"
   title: "Ich verbinde moderne KI mit den Systemen, auf denen Unternehmen laufen."
-  lead: "Über 20 Jahre in sechs Branchen — von Sabre-Messaging und UBS-Banking bis zu LLM-Empfehlungen und MCP-Agenten. Ich nehme Probleme an, die nicht in eine einzige Technologie passen, und bringe sie in Produktion."
+  lead: "Über 20 Jahre in sieben Branchen — von Sabre-Messaging und UBS-Banking bis zu LLM-Empfehlungen und MCP-Agenten. Ich nehme Probleme an, die nicht in eine einzige Technologie passen, und bringe sie in Produktion."
   ctaMain: "Sprechen wir auf LinkedIn"
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: "Lesen, wie ich denke"
@@ -95,7 +95,7 @@ pro:
   numbers:
     - num: "20+"
       label: "Jahre in Produktion"
-    - num: "6"
+    - num: "7"
       label: "Branchen"
     - num: "4"
       label: "Programmiersprachen"
@@ -139,7 +139,7 @@ pro:
     - g: "Cloud und Daten"
       items: ["AWS", "Kubernetes", "Neo4j"]
   industriesKicker: "Erfahrung"
-  industriesTitle: "Sechs Branchen, eine Regel — es läuft in Produktion"
+  industriesTitle: "Sieben Branchen, eine Regel — es läuft in Produktion"
   industries:
     - b: "Zahlungen"
       o: "Visa (über Infosys)"
@@ -153,6 +153,8 @@ pro:
       o: "UBS (über Luxoft)"
     - b: "Reisen"
       o: "Sabre · 10 Jahre"
+    - b: "Testautomatisierung"
+      o: "Parasoft · Testwerkzeuge"
   labKicker: "Nach Feierabend"
   labTitle: "Labor"
   lab:

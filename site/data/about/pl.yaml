@@ -77,7 +77,7 @@ elsewhere: Poza ekranem — filozofia, science fiction i pływanie. W sieci — 
 pro:
   eyebrow: Tomasz Olchawa · Tech Lead · architekt rozwiązań AI · Kraków
   title: Łączę nowoczesne AI z systemami, na których działa biznes.
-  lead: Ponad 20 lat w sześciu branżach — od komunikatów Sabre i bankowości UBS po rekomendacje z LLM i agentów z MCP. Biorę problemy, które nie mieszczą się w jednej technologii, i doprowadzam je do produkcji.
+  lead: Ponad 20 lat w siedmiu branżach — od komunikatów Sabre i bankowości UBS po rekomendacje z LLM i agentów z MCP. Biorę problemy, które nie mieszczą się w jednej technologii, i doprowadzam je do produkcji.
   ctaMain: Porozmawiajmy na LinkedIn
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: Czytaj, jak myślę
@@ -95,7 +95,7 @@ pro:
   numbers:
     - num: "20+"
       label: lat w produkcji
-    - num: "6"
+    - num: "7"
       label: branż
     - num: "4"
       label: języki programowania
@@ -139,7 +139,7 @@ pro:
     - g: Chmura i dane
       items: [AWS, Kubernetes, Neo4j]
   industriesKicker: Doświadczenie
-  industriesTitle: Sześć branż, jedna zasada — działa w produkcji
+  industriesTitle: Siedem branż, jedna zasada — działa w produkcji
   industries:
     - b: Płatności
       o: Visa (przez Infosys)
@@ -153,6 +153,8 @@ pro:
       o: UBS (przez Luxoft)
     - b: Turystyka
       o: Sabre · 10 lat
+    - b: Testowanie automatyczne
+      o: Parasoft · narzędzia do testów
   labKicker: Poza godzinami pracy
   labTitle: Laboratorium
   lab:
