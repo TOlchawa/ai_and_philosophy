@@ -1,6 +1,6 @@
 # Technology mosaic on the start page, built from the CVs (job dates). Same for every language.
 # Groups only order the file; the page shows one mosaic. "ai" items get the accent colour.
-# w: 1-5 = how recently and how long I used it (5 = daily for years, 1 = long ago or briefly).
+# w: 1-5 = how often, how recently and how long I use(d) it (5 = daily, for years; 1 = rarely, long ago or briefly).
 #   It sets the size of the tile on the page; the biggest come first.
 # when: optional, printed small on the tile (years, "PoC", ...).
 groups:
