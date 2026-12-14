@@ -129,19 +129,6 @@ pro:
       t: ["event-driven", "API", "Java"]
   stackKicker: "Broad, with a centre of gravity"
   stackTitle: "Technologies"
-  techNote: "Almost three decades means a lot of technologies. Some I use every day; others — like Erlang or Elixir — I know from earlier projects and pick up again after a short refresh. The years on a chip say when it was in my toolbox."
-  tiers:
-    now: "daily"
-    recent: "in recent years"
-    past: "earlier — quick to refresh"
-  techGroups:
-    ai: "AI & LLMs"
-    lang: "Languages"
-    frameworks: "Frameworks"
-    cloud: "Cloud & DevOps"
-    data: "Data"
-    integration: "Integration"
-    quality: "Quality & testing"
   industriesKicker: "Experience"
   industriesTitle: "Seven industries, one rule — it works in production"
   industries:

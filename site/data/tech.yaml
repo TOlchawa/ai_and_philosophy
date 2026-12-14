@@ -1,94 +1,95 @@
-# Technology map on the start page, built from the CVs (job dates). Same for every language.
-# tier: now = in daily use (2021 →), recent = solid, used in recent years, past = earlier, quick to refresh.
-# when: shown on the chip for recent/past only (numbers, so no translation needed).
-# Group titles and the legend are translated in data/about/<lang>.yaml (pro.techGroups, pro.tiers).
+# Technology mosaic on the start page, built from the CVs (job dates). Same for every language.
+# Groups only order the file; the page shows one mosaic. "ai" items get the accent colour.
+# w: 1-5 = how often, how recently and how long I use(d) it (5 = daily, for years; 1 = rarely, long ago or briefly).
+#   It sets the size of the tile on the page; the biggest come first.
+# when: optional, printed small on the tile (years, "PoC", ...).
 groups:
   - id: ai
     items:
-      - {name: Claude Code, tier: now}
-      - {name: MCP, tier: now}
-      - {name: LangGraph, tier: now}
-      - {name: LangChain, tier: now}
-      - {name: LangChain4j, tier: now}
-      - {name: Spring AI, tier: now}
-      - {name: OpenAI API, tier: now}
-      - {name: Anthropic API, tier: now}
-      - {name: Azure OpenAI, tier: now}
-      - {name: Azure AI Foundry, tier: now}
-      - {name: RAG, tier: now}
-      - {name: embeddings, tier: now}
-      - {name: vector search, tier: now}
-      - {name: Azure AI Search, tier: now}
-      - {name: Chroma, tier: now}
-      - {name: Ollama, tier: now}
-      - {name: tool calling, tier: now}
-      - {name: PyTorch, tier: recent, when: PoC}
-      - {name: Azure ML, tier: recent, when: PoC}
+      - {name: Claude Code, w: 5}
+      - {name: MCP, w: 4}
+      - {name: LangGraph, w: 3}
+      - {name: LangChain, w: 3}
+      - {name: LangChain4j, w: 3}
+      - {name: Spring AI, w: 3}
+      - {name: OpenAI API, w: 4}
+      - {name: Anthropic API, w: 4}
+      - {name: Azure OpenAI, w: 4}
+      - {name: Azure AI Foundry, w: 2}
+      - {name: RAG, w: 5}
+      - {name: embeddings, w: 4}
+      - {name: vector search, w: 4}
+      - {name: Azure AI Search, w: 3}
+      - {name: Chroma, w: 2}
+      - {name: Ollama, w: 2}
+      - {name: tool calling, w: 3}
+      - {name: PyTorch, w: 1, when: PoC}
+      - {name: Azure ML, w: 1, when: PoC}
   - id: lang
     items:
-      - {name: Java, tier: now}
-      - {name: Go, tier: now}
-      - {name: Python, tier: now}
-      - {name: TypeScript, tier: now}
-      - {name: JavaScript, tier: now}
-      - {name: SQL, tier: now}
-      - {name: PL/SQL, tier: recent, when: "1999–2018"}
-      - {name: Erlang, tier: past, when: "2020–21"}
-      - {name: Elixir, tier: past, when: "2020–21"}
-      - {name: C/C++, tier: past, when: "1997–2006"}
+      - {name: Java, w: 5}
+      - {name: Go, w: 4}
+      - {name: Python, w: 4}
+      - {name: TypeScript, w: 3}
+      - {name: JavaScript, w: 3}
+      - {name: SQL, w: 5}
+      - {name: PL/SQL, w: 2, when: "1999–2018"}
+      - {name: Erlang, w: 1, when: "2020–21"}
+      - {name: Elixir, w: 1, when: "2020–21"}
+      - {name: C/C++, w: 1, when: "1997–2006"}
   - id: frameworks
     items:
-      - {name: Spring Boot, tier: now}
-      - {name: Spring, tier: now}
-      - {name: JUnit, tier: now}
-      - {name: RestAssured, tier: now}
-      - {name: Hibernate, tier: recent, when: "2018–20"}
-      - {name: Apache Camel, tier: past, when: "2016–18"}
-      - {name: JSP / Tomcat, tier: past, when: "2000–06"}
-      - {name: Swing, tier: past, when: "2000–06"}
-      - {name: Oracle Forms, tier: past, when: "1999–2000"}
+      - {name: Spring Boot, w: 5}
+      - {name: Spring, w: 4}
+      - {name: JUnit, w: 4}
+      - {name: RestAssured, w: 3}
+      - {name: Hibernate, w: 2, when: "2018–20"}
+      - {name: Apache Camel, w: 1, when: "2016–18"}
+      - {name: JSP / Tomcat, w: 1, when: "2000–06"}
+      - {name: Swing, w: 1, when: "2000–06"}
+      - {name: Oracle Forms, w: 1, when: "1999–2000"}
   - id: cloud
     items:
-      - {name: AWS, tier: now}
-      - {name: Azure, tier: now}
-      - {name: AKS, tier: now}
-      - {name: Azure Functions, tier: now}
-      - {name: Service Bus, tier: now}
-      - {name: Event Hub, tier: now}
-      - {name: Key Vault, tier: now}
-      - {name: Docker, tier: now}
-      - {name: Kubernetes, tier: now}
-      - {name: Terraform, tier: now}
-      - {name: Azure DevOps, tier: now}
-      - {name: Git / GitHub, tier: now}
-      - {name: Grafana, tier: now}
-      - {name: GCP / BigQuery, tier: recent, when: "2020–21"}
-      - {name: Jenkins, tier: recent, when: "2020–21"}
+      - {name: AWS, w: 4}
+      - {name: Azure, w: 4}
+      - {name: AKS, w: 3}
+      - {name: Azure Functions, w: 3}
+      - {name: Service Bus, w: 3}
+      - {name: Event Hub, w: 3}
+      - {name: Key Vault, w: 2}
+      - {name: Docker, w: 4}
+      - {name: Kubernetes, w: 4}
+      - {name: Terraform, w: 3}
+      - {name: Azure DevOps, w: 3}
+      - {name: Git / GitHub, w: 4}
+      - {name: Grafana, w: 2}
+      - {name: GCP / BigQuery, w: 2, when: "2020–21"}
+      - {name: Jenkins, w: 4}
   - id: data
     items:
-      - {name: MS SQL, tier: now}
-      - {name: Couchbase, tier: now}
-      - {name: Cosmos DB, tier: now}
-      - {name: Neo4j / Cypher, tier: now}
-      - {name: Databricks, tier: recent}
-      - {name: MongoDB, tier: recent}
-      - {name: Oracle, tier: recent, when: "1997–2018"}
-      - {name: Lucene / Solr, tier: past}
-      - {name: MySQL, tier: past, when: "2000–06"}
+      - {name: MS SQL, w: 4}
+      - {name: Couchbase, w: 3}
+      - {name: Cosmos DB, w: 3}
+      - {name: Neo4j / Cypher, w: 3}
+      - {name: Databricks, w: 2}
+      - {name: MongoDB, w: 2}
+      - {name: Oracle, w: 3, when: "1997–2018"}
+      - {name: Lucene / Solr, w: 1}
+      - {name: MySQL, w: 1, when: "2000–06"}
   - id: integration
     items:
-      - {name: REST, tier: now}
-      - {name: GraphQL, tier: now}
-      - {name: IBM MQ / JMS, tier: now}
-      - {name: OAuth 2.0 / JWT, tier: now}
-      - {name: SOAP, tier: recent, when: "2006–18"}
-      - {name: Protobuf, tier: recent, when: "2020–21"}
-      - {name: ActiveMQ, tier: past}
-      - {name: TIBCO, tier: past, when: "2006–16"}
+      - {name: REST, w: 5}
+      - {name: GraphQL, w: 2}
+      - {name: IBM MQ / JMS, w: 4}
+      - {name: OAuth 2.0 / JWT, w: 3}
+      - {name: SOAP, w: 2, when: "2006–18"}
+      - {name: Protobuf, w: 2, when: "2020–21"}
+      - {name: ActiveMQ, w: 1}
+      - {name: TIBCO, w: 1, when: "2006–16"}
   - id: quality
     items:
-      - {name: test automation, tier: now, when: "1997 →"}
-      - {name: JMeter, tier: now}
-      - {name: CI/CD, tier: now}
-      - {name: observability, tier: now}
-      - {name: automated DB testing, tier: past, when: "Parasoft"}
+      - {name: test automation, w: 4, when: "1997 →"}
+      - {name: JMeter, w: 2}
+      - {name: CI/CD, w: 4}
+      - {name: observability, w: 3}
+      - {name: automated DB testing, w: 2, when: "Parasoft"}
