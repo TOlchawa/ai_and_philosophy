@@ -128,6 +128,14 @@ pro:
       t: [event-driven, API, Java]
   stackKicker: "Szeroko, ale z punktem ciężkości"
   stackTitle: "Technologie"
+  techGroups:
+    ai: "AI i LLM"
+    lang: "Języki"
+    frameworks: "Frameworki"
+    cloud: "Chmura i DevOps"
+    data: "Dane"
+    integration: "Integracja"
+    quality: "Jakość i testy"
   industriesKicker: Doświadczenie
   industriesTitle: Siedem branż, jedna zasada — działa w produkcji
   industries:

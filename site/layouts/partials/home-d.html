@@ -39,16 +39,18 @@
     </div>
   </section>
 
-  {{/* Technology mosaic: every technology from the CVs (data/tech.yaml), one tile each.
-       Tile size = w (how recently and how long I used it); biggest first. AI tiles carry the accent. */}}
-  {{ $all := slice }}
-  {{ range site.Data.tech.groups }}{{ $ai := eq .id "ai" }}{{ range .items }}{{ $all = $all | append (merge . (dict "ai" $ai)) }}{{ end }}{{ end }}
+  {{/* Technologies: plain words grouped by area (data/tech.yaml); word size = w (how often, how recently, how long). */}}
   <section class="d-sec">
     <p class="kicker">{{ $p.stackKicker }}</p>
     <h2>{{ $p.stackTitle }} <span class="d-count">{{ $tech }}</span></h2>
-    <ul class="d-mosaic">
-      {{ range sort $all "w" "desc" }}<li class="w{{ .w }}{{ if .ai }} ai{{ end }}"{{ with .when }} title="{{ . }}"{{ end }}>{{ .name }}{{ with .when }}<small>{{ . }}</small>{{ end }}</li>{{ end }}
-    </ul>
+    <div class="d-words">
+      {{ range site.Data.tech.groups }}
+      <div>
+        <h3>{{ index $p.techGroups .id }}</h3>
+        <p>{{ range sort .items "w" "desc" }}<span class="w{{ .w }}">{{ .name }}</span> {{ end }}</p>
+      </div>
+      {{ end }}
+    </div>
   </section>
 
   <section class="d-sec">

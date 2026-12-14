@@ -129,6 +129,14 @@ pro:
       t: ["event-driven", "API", "Java"]
   stackKicker: "Broad, with a centre of gravity"
   stackTitle: "Technologies"
+  techGroups:
+    ai: "AI & LLMs"
+    lang: "Languages"
+    frameworks: "Frameworks"
+    cloud: "Cloud & DevOps"
+    data: "Data"
+    integration: "Integration"
+    quality: "Quality & testing"
   industriesKicker: "Experience"
   industriesTitle: "Seven industries, one rule — it works in production"
   industries:
