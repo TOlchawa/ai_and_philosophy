@@ -13,13 +13,7 @@
         <a class="btn btn-main" href="{{ $p.ctaMainUrl }}">{{ $p.ctaMain }} <span aria-hidden="true">→</span></a>
         <a class="btn" href="{{ $p.ctaSecondUrl }}">{{ $p.ctaSecond }}</a>
       </p>
-      <p class="d-now"><b>{{ $d.nowLabel }}:</b> {{ $d.now }}</p>
     </div>
-    {{/* A system drawn as four layers, AI on top; a pulse travels down the connectors. */}}
-    <figure class="d-sys">
-      <figcaption><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><code>{{ $p.diagramTitle }}</code></figcaption>
-      {{ range $i, $l := $p.diagram }}{{ if $i }}<div class="wire" aria-hidden="true"></div>{{ end }}<div class="layer l{{ $i }}"><b>{{ $l.l }}</b><small>{{ $l.t }}</small></div>{{ end }}
-    </figure>
   </section>
 
   <ul class="d-nums">{{ range $p.numbers }}<li><b>{{ replace (replace .num "{posts}" $n) "{tech}" (string $tech) }}</b><span>{{ .label }}</span></li>{{ end }}</ul>
