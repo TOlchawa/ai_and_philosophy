@@ -76,8 +76,8 @@ elsewhere: Hors écran — philosophie, science-fiction et natation. En ligne �
 # --- Variant D "Specialist" (see pl.yaml) ---
 pro:
   eyebrow: "Tomasz Olchawa · Tech Lead · architecte de solutions IA · Cracovie"
-  title: "L'IA en production pour des produits complexes et des systèmes d'entreprise."
-  lead: "Architecture de solutions d'IA, RAG, agents basés sur MCP et intégration aux systèmes d'entreprise — de l'exigence produit à une production stable, avec plus de 20 ans de développement logiciel dans sept secteurs."
+  title: "Architecte logiciel avec plus de 20 ans d'expérience, aujourd'hui centré sur l'IA."
+  lead: "Des systèmes de messagerie aérienne et bancaires aux fonctionnalités basées sur les LLM et aux agents MCP : une connaissance fine du comportement des vrais systèmes en production, alliée à une réelle curiosité pour ce que permettent les nouvelles technologies. Ouvert aux nouveaux outils, méfiant envers les modes, attaché à ce que ça fonctionne."
   ctaMain: "Parlons-en sur LinkedIn"
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: "Lire comment je pense"
