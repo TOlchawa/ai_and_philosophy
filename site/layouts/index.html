@@ -1,7 +1,11 @@
 {{ define "main" }}
 {{/* Start page = page about the author. Text: data/about/<lang>.yaml.
-     Look: params.homeVariant in hugo.toml picks partials/home-<variant>.html and static/home-<variant>.css. */}}
+     Languages with data/portfolio/<lang>.yaml get the portfolio layout (home-e.html), the others home-<variant>.html. */}}
 {{ $posts := where site.RegularPages "Section" "blog" }}
 {{ $ctx := dict "d" (index site.Data.about site.Language.Lang) "n" (string (len $posts)) "latest" (first 3 $posts.ByDate.Reverse) }}
+{{ with index site.Data.portfolio site.Language.Lang }}
+{{ partial "home-e.html" (merge $ctx (dict "v" .)) }}
+{{ else }}
 {{ partial (printf "home-%s.html" (site.Params.homeVariant | default "a")) $ctx }}
+{{ end }}
 {{ end }}

@@ -1,0 +1,80 @@
+# Portfolio layer of the start page (preview of the recruiter-audit proposal). EN.
+# [[...]] = a fact the owner still has to give or approve; shown highlighted on the page.
+eyebrow: "Tomasz Olchawa · Kraków · hybrid or remote"
+roles: "Tech Lead and AI Solution Architect: production GenAI integrated with enterprise systems."
+lead: "20+ years shipping software in seven industries. LLM-based recommendations in production, agents with MCP, and team standards for AI-assisted development, leading teams of up to six engineers."
+cta:
+  - {t: "Selected work", u: "#work", main: true}
+  - {t: "Download CV", u: "[[/cv/TomaszOlchawa-CV.pdf]]"}
+  - {t: "LinkedIn", u: "https://www.linkedin.com/in/olchawatomasz/"}
+numbers:
+  - {num: "20+", label: "years in production"}
+  - {num: "7", label: "industries"}
+  - {num: "6", label: "engineers in the teams I lead"}
+  - {num: "10+", label: "years as a team lead [[confirm]]"}
+caseLink: "See the case"
+workKicker: "Selected work"
+workTitle: "What I delivered, how I decided, what came out"
+labels: {problem: "Problem", role: "My role", solution: "Solution", decision: "Decision", quality: "Quality and risk", result: "Result"}
+cases:
+  - id: qvc
+    org: "QVC"
+    years: "2021–2026"
+    t: "LLM-based recommendations for e-commerce on four markets"
+    tags: ["LLM", "embeddings", "RAG", "Azure OpenAI", "Java"]
+    problem: "Recommendations for a platform serving the US, Japan, Germany and the UK — hundreds of thousands of users a week."
+    role: "Senior engineer and technical lead in a team of 4–6. [[Which architecture decisions were yours?]]"
+    solution: "Purchase history → an interest profile written by an LLM → embeddings → recommendation vectors. Plus automatic video descriptions and on-screen host identification."
+    decision: "[[Why a text profile from an LLM instead of embeddings computed straight from purchases?]]"
+    quality: "Fallback paths kept customer-facing flows working through backend incidents. [[How was profile quality measured?]]"
+    result: "[[CTR, conversion or editorial time saved — what can be published?]]"
+  - id: openx
+    org: "OpenX"
+    years: "2020–2021"
+    t: "Real-time ad auctions measured in milliseconds"
+    tags: ["JVM", "BEAM", "BigQuery", "Kubernetes"]
+    problem: "An ad exchange where a response slower than a few tens of milliseconds at p95 means a lost auction."
+    role: "Senior engineer: microservices on the JVM and BEAM, analytics pipelines in BigQuery for North America, Europe and Asia."
+    solution: "Distributed processing of high-volume micro-transactions; billing and settlement at micro-cent precision across currencies."
+    decision: "Rounding at that scale carried a five-figure daily revenue exposure, so settlement accuracy was a design constraint, not a detail."
+    quality: "[[How was correctness of settlement verified?]]"
+    result: "[[Latency, billing errors or cost — what improved?]]"
+  - id: sabre
+    org: "Sabre"
+    years: "2006–2016"
+    t: "Global messaging infrastructure and ten years of leading the team"
+    tags: ["Java", "JMS", "IBM MQ", "TIBCO", "Oracle"]
+    problem: "Travel-industry partners worldwide talking to Sabre Web Services."
+    role: "Team lead of 2–5 developers for almost a decade: design, delivery, releases and production support."
+    solution: "Message-driven infrastructure on JMS, IBM MQ and TIBCO over Oracle."
+    decision: "[[One trade-off you can describe]]"
+    quality: "Full delivery cycle owned by the team, including production support through years of platform growth."
+    result: "[[Message volume, availability or number of partners — what can be published?]]"
+problemCases: [qvc, "", "", "", openx, sabre]
+leadKicker: "How I lead"
+leadTitle: "Four rules I bring to a team"
+principles:
+  - {t: "Spec before code — also when AI writes the code", d: "I set how the team uses coding assistants: specification first, review discipline, verification of generated output."}
+  - {t: "Code review as teaching, not control", d: "Mentoring 1–3 engineers at a time at QVC; review culture and onboarding in every team I led."}
+  - {t: "Ownership of production", d: "Fallback paths at QVC; releases and production support at Sabre for a decade."}
+  - {t: "Decisions with their trade-off on paper", d: "[[One decision record you can show]]"}
+techNote: "Bigger words are the ones I use more often, more recently and for longer."
+expKicker: "Experience"
+expTitle: "Seven industries, one rule — it works in production"
+exp:
+  - {years: "2026 – now", b: "Payments", o: "Infosys · client Visa", r: "Lead Software Engineer", d: "Technical lead of the team; standards for working with AI."}
+  - {years: "2021 – 2026", b: "E-commerce", o: "QVC", r: "Senior Software Engineer", d: "LLM-based recommendations; four markets."}
+  - {years: "2020 – 2021", b: "Real-time ads", o: "OpenX", r: "Senior Software Engineer", d: "Real-time bidding on the JVM and BEAM."}
+  - {years: "2018 – 2020", b: "Security", o: "ASSA ABLOY", r: "Software Developer", d: "CLIQ smart key management."}
+  - {years: "2016 – 2018", b: "Banking", o: "Luxoft · client UBS", r: "Senior Software Developer", d: "Message-driven integration of wealth-management systems."}
+  - {years: "2006 – 2016", b: "Travel", o: "Sabre", r: "Lead Software Developer", d: "Global messaging behind Sabre Web Services; led the team."}
+  - {years: "1997 – 2006", b: "Test automation", o: "Parasoft, Comarch", r: "Developer, team lead, project manager", d: "Automated database testing tools, decision support, CRM."}
+contactTitle: "Got a problem that doesn't fit into one technology?"
+contactText: "I'm open to Tech Lead and AI Solution Architect roles."
+contactMeta: "Kraków · hybrid or remote · employment contract"
+contactBtns:
+  - {t: "Download CV", u: "[[/cv/TomaszOlchawa-CV.pdf]]", main: true}
+  - {t: "LinkedIn", u: "https://www.linkedin.com/in/olchawatomasz/"}
+  - {t: "E-mail", u: "[[mailto:address]]"}
+  - {t: "GitHub", u: "https://github.com/TOlchawa"}
+seoTitle: "Tomasz Olchawa — Tech Lead & AI Solution Architect"

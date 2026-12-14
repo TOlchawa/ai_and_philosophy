@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ with index site.Data.portfolio site.Language.Lang }}{{ .seoTitle }}{{ else }}{{ .Site.Title }}{{ end }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
   <meta name="color-scheme" content="light dark">
   {{/* Loaded before the page is drawn, so a saved dark theme never flashes light. */}}
   <script src="/theme.js"></script>
@@ -11,7 +11,16 @@
   <link rel="stylesheet" href="/style.css">
   {{ $v := site.Params.homeVariant | default "a" }}
   {{ if .IsHome }}<link rel="stylesheet" href="/home-{{ $v }}.css">
-  {{ with index site.Data.about site.Language.Lang }}<meta name="description" content="{{ .name }} · {{ .pro.title }} {{ .pro.lead }}">{{ end }}{{ end }}
+  {{ with index site.Data.about site.Language.Lang }}<meta name="description" content="{{ .name }} · {{ .pro.title }} {{ .pro.lead }}">{{ end }}
+  {{ with index site.Data.portfolio site.Language.Lang }}
+  {{/* Link previews (LinkedIn, messengers) and who this page is about, for search engines. JSON-LD is data, not a script that runs. */}}
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ .seoTitle }}">
+  <meta property="og:description" content="{{ .roles }}">
+  <meta property="og:url" content="{{ $.Permalink }}">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Person" "name" "Tomasz Olchawa" "jobTitle" "Tech Lead · AI Solution Architect" "url" site.BaseURL "address" (dict "@type" "PostalAddress" "addressLocality" "Kraków" "addressCountry" "PL") "sameAs" (slice "https://www.linkedin.com/in/olchawatomasz/" "https://github.com/TOlchawa") | jsonify | safeJS }}</script>
+  {{ end }}{{ end }}
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">{{ end }}
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
   {{ end }}

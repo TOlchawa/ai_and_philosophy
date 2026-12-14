@@ -1,0 +1,101 @@
+{{/* Start page with the portfolio layer (recruiter-audit proposal): hero with target roles, seniority numbers,
+     problems linked to selected work, case studies, how I lead, technologies, experience, lab, contact.
+     Text: data/portfolio/<lang>.yaml + the pro block of data/about/<lang>.yaml (problems, lab, tech groups). */}}
+{{ $d := .d }}{{ $p := $d.pro }}{{ $v := .v }}{{ $n := .n }}
+{{ $tech := 0 }}{{ range site.Data.tech.groups }}{{ $tech = add $tech (len .items) }}{{ end }}
+<div class="d">
+
+  <section class="d-hero">
+    <p class="d-eyebrow"><span class="dot" aria-hidden="true"></span>{{ $v.eyebrow }}</p>
+    <h1>{{ $p.title }}</h1>
+    <p class="e-roles">{{ $v.roles }}</p>
+    <p class="d-lead">{{ $v.lead }}</p>
+    <p class="d-cta">{{ range $v.cta }}{{ partial "btn.html" . }}{{ end }}</p>
+  </section>
+
+  <ul class="d-nums">{{ range $v.numbers }}<li><b>{{ .num }}</b><span>{{ partial "todo.html" .label }}</span></li>{{ end }}</ul>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $p.problemsKicker }}</p>
+    <h2>{{ $p.problemsTitle }}</h2>
+    <div class="d-problems">
+      {{ range $i, $c := $p.problems }}
+      <article class="card{{ if .ai }} ai{{ end }}">
+        {{ if .ai }}<span class="ai-badge">AI</span>{{ end }}
+        <h3>{{ .q }}</h3>
+        <p>{{ .a }}</p>
+        <ul class="tags">{{ range .t }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ with index $v.problemCases $i }}<a class="e-caselink" href="#case-{{ . }}">{{ $v.caseLink }} →</a>{{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="d-sec" id="work">
+    <p class="kicker">{{ $v.workKicker }}</p>
+    <h2>{{ $v.workTitle }}</h2>
+    <div class="e-cases">
+      {{ range $c := $v.cases }}
+      <article class="e-case" id="case-{{ $c.id }}">
+        <div class="e-head">
+          <p class="e-org"><b>{{ $c.org }}</b> · {{ $c.years }}</p>
+          <h3>{{ $c.t }}</h3>
+          <ul class="tags">{{ range $c.tags }}<li>{{ . }}</li>{{ end }}</ul>
+        </div>
+        <dl>
+          {{ range $k := slice "problem" "role" "solution" "decision" "quality" "result" }}
+          <div class="e-row e-{{ $k }}"><dt>{{ index $v.labels $k }}</dt><dd>{{ partial "todo.html" (index $c $k) }}</dd></div>
+          {{ end }}
+        </dl>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $v.leadKicker }}</p>
+    <h2>{{ $v.leadTitle }}</h2>
+    <ol class="e-principles">{{ range $v.principles }}<li><h3>{{ .t }}</h3><p>{{ partial "todo.html" .d }}</p></li>{{ end }}</ol>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $p.stackKicker }}</p>
+    <h2>{{ $p.stackTitle }} <span class="d-count">{{ $tech }}</span></h2>
+    <p class="e-technote">{{ $v.techNote }}</p>
+    <div class="d-words">
+      {{ range site.Data.tech.groups }}
+      <div>
+        <h3>{{ index $p.techGroups .id }}</h3>
+        <p>{{ range sort .items "w" "desc" }}<span class="w{{ .w }}">{{ .name }}</span> {{ end }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $v.expKicker }}</p>
+    <h2>{{ $v.expTitle }}</h2>
+    <ol class="e-exp">{{ range $v.exp }}<li><span class="y">{{ .years }}</span><span class="b">{{ .b }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}</span></li>{{ end }}</ol>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $p.labKicker }}</p>
+    <h2>{{ $p.labTitle }}</h2>
+    <div class="d-lab">
+      {{ range $p.lab }}
+      <a class="lab" href="{{ .u }}"><h3>{{ replace .t "{posts}" $n }} <span aria-hidden="true">↗</span></h3><p>{{ .d }}</p></a>
+      {{ end }}
+    </div>
+    <div class="d-latest">
+      <p class="kicker">{{ $d.writing.latest }}</p>
+      {{ partial "latest.html" .latest }}
+    </div>
+  </section>
+
+  <section class="d-end" id="contact">
+    <h2>{{ $v.contactTitle }}</h2>
+    <p>{{ $v.contactText }}</p>
+    <p class="d-cta">{{ range $v.contactBtns }}{{ partial "btn.html" . }}{{ end }}</p>
+    <p class="e-meta">{{ $v.contactMeta }}</p>
+  </section>
+</div>

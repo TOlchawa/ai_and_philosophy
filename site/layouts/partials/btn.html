@@ -1,0 +1,3 @@
+{{/* A button from data/portfolio: {t, u, main}. A [[...]] URL is not decided yet: shown marked, links nowhere. */}}
+{{ $todo := strings.HasPrefix .u "[[" }}
+<a class="btn{{ if .main }} btn-main{{ end }}{{ if $todo }} btn-todo{{ end }}" href="{{ if $todo }}#{{ else }}{{ .u }}{{ end }}"{{ if $todo }} title="{{ strings.TrimSuffix "]]" (strings.TrimPrefix "[[" .u) }}"{{ end }}>{{ .t }}{{ if .main }} <span aria-hidden="true">→</span>{{ end }}</a>

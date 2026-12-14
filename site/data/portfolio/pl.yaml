@@ -1,0 +1,80 @@
+# Warstwa portfolio strony startowej (podgląd propozycji po audycie). PL.
+# [[...]] = fakt do uzupełnienia lub potwierdzenia przez właściciela; na stronie podświetlony.
+eyebrow: "Tomasz Olchawa · Kraków · hybrydowo lub zdalnie"
+roles: "Tech Lead i architekt rozwiązań AI: produkcyjne GenAI zintegrowane z systemami firmy."
+lead: "20+ lat dostarczania oprogramowania w siedmiu branżach. Rekomendacje oparte na LLM w produkcji, agenci z MCP i standardy pracy zespołu z AI przy kodzie, w zespołach do sześciu inżynierów."
+cta:
+  - {t: "Wybrane wdrożenia", u: "#work", main: true}
+  - {t: "Pobierz CV", u: "[[/cv/TomaszOlchawa-CV.pdf]]"}
+  - {t: "LinkedIn", u: "https://www.linkedin.com/in/olchawatomasz/"}
+numbers:
+  - {num: "20+", label: "lat w produkcji"}
+  - {num: "7", label: "branż"}
+  - {num: "6", label: "inżynierów w prowadzonych zespołach"}
+  - {num: "10+", label: "lat jako lider zespołu [[potwierdź]]"}
+caseLink: "Zobacz wdrożenie"
+workKicker: "Wybrane wdrożenia"
+workTitle: "Co dostarczyłem, jak zdecydowałem, jaki był wynik"
+labels: {problem: "Problem", role: "Moja rola", solution: "Rozwiązanie", decision: "Decyzja", quality: "Jakość i ryzyko", result: "Wynik"}
+cases:
+  - id: qvc
+    org: "QVC"
+    years: "2021–2026"
+    t: "Rekomendacje oparte na LLM dla e-commerce na czterech rynkach"
+    tags: ["LLM", "embeddingi", "RAG", "Azure OpenAI", "Java"]
+    problem: "Rekomendacje dla platformy w USA, Japonii, Niemczech i Wielkiej Brytanii — setki tysięcy użytkowników tygodniowo."
+    role: "Senior engineer i lider techniczny w zespole 4–6 osób. [[Które decyzje architektoniczne były Twoje?]]"
+    solution: "Historia zakupów → profil zainteresowań napisany przez LLM → embeddingi → wektory rekomendacji. Do tego automatyczne opisy wideo i rozpoznawanie prowadzących."
+    decision: "[[Dlaczego profil tekstowy z LLM zamiast embeddingów liczonych wprost z zakupów?]]"
+    quality: "Ścieżki awaryjne utrzymywały działanie stron klienta przy awariach backendu. [[Jak mierzyliście jakość profili?]]"
+    result: "[[CTR, konwersja, czas pracy redakcji — co można podać?]]"
+  - id: openx
+    org: "OpenX"
+    years: "2020–2021"
+    t: "Aukcje reklam w czasie rzeczywistym liczone w milisekundach"
+    tags: ["JVM", "BEAM", "BigQuery", "Kubernetes"]
+    problem: "Giełda reklam, w której odpowiedź wolniejsza niż kilkadziesiąt milisekund (p95) oznacza przegraną aukcję."
+    role: "Senior engineer: mikroserwisy na JVM i BEAM, potoki analityczne w BigQuery dla Ameryki Północnej, Europy i Azji."
+    solution: "Rozproszone przetwarzanie dużego wolumenu mikrotransakcji; rozliczenia z dokładnością do mikrocenta w wielu walutach."
+    decision: "Zaokrąglanie przy tej skali to pięciocyfrowa dzienna ekspozycja przychodu, więc dokładność rozliczeń była wymaganiem projektu, a nie detalem."
+    quality: "[[Jak sprawdzaliście poprawność rozliczeń?]]"
+    result: "[[Opóźnienie, błędy rozliczeń, koszt — co się poprawiło?]]"
+  - id: sabre
+    org: "Sabre"
+    years: "2006–2016"
+    t: "Globalna infrastruktura komunikatów i dziesięć lat prowadzenia zespołu"
+    tags: ["Java", "JMS", "IBM MQ", "TIBCO", "Oracle"]
+    problem: "Partnerzy branży turystycznej na całym świecie komunikujący się z Sabre Web Services."
+    role: "Lider zespołu 2–5 programistów przez prawie dekadę: projekt, wdrożenie, wydania i utrzymanie produkcji."
+    solution: "Infrastruktura komunikatów na JMS, IBM MQ i TIBCO nad Oracle."
+    decision: "[[Jeden kompromis, który możesz opisać]]"
+    quality: "Pełny cykl dostarczania po stronie zespołu, łącznie z utrzymaniem produkcji przez lata wzrostu platformy."
+    result: "[[Wolumen komunikatów, dostępność, liczba partnerów — co można podać?]]"
+problemCases: [qvc, "", "", "", openx, sabre]
+leadKicker: "Jak prowadzę zespół"
+leadTitle: "Cztery zasady, które wnoszę do zespołu"
+principles:
+  - {t: "Specyfikacja przed kodem — także gdy kod pisze AI", d: "Ustalam, jak zespół używa asystentów kodu: najpierw specyfikacja, dyscyplina code review, weryfikacja wygenerowanego kodu."}
+  - {t: "Code review jako nauka, nie kontrola", d: "Mentoring 1–3 osób naraz w QVC; kultura review i wdrażanie nowych osób w każdym zespole, który prowadziłem."}
+  - {t: "Odpowiedzialność za produkcję", d: "Ścieżki awaryjne w QVC; wydania i utrzymanie produkcji w Sabre przez dekadę."}
+  - {t: "Decyzje z kompromisem na piśmie", d: "[[Jeden zapis decyzji, który możesz pokazać]]"}
+techNote: "Większe są te, których używam częściej, świeżej i dłużej."
+expKicker: "Doświadczenie"
+expTitle: "Siedem branż, jedna zasada — działa w produkcji"
+exp:
+  - {years: "2026 – dziś", b: "Płatności", o: "Infosys · klient Visa", r: "Lead Software Engineer", d: "Prowadzenie techniczne zespołu i standardy pracy z AI."}
+  - {years: "2021 – 2026", b: "E-commerce", o: "QVC", r: "Senior Software Engineer", d: "Rekomendacje oparte na LLM; cztery rynki."}
+  - {years: "2020 – 2021", b: "Reklama RTB", o: "OpenX", r: "Senior Software Engineer", d: "Aukcje w czasie rzeczywistym na JVM i BEAM."}
+  - {years: "2018 – 2020", b: "Bezpieczeństwo", o: "ASSA ABLOY", r: "Software Developer", d: "System zarządzania kluczami CLIQ."}
+  - {years: "2016 – 2018", b: "Bankowość", o: "Luxoft · klient UBS", r: "Senior Software Developer", d: "Integracja systemów bankowości prywatnej oparta na komunikatach."}
+  - {years: "2006 – 2016", b: "Turystyka", o: "Sabre", r: "Lead Software Developer", d: "Globalna infrastruktura komunikatów Sabre Web Services; prowadzenie zespołu."}
+  - {years: "1997 – 2006", b: "Testowanie automatyczne", o: "Parasoft, Comarch", r: "Programista, lider zespołu, kierownik projektu", d: "Narzędzia do automatycznego testowania baz danych, wspomaganie decyzji, CRM."}
+contactTitle: "Masz problem, który nie mieści się w jednej technologii?"
+contactText: "Jestem otwarty na role Tech Leada i architekta rozwiązań AI."
+contactMeta: "Kraków · hybrydowo lub zdalnie · umowa o pracę"
+contactBtns:
+  - {t: "Pobierz CV", u: "[[/cv/TomaszOlchawa-CV.pdf]]", main: true}
+  - {t: "LinkedIn", u: "https://www.linkedin.com/in/olchawatomasz/"}
+  - {t: "E-mail", u: "[[mailto:adres]]"}
+  - {t: "GitHub", u: "https://github.com/TOlchawa"}
+seoTitle: "Tomasz Olchawa — Tech Lead i architekt rozwiązań AI"
