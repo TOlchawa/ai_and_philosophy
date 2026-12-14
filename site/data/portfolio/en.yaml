@@ -1,0 +1,91 @@
+# Portfolio start page (preview). Audience: a Product Owner / hiring manager. Full-time role, not consulting.
+# [[...]] = a fact the owner still has to give or approve; shown highlighted on the page.
+seoTitle: "Tomasz Olchawa — AI Solution Architect & Tech Lead"
+eyebrow: "Tomasz Olchawa · AI Solution Architect & Tech Lead · Kraków"
+title: "Production AI for complex products and enterprise systems."
+roles: "I design and deliver production AI systems for complex products and enterprise environments."
+lead: "AI Solution Architect and Tech Lead specialising in RAG, MCP-based agents, enterprise integration and AI platform architecture — backed by 20+ years of building production software."
+cta:
+  - {t: "Selected work", u: "#work", main: true}
+  - {t: "Download CV", u: "[[/cv/TomaszOlchawa-CV.pdf]]"}
+  - {t: "LinkedIn", u: "https://www.linkedin.com/in/olchawatomasz/"}
+numbers:
+  - {num: "20+", label: "years building production software"}
+  - {num: "7", label: "industries"}
+  - {num: "[[X]]", label: "engineers in the team I led"}
+deliverKicker: "What I deliver"
+deliverTitle: "From product requirement to AI that runs in production"
+deliver:
+  - {t: "AI architecture for real products", d: "Translating product requirements into solution architecture, technology choices and an implementation path."}
+  - {t: "AI integrated with enterprise systems", d: "Connecting RAG systems and agents with existing data, APIs, permissions and business workflows."}
+  - {t: "From promising AI to reliable production", d: "Improving integration, evaluation, reliability and observability of existing AI solutions."}
+  - {t: "Technical leadership", d: "Leading engineering teams, making architectural decisions and setting practical standards for AI-assisted development."}
+workKicker: "Selected work"
+workTitle: "Projects I designed and delivered"
+cases:
+  - id: qvc
+    main: true
+    org: "QVC"
+    years: "2021–2026"
+    t: "LLM-based recommendations for e-commerce on four markets"
+    tags: ["LLM", "embeddings", "vector search", "Azure OpenAI", "Java"]
+    flow: ["Purchase history", "LLM interest profile", "Embeddings", "Vector search", "Recommendations API", "Storefront · US, JP, DE, UK"]
+    flowNote: "General architecture, no confidential data. A fallback path keeps the storefront working when a backend fails."
+    rows:
+      - {l: "Product problem", v: "[[What problem did the recommendations solve for the product?]]"}
+      - {l: "My architecture decisions", v: "[[Which decisions were yours?]]"}
+      - {l: "What I implemented", v: "[[Which parts did you build yourself?]]"}
+      - {l: "Integration and constraints", v: "IBM MQ, Couchbase and legacy mainframe systems; fallback paths for backend incidents. [[Anything else before go-live?]]"}
+      - {l: "Result", v: "In production for a platform with hundreds of thousands of weekly users. [[Quality, conversion or engagement — a number or a qualitative change]]"}
+  - id: openx
+    org: "OpenX"
+    years: "2020–2021"
+    t: "Real-time ad auctions measured in milliseconds"
+    tags: ["JVM", "BEAM", "BigQuery"]
+    rows:
+      - {l: "Problem", v: "An ad exchange where a response slower than a few tens of milliseconds at p95 means a lost auction."}
+      - {l: "Scope", v: "Microservices on the JVM and BEAM; billing at micro-cent precision across currencies, where rounding carried a five-figure daily revenue exposure."}
+  - id: sabre
+    org: "Sabre"
+    years: "2006–2016"
+    t: "Global messaging infrastructure; ten years leading the team"
+    tags: ["Java", "JMS", "IBM MQ", "TIBCO"]
+    rows:
+      - {l: "Problem", v: "Travel-industry partners worldwide connecting to Sabre Web Services."}
+      - {l: "Scope", v: "Team lead of 2–5 developers for almost a decade: design, delivery, releases and production support."}
+agentsKicker: "Agents and MCP"
+agentsTitle: "What exists, and how far it got"
+statusNames: {internal: "Used internally", demo: "Working demo", poc: "Proof of concept", design: "Architecture design"}
+agents:
+  - {status: internal, t: "[[Name of an internal agent / MCP solution]]", d: "[[What it does and who uses it — team or organisation]]"}
+  - {status: internal, t: "AI knowledge system for daily work", d: "Custom Claude Code skills, commands and hooks maintaining an auto-updated, linked knowledge base. [[Confirm it may be named here]]"}
+  - {status: poc, t: "[[Another solution]]", d: "[[One sentence]]"}
+leadKicker: "How I lead"
+leadTitle: "Four rules I bring to a team"
+principles:
+  - {t: "Spec before code — also when AI writes the code", d: "I set how the team uses coding assistants: specification first, review discipline, verification of generated output."}
+  - {t: "Code review as teaching, not control", d: "Mentoring 1–3 engineers at a time at QVC; review culture and onboarding in every team I led."}
+  - {t: "Ownership of production", d: "Fallback paths at QVC; releases and production support at Sabre for a decade."}
+  - {t: "Decisions with their trade-off on paper", d: "[[One decision record you can show]]"}
+techNote: "Bigger words are the ones I use more often, more recently and for longer."
+expKicker: "Experience"
+expTitle: "Seven industries, one rule — it works in production"
+exp:
+  - {years: "2026 – now", b: "Payments", o: "Infosys · client Visa", r: "Lead Software Engineer", d: "Technical lead of the team; standards for working with AI."}
+  - {years: "2021 – 2026", b: "E-commerce", o: "QVC", r: "Senior Software Engineer", d: "LLM-based recommendations; four markets."}
+  - {years: "2020 – 2021", b: "Real-time ads", o: "OpenX", r: "Senior Software Engineer", d: "Real-time bidding on the JVM and BEAM."}
+  - {years: "2018 – 2020", b: "Security", o: "ASSA ABLOY", r: "Software Developer", d: "CLIQ smart key management."}
+  - {years: "2016 – 2018", b: "Banking", o: "Luxoft · client UBS", r: "Senior Software Developer", d: "Message-driven integration of wealth-management systems."}
+  - {years: "2006 – 2016", b: "Travel", o: "Sabre", r: "Lead Software Developer", d: "Global messaging behind Sabre Web Services; led the team."}
+  - {years: "1997 – 2006", b: "Test automation", o: "Parasoft, Comarch", r: "Developer, team lead, project manager", d: "Automated database testing tools, decision support, CRM."}
+writingKicker: "Writing"
+writingTitle: "Notes on AI and engineering practice"
+writingText: "{posts} essays on verification, code review and how LLMs change the way engineers work."
+writingLink: {t: "Read the blog", u: "/blog/"}
+contactTitle: "Open to AI Solution Architect and Tech Lead roles."
+contactText: "Full-time, Kraków-based, hybrid or remote."
+contactBtns:
+  - {t: "Download CV", u: "[[/cv/TomaszOlchawa-CV.pdf]]", main: true}
+  - {t: "LinkedIn", u: "https://www.linkedin.com/in/olchawatomasz/"}
+  - {t: "E-mail", u: "[[mailto:address]]"}
+  - {t: "GitHub", u: "https://github.com/TOlchawa"}

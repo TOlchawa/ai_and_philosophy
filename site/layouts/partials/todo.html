@@ -1,0 +1,2 @@
+{{/* Text from data/portfolio with [[...]] (facts still to confirm) shown as highlighted marks. */}}
+{{ return (replaceRE `\[\[(.*?)\]\]` `<mark class="todo">$1</mark>` (htmlEscape .) | safeHTML) }}

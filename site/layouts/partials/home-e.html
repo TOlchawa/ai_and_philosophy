@@ -1,0 +1,97 @@
+{{/* Start page as a portfolio for a full-time AI Solution Architect / Tech Lead role. Reader: a Product Owner or
+     hiring manager. Order: hero, numbers, what I deliver, evidence (case studies), agents and MCP by status,
+     how I lead, experience, technologies, writing, contact. Text: data/portfolio/<lang>.yaml
+     ([[...]] = still to confirm, shown highlighted); tech groups from data/about/<lang>.yaml, tech list from data/tech.yaml. */}}
+{{ $d := .d }}{{ $p := $d.pro }}{{ $v := .v }}{{ $n := .n }}
+{{ $tech := 0 }}{{ range site.Data.tech.groups }}{{ $tech = add $tech (len .items) }}{{ end }}
+<div class="d">
+
+  <section class="d-hero">
+    <p class="d-eyebrow"><span class="dot" aria-hidden="true"></span>{{ $v.eyebrow }}</p>
+    <h1>{{ $v.title }}</h1>
+    <p class="e-roles">{{ $v.roles }}</p>
+    <p class="d-lead">{{ $v.lead }}</p>
+    <p class="d-cta">{{ range $v.cta }}{{ partial "btn.html" . }}{{ end }}</p>
+  </section>
+
+  <ul class="d-nums">{{ range $v.numbers }}<li><b>{{ partial "todo.html" .num }}</b><span>{{ partial "todo.html" .label }}</span></li>{{ end }}</ul>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $v.deliverKicker }}</p>
+    <h2>{{ $v.deliverTitle }}</h2>
+    <ol class="e-deliver">{{ range $v.deliver }}<li><h3>{{ .t }}</h3><p>{{ .d }}</p></li>{{ end }}</ol>
+  </section>
+
+  <section class="d-sec" id="work">
+    <p class="kicker">{{ $v.workKicker }}</p>
+    <h2>{{ $v.workTitle }}</h2>
+    <div class="e-cases">
+      {{ range $c := $v.cases }}
+      <article class="e-case{{ if $c.main }} e-main{{ end }}" id="case-{{ $c.id }}">
+        <div class="e-head">
+          <p class="e-org"><b>{{ $c.org }}</b> · {{ $c.years }}</p>
+          <h3>{{ $c.t }}</h3>
+          <ul class="tags">{{ range $c.tags }}<li>{{ . }}</li>{{ end }}</ul>
+        </div>
+        <div>
+          {{ with $c.flow }}
+          <figure class="e-flow">
+            <ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol>
+            <figcaption>{{ $c.flowNote }}</figcaption>
+          </figure>
+          {{ end }}
+          <dl>{{ range $c.rows }}<div class="e-row"><dt>{{ .l }}</dt><dd>{{ partial "todo.html" .v }}</dd></div>{{ end }}</dl>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $v.agentsKicker }}</p>
+    <h2>{{ $v.agentsTitle }}</h2>
+    <ul class="e-agents">{{ range $v.agents }}<li><span class="e-status s-{{ .status }}">{{ index $v.statusNames .status }}</span><h3>{{ partial "todo.html" .t }}</h3><p>{{ partial "todo.html" .d }}</p></li>{{ end }}</ul>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $v.leadKicker }}</p>
+    <h2>{{ $v.leadTitle }}</h2>
+    <ol class="e-principles">{{ range $v.principles }}<li><h3>{{ .t }}</h3><p>{{ partial "todo.html" .d }}</p></li>{{ end }}</ol>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $v.expKicker }}</p>
+    <h2>{{ $v.expTitle }}</h2>
+    <ol class="e-exp">{{ range $v.exp }}<li><span class="y">{{ .years }}</span><span class="b">{{ .b }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}</span></li>{{ end }}</ol>
+  </section>
+
+  <section class="d-sec">
+    <p class="kicker">{{ $p.stackKicker }}</p>
+    <h2>{{ $p.stackTitle }} <span class="d-count">{{ $tech }}</span></h2>
+    <p class="e-technote">{{ $v.techNote }}</p>
+    <div class="d-words">
+      {{ range site.Data.tech.groups }}
+      <div>
+        <h3>{{ index $p.techGroups .id }}</h3>
+        <p>{{ range sort .items "w" "desc" }}<span class="w{{ .w }}">{{ .name }}</span> {{ end }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="d-sec e-writing">
+    <div>
+      <p class="kicker">{{ $v.writingKicker }}</p>
+      <h2>{{ $v.writingTitle }}</h2>
+      <p>{{ replace $v.writingText "{posts}" $n }}</p>
+      <p><a class="btn" href="{{ $v.writingLink.u }}">{{ $v.writingLink.t }}</a></p>
+    </div>
+    <div class="d-latest">{{ partial "latest.html" .latest }}</div>
+  </section>
+
+  <section class="d-end" id="contact">
+    <h2>{{ $v.contactTitle }}</h2>
+    <p>{{ $v.contactText }}</p>
+    <p class="d-cta">{{ range $v.contactBtns }}{{ partial "btn.html" . }}{{ end }}</p>
+  </section>
+</div>
