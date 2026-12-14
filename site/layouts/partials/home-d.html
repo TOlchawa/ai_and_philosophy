@@ -72,6 +72,11 @@
     <ol class="d-path">{{ range $d.path }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}</span></li>{{ end }}</ol>
   </section>
 
+  {{ with $d.education }}<section class="d-sec">
+    <p class="kicker">{{ $p.eduTitle }}</p>
+    <ol class="d-path">{{ range . }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}</span></li>{{ end }}</ol>
+  </section>{{ end }}
+
   <section class="d-end">
     <h2>{{ $p.endTitle }}</h2>
     <p>{{ $p.endText }}</p>

@@ -62,7 +62,11 @@ path:
   - years: "1997 – 2006"
     r: "Entwickler, Teamleiter, Projektleiter"
     o: Parasoft, Comarch
-    d: "Entscheidungsunterstützungssysteme, Werkzeuge für automatisierte Datenbanktests, CRM. Master in Informatik an der Jagiellonen-Universität — ein evolutionärer Algorithmus zum Zusammenführen von Graphen."
+    d: "Entscheidungsunterstützungssysteme, Werkzeuge für automatisierte Datenbanktests, CRM."
+education:
+  - r: "Master in Informatik"
+    o: "Jagiellonen-Universität"
+    d: "Masterarbeit: ein evolutionärer Algorithmus zum Zusammenführen von Graphen."
 stats:
   - num: "20+"
     label: Jahre Softwareentwicklung
@@ -156,5 +160,6 @@ pro:
       u: /de/blog/
       d: "Was KI an der Arbeit von Ingenieuren verändert und warum die Philosophie immer wiederkehrt. Auf Deutsch, Englisch, Polnisch und Französisch."
   pathTitle: "Der Weg in Kürze"
+  eduTitle: "Ausbildung"
   endTitle: "Ein Problem, das nicht in eine Technologie passt?"
   endText: "Schreiben Sie mir auf LinkedIn oder schauen Sie auf GitHub vorbei."

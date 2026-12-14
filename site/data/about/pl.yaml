@@ -62,7 +62,11 @@ path:
   - years: "1997 – 2006"
     r: "Programista, lider zespołu, kierownik projektu"
     o: Parasoft, Comarch
-    d: "Systemy wspomagania decyzji, narzędzia do automatycznego testowania baz danych, CRM. Magisterium z informatyki na UJ — algorytm ewolucyjny do łączenia grafów."
+    d: "Systemy wspomagania decyzji, narzędzia do automatycznego testowania baz danych, CRM."
+education:
+  - r: "Magister informatyki"
+    o: "Uniwersytet Jagielloński"
+    d: "Praca magisterska: algorytm ewolucyjny do łączenia grafów."
 stats:
   - num: "20+"
     label: lat tworzenia oprogramowania
@@ -156,5 +160,6 @@ pro:
       u: /pl/blog/
       d: Co AI zmienia w pracy inżyniera i dlaczego przy tym ciągle wraca filozofia. Po polsku, angielsku, francusku i niemiecku.
   pathTitle: Droga w skrócie
+  eduTitle: "Edukacja"
   endTitle: Masz problem, który nie mieści się w jednej technologii?
   endText: Napisz do mnie na LinkedIn albo zajrzyj na GitHub.
