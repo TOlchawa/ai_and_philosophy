@@ -1,8 +1,8 @@
 # Technology mosaic on the start page, built from the CVs (job dates). Same for every language.
-# Groups only order the file; the page shows one mosaic. "ai" items get the accent colour.
+# Each group is one block on the page (titles in data/about/<lang>.yaml, pro.techGroups).
 # w: 1-5 = how often, how recently and how long I use(d) it (5 = daily, for years; 1 = rarely, long ago or briefly).
-#   It sets the size of the tile on the page; the biggest come first.
-# when: optional, printed small on the tile (years, "PoC", ...).
+#   It sets the size of the word on the page; within a group the biggest come first.
+# when: years of use, for reference only (not shown on the page).
 groups:
   - id: ai
     items:
