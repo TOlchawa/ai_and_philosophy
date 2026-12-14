@@ -16,7 +16,7 @@ groups:
       - {name: Anthropic API, w: 4}
       - {name: Azure OpenAI, w: 4}
       - {name: Azure AI Foundry, w: 2}
-      - {name: RAG, w: 5}
+      - {name: RAG, w: 3}
       - {name: embeddings, w: 4}
       - {name: vector search, w: 4}
       - {name: Azure AI Search, w: 3}
