@@ -6,7 +6,7 @@ disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
 [params]
-  # Look of the start page: "a" (Essay), "b" (Bento) or "c" (Stage) or "d" (Specialist). Text is in data/about/.
+  # Look of the start page (partials/home-<v>.html + static/home-<v>.css). Only "d" (Specialist) exists now.
   homeVariant = "d"
 
 [languages.en]

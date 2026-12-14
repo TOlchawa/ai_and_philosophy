@@ -3,7 +3,10 @@
 body.v-d { max-width: 72rem; }
 .v-d { --a1: #0ea5a4; --a2: #6d4aff; --ai: linear-gradient(135deg, var(--a1), var(--a2));
   --fill: linear-gradient(135deg, #0f766e, #5b3fd9); --card: #ffffff; --ai-soft: #f1eeff; --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
-:root[data-theme="dark"] .v-d { --a1: #2dd4bf; --a2: #a78bfa; --card: #1e2023; --ai-soft: #24213a; }
+/* Light only, even for a reader who picked dark on the blog. */
+body.v-d { --bg: #fbfaf7; --fg: #1f1f1f; --muted: #5f5f5f; --link: #1d4fa3; --link-hover: #0f3577;
+  --line: #e3e0d8; --chip: #efece4; color-scheme: light; background: var(--bg); color: var(--fg); }
+:root[data-theme="dark"]:has(body.v-d) { background: #fbfaf7; color-scheme: light; }
 .d { font-family: var(--sans); font-size: 1rem; line-height: 1.6; }
 .d h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.03em; font-weight: 750; margin: 0 0 1.5rem; }
 .d h3 { margin: 0; }
