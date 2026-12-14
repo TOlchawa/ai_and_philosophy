@@ -62,7 +62,11 @@ path:
   - years: "1997 – 2006"
     r: "Développeur, chef d'équipe, chef de projet"
     o: Parasoft, Comarch
-    d: "Systèmes d'aide à la décision, outils de test automatisé de bases de données, CRM. Master d'informatique à l'Université Jagellonne — un algorithme évolutionnaire de fusion de graphes."
+    d: "Systèmes d'aide à la décision, outils de test automatisé de bases de données, CRM."
+education:
+  - r: "Master d'informatique"
+    o: "Université Jagellonne"
+    d: "Mémoire : un algorithme évolutionnaire de fusion de graphes."
 stats:
   - num: "20+"
     label: ans à construire des logiciels
@@ -156,5 +160,6 @@ pro:
       u: /fr/blog/
       d: "Ce que l'IA change dans le travail d'ingénieur, et pourquoi la philosophie revient sans cesse. En français, anglais, polonais et allemand."
   pathTitle: "Le parcours en bref"
+  eduTitle: "Formation"
   endTitle: "Un problème qui ne tient pas dans une seule technologie ?"
   endText: "Écrivez-moi sur LinkedIn ou jetez un œil à GitHub."

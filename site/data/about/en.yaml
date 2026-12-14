@@ -63,7 +63,11 @@ path:
   - years: "1997 – 2006"
     r: "Developer, team lead, project manager"
     o: Parasoft, Comarch
-    d: "Decision-support systems, automated database testing tools, CRM. MSc in Computer Science, Jagiellonian University — an evolutionary algorithm for merging graphs."
+    d: "Decision-support systems, automated database testing tools, CRM."
+education:
+  - r: "MSc in Computer Science"
+    o: "Jagiellonian University"
+    d: "Thesis: an evolutionary algorithm for merging graphs."
 stats:
   - num: "20+"
     label: years building software
@@ -157,5 +161,6 @@ pro:
       u: /blog/
       d: "What AI changes in an engineer's work, and why philosophy keeps coming back. In English, Polish, French and German."
   pathTitle: "The path, briefly"
+  eduTitle: "Education"
   endTitle: "Got a problem that doesn't fit into one technology?"
   endText: "Message me on LinkedIn or have a look at GitHub."
