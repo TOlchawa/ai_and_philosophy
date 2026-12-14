@@ -77,7 +77,7 @@ elsewhere: Hors écran — philosophie, science-fiction et natation. En ligne �
 pro:
   eyebrow: "Tomasz Olchawa · Tech Lead · architecte de solutions IA · Cracovie"
   title: "Je relie l'IA moderne aux systèmes qui font tourner les entreprises."
-  lead: "Plus de 20 ans dans six secteurs — de la messagerie de Sabre et la banque UBS aux recommandations par LLM et aux agents MCP. Je prends les problèmes qui ne tiennent pas dans une seule technologie et je les mène jusqu'en production."
+  lead: "Plus de 20 ans dans sept secteurs — de la messagerie de Sabre et la banque UBS aux recommandations par LLM et aux agents MCP. Je prends les problèmes qui ne tiennent pas dans une seule technologie et je les mène jusqu'en production."
   ctaMain: "Parlons-en sur LinkedIn"
   ctaMainUrl: https://www.linkedin.com/in/olchawatomasz/
   ctaSecond: "Lire comment je pense"
@@ -95,7 +95,7 @@ pro:
   numbers:
     - num: "20+"
       label: "ans en production"
-    - num: "6"
+    - num: "7"
       label: "secteurs"
     - num: "4"
       label: "langages de programmation"
@@ -139,7 +139,7 @@ pro:
     - g: "Cloud et données"
       items: ["AWS", "Kubernetes", "Neo4j"]
   industriesKicker: "Expérience"
-  industriesTitle: "Six secteurs, une règle — ça marche en production"
+  industriesTitle: "Sept secteurs, une règle — ça marche en production"
   industries:
     - b: "Paiements"
       o: "Visa (via Infosys)"
@@ -153,6 +153,8 @@ pro:
       o: "UBS (via Luxoft)"
     - b: "Voyage"
       o: "Sabre · 10 ans"
+    - b: "Tests automatisés"
+      o: "Parasoft · outils de test"
   labKicker: "En dehors du travail"
   labTitle: "Laboratoire"
   lab:
