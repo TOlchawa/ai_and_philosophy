@@ -22,11 +22,20 @@
     <p class="kicker">{{ $p.problemsKicker }}</p>
     <h2>{{ $p.problemsTitle }}</h2>
     <div class="d-problems">
-      {{ range $p.problems }}
-      <article class="card{{ if .ai }} ai{{ end }}">
-        {{ if .ai }}<span class="ai-badge">AI</span>{{ end }}
-        <h3>{{ .q }}</h3>
-        <p>{{ .a }}</p>
+      {{ range $i, $c := $p.problems }}
+      <article class="card case{{ if .ai }} ai{{ end }}">
+        <header class="case-head">
+          <span class="case-num">{{ printf "%02d" (add $i 1) }}</span>
+          <h3>{{ .q }}</h3>
+          {{ if .ai }}<span class="ai-badge">AI</span>{{ end }}
+        </header>
+        <div class="case-body">
+          <div class="case-part"><h4>{{ $p.problemLabel }}</h4><p>{{ .problem }}</p></div>
+          <div class="case-part"><h4>{{ $p.solutionLabel }}</h4><p>{{ .solution | safeHTML }}</p>
+            {{ with .steps }}<ol class="case-steps">{{ range . }}<li>{{ . }}</li>{{ end }}</ol>{{ end }}</div>
+          <div class="case-part case-effect"><h4>{{ $p.effectLabel }}</h4><p>{{ .effect }}</p></div>
+        </div>
+        {{ with .today }}<div class="case-today"><h4>{{ $p.todayLabel }}</h4><p>{{ . }}</p></div>{{ end }}
         <ul class="tags">{{ range .t }}<li>{{ . }}</li>{{ end }}</ul>
       </article>
       {{ end }}
@@ -74,7 +83,7 @@
 
   {{ with $d.education }}<section class="d-sec">
     <p class="kicker">{{ $p.eduTitle }}</p>
-    <ol class="d-path">{{ range . }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}</span></li>{{ end }}</ol>
+    <ol class="d-path">{{ range $e := . }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}{{ with .note }}<span class="edu-note">{{ . }}</span>{{ end }}{{ with .url }}<a class="edu-link" href="{{ . }}">{{ $e.urlText | default . }} <span aria-hidden="true">→</span></a>{{ end }}</span></li>{{ end }}</ol>
   </section>{{ end }}
 
   <section class="d-end">

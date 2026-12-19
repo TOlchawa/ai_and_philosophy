@@ -51,6 +51,29 @@ body.v-d { --bg: #fbfaf7; --fg: #1f1f1f; --muted: #5f5f5f; --link: #1d4fa3; --li
 .tags li { font-family: var(--mono); font-size: .74rem; padding: .2rem .55rem; border-radius: 6px;
   background: var(--chip); color: var(--fg); }
 .card.ai .tags li, .group.ai .tags li { background: var(--ai-soft); }
+/* Problems I solve: one case study per card — numbered, Problem | Solution | Outcome in columns */
+.d-problems:has(> .case) { grid-template-columns: 1fr; gap: 1.25rem; }
+.card.case { padding: 1.8rem 2rem; gap: 1.2rem; }
+.card.case:hover { transform: none; }
+.case-head { display: flex; align-items: baseline; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.case-num { font-family: var(--mono); font-size: .85rem; font-weight: 700; color: var(--a2); letter-spacing: .05em; }
+.card.case h3 { font-size: 1.3rem; padding-right: 0; margin: 0; flex: 1; }
+.card.case .ai-badge { position: static; align-self: center; }
+.case-body { display: grid; grid-template-columns: 1fr 1.45fr .9fr; gap: 1.8rem; align-items: start; }
+.case-part h4, .case-today h4 { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--muted); font-weight: 600; margin: 0 0 .5rem; }
+.card.case .case-part p { color: var(--fg); font-size: .95rem; line-height: 1.6; }
+.case-steps { margin: .6rem 0 0; padding-left: 1.2rem; font-size: .92rem; line-height: 1.5; }
+.case-steps li { margin: .3rem 0; }
+.case-effect { padding: 1rem 1.1rem; border-radius: .8rem; background: var(--chip); }
+.card.ai .case-effect { background: var(--ai-soft); }
+.case-today { padding: .1rem 0 .1rem 1.1rem; border-left: 3px solid var(--a2); }
+.card.case .case-today p { font-style: italic; color: var(--fg); font-size: .95rem; max-width: 90ch; }
+
+/* Education: MSc thesis note + link to the present-day reconstruction */
+.edu-note { display: block; margin-top: .45rem; }
+.edu-link { display: inline-block; margin-top: .45rem; font-weight: 600; color: var(--a2); text-decoration: none; border-bottom: 1px solid currentColor; }
+.edu-link:hover { color: var(--a1); }
 
 /* Technologies: plain words, grouped; bigger = used more often, more recently, for longer */
 .d-count { font-family: var(--mono); font-size: .95rem; font-weight: 600; vertical-align: middle; margin-left: .4rem;
@@ -109,10 +132,13 @@ body.v-d { --bg: #fbfaf7; --fg: #1f1f1f; --muted: #5f5f5f; --link: #1d4fa3; --li
   .d-ind li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .d-latest .latest { grid-template-columns: 1fr; }
   .d-problems, .d-lab { grid-template-columns: 1fr 1fr; }
+  .case-body { grid-template-columns: 1fr 1fr; } .case-effect { grid-column: 1 / -1; }
   .d-path li { grid-template-columns: 8rem 1fr; }
   .d-path .r, .d-path .desc { grid-column: 2; }
 }
 @media (max-width: 34rem) {
+  .card.case { padding: 1.4rem 1.2rem; }
+  .case-body { grid-template-columns: 1fr; gap: 1.2rem; }
   .d-problems, .d-lab, .d-ind, .d-words { grid-template-columns: 1fr; }
   .d-words > div:first-child, .d-words > div:last-child { grid-column: auto; }
   .d-words .w5 { font-size: 1.6rem; } .d-words .w4 { font-size: 1.25rem; }

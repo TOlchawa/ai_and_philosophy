@@ -68,6 +68,9 @@ education:
   - r: "MSc in Computer Science"
     o: "Jagiellonian University"
     d: "Thesis: an evolutionary algorithm for merging graphs."
+    note: "A present-day reconstruction, generated in the image of the original thesis work: a Java library that merges data from any graph-shaped information source, plus a simple demo app that uses robots as example sources."
+    url: "https://memoritta.com/robot-graph-fusion/"
+    urlText: "See the library and demo"
 stats:
   - num: "20+"
     label: years building software
@@ -98,29 +101,66 @@ pro:
       label: "essays on AI"
   problemsKicker: "What teams come to me with"
   problemsTitle: "Problems I solve"
+  problemLabel: "Problem"
+  solutionLabel: "Solution"
+  effectLabel: "Outcome"
+  todayLabel: "Today"
   problems:
     - ai: true
-      q: "“We want AI in the product — where do we start?”"
-      a: "I design the GenAI solution end to end — model choice, embeddings, RAG, vector store, API and deployment. That is how the LLM-based recommendations at QVC were built."
-      t: ["RAG", "embeddings", "Azure OpenAI", "Spring AI"]
+      q: "Personalised movie recommendations for a very large customer base"
+      problem: "Customers were getting generic movie recommendations that ignored their purchase history and the coming season, such as upcoming holidays. There were so many customers that generating recommendations for all of them was slow and expensive, while active customers should get theirs as soon as possible. On top of that, the data source (Databricks) was read-only, so processed customers could not be marked there."
+      solution: "I built a recommendation system based on <b>LLM-driven multi-hop semantic search</b>, a multi-step semantic search steered by a language model:"
+      steps:
+        - "From the customer's purchase history, the season and upcoming holidays, a language model (Azure OpenAI) writes a description of the customer's interests."
+        - "The description is turned into an embedding, and semantic search finds matching products in the current offer."
+        - "The embeddings of those products drive a second search, this time in the movie catalogue. The best-matching movies go into the customer's recommendation pool."
+        - "The language model, the most expensive step, is called only once per customer. The later stages are cheap, fast vector search."
+        - "Processing is spread over time, and customers who are logged in right now are served first."
+        - "Progress is tracked inside the system, independently of the data source, so after a restart work resumes where it stopped, without reprocessing finished customers."
+      effect: "Active users quickly get recommendations that fit them and the season, and the whole customer base is served reliably at a controlled cost."
+      t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
     - ai: true
-      q: "“The demo works. Production doesn't.”"
-      a: "Spec before code, tests of what the model actually returns, observability, and a human in the loop wherever a mistake is costly."
-      t: ["evaluation", "guardrails", "observability"]
-    - ai: true
-      q: "“Agents need to use our systems.”"
-      a: "Multi-agent flows with tools, memory and state; MCP servers that give the model real company context — safely."
-      t: ["MCP", "LangGraph", "LangChain4j", "agents"]
-    - ai: true
-      q: "“The team codes with AI and quality is dropping.”"
-      a: "I set up a way of working with coding assistants — skills, commands, hooks, a code-review culture."
-      t: ["Claude Code", "code review", "Go"]
-    - q: "“It has to run in real time, at scale.”"
-      a: "Ad-auction microservices measured in milliseconds (OpenX), global messaging infrastructure behind Sabre Web Services."
-      t: ["JVM", "BEAM", "Kubernetes", "AWS"]
-    - q: "“We have many systems that must talk to each other.”"
-      a: "Message- and event-based integration, API contracts, architecture reviews — from private banking to smart-key management."
-      t: ["event-driven", "API", "Java"]
+      q: "Project memory for Claude Code"
+      problem: "The results of working with an AI assistant, such as analyses and generated information, were lost when a session ended. Every new session started from scratch, without earlier decisions and without the team's or the company's knowledge."
+      solution: "I built a Claude Code extension based on hooks, skills and a custom MCP server:"
+      steps:
+        - "Session results are automatically collected and saved locally as Markdown documents."
+        - "The documents are split into chunks and turned into embeddings by a lightweight local model. The embeddings are stored in SQLite."
+        - "Before every prompt, semantic search finds matching chunks and automatically adds them to the context."
+        - "Next to the user's private memory there is a shared team and company knowledge base. It is read-only and is refreshed periodically from the company repository."
+      effect: "The assistant remembers earlier decisions and uses company knowledge without anyone copying context by hand. The data stays local."
+      t: ["Claude Code", "MCP", "RAG", "embeddings", "SQLite", "hooks & skills"]
+    - q: "Database migration with zero downtime"
+      problem: "The database had to move to a new structure in a system that could not tolerate even a one-second delay in reads. The data was sensitive and could not leave the server, and a one-off migration would have blocked the whole system."
+      solution: "I built an incremental migration that actively monitors load and converts the next batches of data only during low-traffic periods, entirely on the same server."
+      effect: "The database was migrated with no downtime, no drop in performance and without the data ever leaving the server."
+      t: ["zero downtime", "incremental migration", "load monitoring", "SQL"]
+    - q: "Real-time data integration"
+      problem: "Many systems exchanged data through queues and topics in different technologies (TIBCO, IBM MQ), at hundreds of messages per second, 24/7."
+      solution: "I built a Java application that forwards messages in near real time between TIBCO and TIBCO and between TIBCO and IBM MQ, transforming them where needed."
+      effect: "A reliable, continuous flow of data between systems at very high volume."
+      t: ["Java", "TIBCO", "IBM MQ", "messaging", "24/7"]
+    - q: "Automated analysis of terabytes of logs a day"
+      problem: "The system produced terabytes of logs a day, and nobody analysed them. Performance and data-integrity problems came to light late, usually only when someone happened to notice them."
+      solution: "I built a platform for automated, large-scale log analysis:"
+      steps:
+        - "Logs from the system are collected and indexed in Apache Lucene."
+        - "A set of Apache Solr queries automatically looks for patterns that point to performance problems and data inconsistencies."
+        - "Results of long-term analyses go to a relational database integrated with Tableau, where teams can follow trends."
+        - "Some queries show their results directly; when an anomaly is detected, the system automatically generates a report and sends it to the right people."
+      effect: "Problems were detected automatically and early, and the right people heard about them at once instead of digging through logs nobody read. The platform reliably processed terabytes of data a day."
+      today: "This was built long before the LLM era. Today I would add an AI layer that analyses the detected anomalies, points to the likely cause and recommends next steps, and runs them automatically for recurring cases."
+      t: ["Apache Lucene", "Apache Solr", "SQL", "Tableau", "big data"]
+    - q: "Maps in a system with no internet access"
+      problem: "A security system for critical sites, such as military facilities and nuclear power plants, could not be connected to the internet. At the same time it needed a map linked to sensitive security data."
+      solution: "I built a proof of concept of a fully offline OpenStreetMap integration, with maps served locally and connected to the system's database."
+      effect: "The PoC was accepted and went into production."
+      t: ["OpenStreetMap", "offline", "security", "PoC → production"]
+    - q: "Modernising legacy Java code"
+      problem: "Legacy Java code was hard to maintain and extend."
+      solution: "I migrated the system to Spring Boot, reshaping the architecture to modern standards."
+      effect: "The system can now be developed faster and in a modern way."
+      t: ["Java", "Spring Boot", "refactoring", "architecture"]
   stackKicker: "Broad, with a centre of gravity"
   stackTitle: "Technologies"
   techGroups:

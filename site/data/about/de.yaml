@@ -67,6 +67,9 @@ education:
   - r: "Master in Informatik"
     o: "Jagiellonen-Universität"
     d: "Masterarbeit: ein evolutionärer Algorithmus zum Zusammenführen von Graphen."
+    note: "Eine heutige Rekonstruktion, erzeugt nach dem Vorbild der ursprünglichen Masterarbeit: eine Java-Bibliothek, die Daten aus beliebigen graphförmigen Informationsquellen zusammenführt, und eine einfache Demo-App, in der Roboter als Beispielquellen dienen."
+    url: "https://memoritta.com/robot-graph-fusion/"
+    urlText: "Bibliothek und Demo ansehen"
 stats:
   - num: "20+"
     label: Jahre Softwareentwicklung
@@ -97,29 +100,66 @@ pro:
       label: "Essays über KI"
   problemsKicker: "Womit Teams zu mir kommen"
   problemsTitle: "Probleme, die ich löse"
+  problemLabel: "Problem"
+  solutionLabel: "Lösung"
+  effectLabel: "Ergebnis"
+  todayLabel: "Heute"
   problems:
     - ai: true
-      q: "„Wir wollen KI im Produkt — wo fangen wir an?“"
-      a: "Ich entwerfe die GenAI-Lösung von Anfang bis Ende — Modellwahl, Embeddings, RAG, Vektordatenbank, API und Deployment. So entstanden die LLM-basierten Empfehlungen bei QVC."
-      t: ["RAG", "Embeddings", "Azure OpenAI", "Spring AI"]
+      q: "Personalisierte Filmempfehlungen für einen sehr großen Kundenstamm"
+      problem: "Kunden erhielten allgemeine Filmempfehlungen, die weder ihre bisherigen Käufe noch die kommende Jahreszeit berücksichtigten, etwa bevorstehende Feiertage. Es gab so viele Kunden, dass Empfehlungen für alle langsam und teuer zu erzeugen waren, während aktive Kunden ihre möglichst schnell bekommen sollten. Zudem war die Datenquelle (Databricks) nur lesbar, sodass sich bereits verarbeitete Kunden dort nicht markieren ließen."
+      solution: "Ich habe ein Empfehlungssystem gebaut, das auf <b>LLM-driven multi-hop semantic search</b> beruht, also einer mehrstufigen, von einem Sprachmodell gesteuerten semantischen Suche:"
+      steps:
+        - "Aus der Kaufhistorie des Kunden, der Jahreszeit und bevorstehenden Feiertagen erstellt ein Sprachmodell (Azure OpenAI) eine Beschreibung seiner Interessen."
+        - "Die Beschreibung wird in ein Embedding umgewandelt, und eine semantische Suche findet passende Produkte im aktuellen Angebot."
+        - "Die Embeddings dieser Produkte steuern eine zweite Suche, diesmal im Filmkatalog. Die am besten passenden Filme kommen in den Empfehlungspool des Kunden."
+        - "Das Sprachmodell, der teuerste Schritt, wird nur einmal pro Kunde aufgerufen. Die weiteren Stufen sind schnelle, günstige Vektorsuchen."
+        - "Die Verarbeitung ist zeitlich verteilt, und gerade angemeldete Kunden werden zuerst bedient."
+        - "Der Fortschritt wird im System selbst verfolgt, unabhängig von der Datenquelle. Nach einem Neustart geht die Arbeit dort weiter, wo sie aufgehört hat, ohne fertige Kunden erneut zu verarbeiten."
+      effect: "Aktive Nutzer bekommen schnell Empfehlungen, die zu ihnen und zur Jahreszeit passen, und der gesamte Kundenstamm wird zuverlässig und mit kontrollierten Kosten bedient."
+      t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
     - ai: true
-      q: "„Die Demo läuft, die Produktion nicht.“"
-      a: "Spezifikation vor dem Code, Tests dessen, was das Modell wirklich liefert, Observability und ein Mensch in der Schleife, wo ein Fehler teuer ist."
-      t: ["Evaluation", "Guardrails", "Observability"]
-    - ai: true
-      q: "„Agenten sollen unsere Systeme nutzen.“"
-      a: "Multi-Agenten-Abläufe mit Werkzeugen, Gedächtnis und Zustand; MCP-Server, die dem Modell echten Unternehmenskontext geben — sicher."
-      t: ["MCP", "LangGraph", "LangChain4j", "Agenten"]
-    - ai: true
-      q: "„Das Team programmiert mit KI, und die Qualität sinkt.“"
-      a: "Ich führe eine Arbeitsweise mit Coding-Assistenten ein — Skills, Befehle, Hooks, Code-Review-Kultur."
-      t: ["Claude Code", "Code-Review", "Go"]
-    - q: "„Es muss in Echtzeit und im großen Maßstab laufen.“"
-      a: "Microservices für Werbeauktionen im Millisekundenbereich (OpenX), globale Messaging-Infrastruktur hinter Sabre Web Services."
-      t: ["JVM", "BEAM", "Kubernetes", "AWS"]
-    - q: "„Wir haben viele Systeme, die miteinander reden müssen.“"
-      a: "Nachrichten- und eventbasierte Integration, API-Verträge, Architektur-Reviews — vom Private Banking bis zur Verwaltung smarter Schlüssel."
-      t: ["event-driven", "API", "Java"]
+      q: "Projektgedächtnis für Claude Code"
+      problem: "Die Ergebnisse der Arbeit mit einem KI-Assistenten, etwa Analysen und erzeugte Informationen, gingen am Ende der Sitzung verloren. Jede neue Sitzung begann bei null, ohne frühere Entscheidungen und ohne das Wissen des Teams und des Unternehmens."
+      solution: "Ich habe eine Erweiterung für Claude Code gebaut, die auf Hooks, Skills und einem eigenen MCP-Server beruht:"
+      steps:
+        - "Ergebnisse aus den Sitzungen werden automatisch gesammelt und lokal als Markdown-Dokumente gespeichert."
+        - "Die Dokumente werden in Abschnitte zerlegt und von einem schlanken lokalen Modell in Embeddings umgewandelt. Die Embeddings liegen in SQLite."
+        - "Vor jedem Prompt findet eine semantische Suche passende Abschnitte und fügt sie automatisch dem Kontext hinzu."
+        - "Neben dem privaten Gedächtnis des Nutzers gibt es eine gemeinsame Wissensbasis von Team und Unternehmen. Sie ist schreibgeschützt und wird regelmäßig aus dem Firmen-Repository aktualisiert."
+      effect: "Der Assistent erinnert sich an frühere Entscheidungen und nutzt das Firmenwissen, ohne dass jemand Kontext von Hand kopiert. Die Daten bleiben lokal."
+      t: ["Claude Code", "MCP", "RAG", "embeddings", "SQLite", "hooks & skills"]
+    - q: "Datenbankmigration ohne Ausfallzeit"
+      problem: "Die Datenbank musste in eine neue Struktur überführt werden, in einem System, das nicht einmal eine Sekunde Verzögerung beim Lesen verkraftete. Die Daten waren sensibel und durften den Server nicht verlassen, und eine Migration in einem Zug hätte das ganze System blockiert."
+      solution: "Ich habe eine inkrementelle Migration gebaut, die die Last aktiv überwacht und die nächsten Datenpakete nur in Phasen mit wenig Verkehr umwandelt, vollständig auf demselben Server."
+      effect: "Die Datenbank wurde ohne Ausfallzeit, ohne Leistungseinbußen und ohne dass Daten den Server verließen migriert."
+      t: ["Zero Downtime", "inkrementelle Migration", "Last-Monitoring", "SQL"]
+    - q: "Datenintegration in Echtzeit"
+      problem: "Viele Systeme tauschten Daten über Queues und Topics in verschiedenen Technologien (TIBCO, IBM MQ) aus, mit Hunderten Nachrichten pro Sekunde, rund um die Uhr."
+      solution: "Ich habe eine Java-Anwendung gebaut, die Nachrichten nahezu in Echtzeit zwischen TIBCO und TIBCO sowie zwischen TIBCO und IBM MQ weiterleitet und bei Bedarf transformiert."
+      effect: "Ein zuverlässiger, ununterbrochener Datenfluss zwischen den Systemen bei sehr hohem Volumen."
+      t: ["Java", "TIBCO", "IBM MQ", "Messaging", "24/7"]
+    - q: "Automatische Analyse von Terabytes an Logs pro Tag"
+      problem: "Das System erzeugte täglich Terabytes an Logs, die niemand auswertete. Performance- und Datenintegritätsprobleme kamen spät ans Licht, meist erst, wenn sie jemandem zufällig auffielen."
+      solution: "Ich habe eine Plattform für die automatische Log-Analyse im großen Maßstab gebaut:"
+      steps:
+        - "Die Logs des Systems werden gesammelt und in Apache Lucene indexiert."
+        - "Eine Reihe von Apache-Solr-Abfragen sucht automatisch nach Mustern, die auf Performance-Probleme und Dateninkonsistenzen hinweisen."
+        - "Ergebnisse langfristiger Analysen landen in einer relationalen Datenbank mit Tableau-Anbindung, in der Teams Trends verfolgen können."
+        - "Manche Abfragen zeigen ihre Ergebnisse direkt; wird eine Anomalie erkannt, erstellt das System automatisch einen Bericht und schickt ihn an die richtigen Personen."
+      effect: "Probleme wurden automatisch und früh erkannt, und die richtigen Leute erfuhren sofort davon, statt in ungelesenen Logs zu suchen. Die Plattform verarbeitete zuverlässig Terabytes an Daten pro Tag."
+      today: "Die Lösung entstand lange vor der LLM-Ära. Heute würde ich eine KI-Schicht ergänzen, die erkannte Anomalien analysiert, die wahrscheinliche Ursache benennt und nächste Schritte empfiehlt und sie bei wiederkehrenden Fällen automatisch ausführt."
+      t: ["Apache Lucene", "Apache Solr", "SQL", "Tableau", "big data"]
+    - q: "Karten in einem System ohne Internetzugang"
+      problem: "Ein Sicherheitssystem für kritische Anlagen wie Militärstandorte oder Kernkraftwerke durfte keine Internetverbindung haben. Zugleich brauchte es eine Karte, die mit sensiblen Sicherheitsdaten verknüpft ist."
+      solution: "Ich habe einen Proof of Concept für eine vollständig offline laufende OpenStreetMap-Integration gebaut, mit lokal ausgelieferten Karten, verbunden mit der Datenbank des Systems."
+      effect: "Der PoC wurde angenommen und in Produktion gebracht."
+      t: ["OpenStreetMap", "offline", "Sicherheit", "PoC → Produktion"]
+    - q: "Modernisierung von altem Java-Code"
+      problem: "Der alte Java-Code war schwer zu warten und weiterzuentwickeln."
+      solution: "Ich habe das System auf Spring Boot migriert und die Architektur nach modernen Standards neu geordnet."
+      effect: "Das System lässt sich schneller und auf moderne Weise weiterentwickeln."
+      t: ["Java", "Spring Boot", "Refactoring", "Architektur"]
   stackKicker: "Breit, mit klarem Schwerpunkt"
   stackTitle: "Technologien"
   techGroups:
