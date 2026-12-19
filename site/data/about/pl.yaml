@@ -67,6 +67,9 @@ education:
   - r: "Magister informatyki"
     o: "Uniwersytet Jagielloński"
     d: "Praca magisterska: algorytm ewolucyjny do łączenia grafów."
+    note: "Współczesna rekonstrukcja, wygenerowana na obraz i podobieństwo pracy magisterskiej: biblioteka w Javie i prosta aplikacja demo pokazująca, jak to działa."
+    url: "https://memoritta.com/robot-graph-fusion/"
+    urlText: "Zobacz Robot Graph Fusion"
 stats:
   - num: "20+"
     label: lat tworzenia oprogramowania

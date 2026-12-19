@@ -68,6 +68,9 @@ education:
   - r: "MSc in Computer Science"
     o: "Jagiellonian University"
     d: "Thesis: an evolutionary algorithm for merging graphs."
+    note: "A present-day reconstruction, generated in the image of the original thesis work: a Java library and a simple demo app showing how it works."
+    url: "https://memoritta.com/robot-graph-fusion/"
+    urlText: "See Robot Graph Fusion"
 stats:
   - num: "20+"
     label: years building software

@@ -83,7 +83,7 @@
 
   {{ with $d.education }}<section class="d-sec">
     <p class="kicker">{{ $p.eduTitle }}</p>
-    <ol class="d-path">{{ range . }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}</span></li>{{ end }}</ol>
+    <ol class="d-path">{{ range $e := . }}<li><span class="y">{{ .years }}</span><b>{{ .o }}</b><span class="r">{{ .r }}</span><span class="desc">{{ .d }}{{ with .note }}<span class="edu-note">{{ . }}</span>{{ end }}{{ with .url }}<a class="edu-link" href="{{ . }}">{{ $e.urlText | default . }} <span aria-hidden="true">→</span></a>{{ end }}</span></li>{{ end }}</ol>
   </section>{{ end }}
 
   <section class="d-end">

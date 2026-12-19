@@ -70,6 +70,11 @@ body.v-d { --bg: #fbfaf7; --fg: #1f1f1f; --muted: #5f5f5f; --link: #1d4fa3; --li
 .case-today { padding: .1rem 0 .1rem 1.1rem; border-left: 3px solid var(--a2); }
 .card.case .case-today p { font-style: italic; color: var(--fg); font-size: .95rem; max-width: 90ch; }
 
+/* Education: MSc thesis note + link to the present-day reconstruction */
+.edu-note { display: block; margin-top: .45rem; }
+.edu-link { display: inline-block; margin-top: .45rem; font-weight: 600; color: var(--a2); text-decoration: none; border-bottom: 1px solid currentColor; }
+.edu-link:hover { color: var(--a1); }
+
 /* Technologies: plain words, grouped; bigger = used more often, more recently, for longer */
 .d-count { font-family: var(--mono); font-size: .95rem; font-weight: 600; vertical-align: middle; margin-left: .4rem;
   padding: .15rem .55rem; border-radius: 99px; color: var(--bg); background: var(--fg); letter-spacing: 0; }

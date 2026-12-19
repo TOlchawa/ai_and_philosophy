@@ -67,6 +67,9 @@ education:
   - r: "Master d'informatique"
     o: "Université Jagellonne"
     d: "Mémoire : un algorithme évolutionnaire de fusion de graphes."
+    note: "Une reconstruction actuelle, générée à l'image du travail de mémoire d'origine : une bibliothèque Java et une petite application de démonstration qui montre son fonctionnement."
+    url: "https://memoritta.com/robot-graph-fusion/"
+    urlText: "Voir Robot Graph Fusion"
 stats:
   - num: "20+"
     label: ans à construire des logiciels

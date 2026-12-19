@@ -67,6 +67,9 @@ education:
   - r: "Master in Informatik"
     o: "Jagiellonen-Universität"
     d: "Masterarbeit: ein evolutionärer Algorithmus zum Zusammenführen von Graphen."
+    note: "Eine heutige Rekonstruktion, erzeugt nach dem Vorbild der ursprünglichen Masterarbeit: eine Java-Bibliothek und eine einfache Demo-App, die zeigt, wie es funktioniert."
+    url: "https://memoritta.com/robot-graph-fusion/"
+    urlText: "Robot Graph Fusion ansehen"
 stats:
   - num: "20+"
     label: Jahre Softwareentwicklung
