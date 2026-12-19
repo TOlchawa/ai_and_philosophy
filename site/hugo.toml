@@ -8,6 +8,8 @@ enableRobotsTXT = true
 [params]
   # Look of the start page (partials/home-<v>.html + static/home-<v>.css). Only "d" (Specialist) exists now.
   homeVariant = "d"
+  # "Problems I solve" on desktop: "stack" = one full-width card per row, "grid2" = two cards per row (phone: always one).
+  problemsLayout = "stack"
 
 [languages.en]
   languageName = "English"

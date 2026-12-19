@@ -8,9 +8,9 @@
   {{/* Loaded before the page is drawn, so a saved dark theme never flashes light. */}}
   <script src="/theme.js"></script>
   <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v={{ readFile "static/style.css" | md5 | truncate 8 "" }}">
   {{ $v := site.Params.homeVariant | default "a" }}
-  {{ if .IsHome }}<link rel="stylesheet" href="/home-{{ $v }}.css">
+  {{ if .IsHome }}<link rel="stylesheet" href="/home-{{ $v }}.css?v={{ readFile (printf "static/home-%s.css" $v) | md5 | truncate 8 "" }}">
   {{ with index site.Data.about site.Language.Lang }}<meta name="description" content="{{ .name }} · {{ .pro.title }} {{ .pro.lead }}">{{ end }}{{ end }}
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">{{ end }}
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
