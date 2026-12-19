@@ -23,10 +23,13 @@
     <h2>{{ $p.problemsTitle }}</h2>
     <div class="d-problems">
       {{ range $p.problems }}
-      <article class="card{{ if .ai }} ai{{ end }}">
+      <article class="card case{{ if .ai }} ai{{ end }}">
         {{ if .ai }}<span class="ai-badge">AI</span>{{ end }}
         <h3>{{ .q }}</h3>
-        <p>{{ .a }}</p>
+        <div class="case-part"><h4>{{ $p.problemLabel }}</h4><p>{{ .problem }}</p></div>
+        <div class="case-part"><h4>{{ $p.solutionLabel }}</h4><p>{{ .solution | safeHTML }}</p>
+          <ol class="case-steps">{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol></div>
+        <div class="case-part case-effect"><h4>{{ $p.effectLabel }}</h4><p>{{ .effect }}</p></div>
         <ul class="tags">{{ range .t }}<li>{{ . }}</li>{{ end }}</ul>
       </article>
       {{ end }}

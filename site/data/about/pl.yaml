@@ -97,29 +97,23 @@ pro:
       label: esejów o AI
   problemsKicker: Z czym przychodzą do mnie zespoły
   problemsTitle: Problemy, które rozwiązuję
+  problemLabel: "Problem"
+  solutionLabel: "Rozwiązanie"
+  effectLabel: "Efekt"
   problems:
     - ai: true
-      q: „Chcemy AI w produkcie, ale od czego zacząć?”
-      a: Projektuję rozwiązanie GenAI od końca do końca — wybór modelu, embeddingi, RAG, baza wektorowa, API i wdrożenie. Tak powstały rekomendacje oparte na LLM w QVC.
-      t: [RAG, embeddingi, Azure OpenAI, Spring AI]
-    - ai: true
-      q: „Demo działa, produkcja — już nie.”
-      a: Specyfikacja przed kodem, testy tego, co model naprawdę zwraca, obserwowalność i człowiek w pętli tam, gdzie błąd kosztuje.
-      t: [ewaluacja, guardrails, observability]
-    - ai: true
-      q: „Agenci mają korzystać z naszych systemów.”
-      a: Przepływy wieloagentowe z narzędziami, pamięcią i stanem; serwery MCP, które dają modelowi prawdziwy kontekst firmy — bezpiecznie.
-      t: [MCP, LangGraph, LangChain4j, agenci]
-    - ai: true
-      q: „Zespół pisze kod z AI, a jakość spada.”
-      a: Wprowadzam sposób pracy z asystentami kodu — skille, komendy, hooki, kultura code review.
-      t: [Claude Code, code review, Go]
-    - q: „System ma działać w czasie rzeczywistym i w skali.”
-      a: Mikroserwisy aukcji reklam liczone w milisekundach (OpenX), globalna infrastruktura komunikatów za Sabre Web Services.
-      t: [JVM, BEAM, Kubernetes, AWS]
-    - q: „Mamy wiele systemów, które muszą się dogadać.”
-      a: Integracja oparta na komunikatach i zdarzeniach, kontrakty API, przeglądy architektury — od bankowości prywatnej po zarządzanie kluczami.
-      t: [event-driven, API, Java]
+      q: "Spersonalizowane rekomendacje filmów dla bardzo dużej bazy klientów"
+      problem: "Klienci dostawali ogólne rekomendacje filmów. Nie brały one pod uwagę ich historycznych zakupów ani nadchodzącej pory roku, np. zbliżających się świąt. Klientów było tak dużo, że wygenerowanie rekomendacji dla wszystkich było długotrwałe i kosztowne, a aktywni klienci powinni dostać je jak najszybciej. Dodatkowo źródło danych (Databricks) było tylko do odczytu, więc nie dało się w nim oznaczać klientów już przetworzonych."
+      solution: "Zbudowałem system rekomendacji oparty na podejściu <b>LLM-driven multi-hop semantic search</b>, czyli wieloetapowym wyszukiwaniu semantycznym sterowanym przez model językowy:"
+      steps:
+        - "Na podstawie historii zakupów klienta, pory roku i nadchodzących świąt model językowy (Azure OpenAI) generuje opis zainteresowań klienta."
+        - "Opis zamieniany jest na embedding, a wyszukiwanie semantyczne znajduje pasujące produkty z aktualnej oferty."
+        - "Embeddingi znalezionych produktów służą do kolejnego wyszukiwania, tym razem w katalogu filmów. Najlepiej pasujące filmy trafiają do puli rekomendacji klienta."
+        - "Model językowy, czyli najdroższy krok, wywoływany jest tylko raz na klienta. Dalsze etapy to tanie i szybkie wyszukiwanie wektorowe."
+        - "Przetwarzanie jest rozłożone w czasie, a aktualnie zalogowani klienci obsługiwani są w pierwszej kolejności."
+        - "Postęp śledzony jest po stronie systemu, niezależnie od źródła danych, więc po restarcie praca wznawia się od miejsca przerwania, bez ponownego przetwarzania gotowych klientów."
+      effect: "Aktywni użytkownicy szybko dostają rekomendacje dopasowane do siebie i pory roku, a cała baza jest obsługiwana niezawodnie i przy kontrolowanych kosztach."
+      t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
   stackKicker: "Szeroko, ale z punktem ciężkości"
   stackTitle: "Technologie"
   techGroups:

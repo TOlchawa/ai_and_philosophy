@@ -97,29 +97,23 @@ pro:
       label: "essais sur l'IA"
   problemsKicker: "Ce que les équipes viennent me demander"
   problemsTitle: "Les problèmes que je résous"
+  problemLabel: "Problème"
+  solutionLabel: "Solution"
+  effectLabel: "Résultat"
   problems:
     - ai: true
-      q: "« Nous voulons de l'IA dans le produit — par où commencer ? »"
-      a: "Je conçois la solution GenAI de bout en bout — choix du modèle, embeddings, RAG, base vectorielle, API et déploiement. C'est ainsi que sont nées les recommandations par LLM chez QVC."
-      t: ["RAG", "embeddings", "Azure OpenAI", "Spring AI"]
-    - ai: true
-      q: "« La démo marche, la production non. »"
-      a: "La spécification avant le code, des tests de ce que le modèle renvoie vraiment, l'observabilité, et un humain dans la boucle là où l'erreur coûte cher."
-      t: ["évaluation", "guardrails", "observabilité"]
-    - ai: true
-      q: "« Les agents doivent utiliser nos systèmes. »"
-      a: "Des flux multi-agents avec outils, mémoire et état ; des serveurs MCP qui donnent au modèle le vrai contexte de l'entreprise — en sécurité."
-      t: ["MCP", "LangGraph", "LangChain4j", "agents"]
-    - ai: true
-      q: "« L'équipe code avec l'IA et la qualité baisse. »"
-      a: "J'installe une façon de travailler avec les assistants de code — skills, commandes, hooks, culture de la revue de code."
-      t: ["Claude Code", "revue de code", "Go"]
-    - q: "« Il faut que ça tourne en temps réel, à grande échelle. »"
-      a: "Des microservices d'enchères publicitaires mesurés en millisecondes (OpenX), l'infrastructure mondiale de messagerie derrière Sabre Web Services."
-      t: ["JVM", "BEAM", "Kubernetes", "AWS"]
-    - q: "« Nous avons beaucoup de systèmes qui doivent se parler. »"
-      a: "Intégration par messages et événements, contrats d'API, revues d'architecture — de la banque privée à la gestion de clés intelligentes."
-      t: ["event-driven", "API", "Java"]
+      q: "Recommandations de films personnalisées pour une très grande base de clients"
+      problem: "Les clients recevaient des recommandations de films génériques, qui ne tenaient compte ni de leurs achats passés ni de la saison à venir, par exemple des fêtes qui approchent. Les clients étaient si nombreux que générer des recommandations pour tous était long et coûteux, alors que les clients actifs devaient les recevoir au plus vite. De plus, la source de données (Databricks) était en lecture seule : impossible d'y marquer les clients déjà traités."
+      solution: "J'ai construit un système de recommandation fondé sur l'approche <b>LLM-driven multi-hop semantic search</b>, une recherche sémantique en plusieurs étapes pilotée par un modèle de langage :"
+      steps:
+        - "À partir de l'historique d'achats du client, de la saison et des fêtes à venir, un modèle de langage (Azure OpenAI) rédige une description de ses centres d'intérêt."
+        - "Cette description est convertie en embedding, et une recherche sémantique trouve les produits correspondants dans l'offre actuelle."
+        - "Les embeddings de ces produits servent à une seconde recherche, cette fois dans le catalogue de films. Les films les plus pertinents rejoignent le panier de recommandations du client."
+        - "Le modèle de langage, l'étape la plus coûteuse, n'est appelé qu'une fois par client. Les étapes suivantes sont des recherches vectorielles rapides et peu coûteuses."
+        - "Le traitement est étalé dans le temps, et les clients connectés en ce moment sont servis en priorité."
+        - "L'avancement est suivi dans le système, indépendamment de la source de données : après un redémarrage, le travail reprend là où il s'était arrêté, sans retraiter les clients déjà terminés."
+      effect: "Les utilisateurs actifs reçoivent vite des recommandations adaptées à eux et à la saison, et toute la base est servie de façon fiable, à coût maîtrisé."
+      t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
   stackKicker: "Large, avec un centre de gravité"
   stackTitle: "Technologies"
   techGroups:

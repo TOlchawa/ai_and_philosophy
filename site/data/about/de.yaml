@@ -97,29 +97,23 @@ pro:
       label: "Essays über KI"
   problemsKicker: "Womit Teams zu mir kommen"
   problemsTitle: "Probleme, die ich löse"
+  problemLabel: "Problem"
+  solutionLabel: "Lösung"
+  effectLabel: "Ergebnis"
   problems:
     - ai: true
-      q: "„Wir wollen KI im Produkt — wo fangen wir an?“"
-      a: "Ich entwerfe die GenAI-Lösung von Anfang bis Ende — Modellwahl, Embeddings, RAG, Vektordatenbank, API und Deployment. So entstanden die LLM-basierten Empfehlungen bei QVC."
-      t: ["RAG", "Embeddings", "Azure OpenAI", "Spring AI"]
-    - ai: true
-      q: "„Die Demo läuft, die Produktion nicht.“"
-      a: "Spezifikation vor dem Code, Tests dessen, was das Modell wirklich liefert, Observability und ein Mensch in der Schleife, wo ein Fehler teuer ist."
-      t: ["Evaluation", "Guardrails", "Observability"]
-    - ai: true
-      q: "„Agenten sollen unsere Systeme nutzen.“"
-      a: "Multi-Agenten-Abläufe mit Werkzeugen, Gedächtnis und Zustand; MCP-Server, die dem Modell echten Unternehmenskontext geben — sicher."
-      t: ["MCP", "LangGraph", "LangChain4j", "Agenten"]
-    - ai: true
-      q: "„Das Team programmiert mit KI, und die Qualität sinkt.“"
-      a: "Ich führe eine Arbeitsweise mit Coding-Assistenten ein — Skills, Befehle, Hooks, Code-Review-Kultur."
-      t: ["Claude Code", "Code-Review", "Go"]
-    - q: "„Es muss in Echtzeit und im großen Maßstab laufen.“"
-      a: "Microservices für Werbeauktionen im Millisekundenbereich (OpenX), globale Messaging-Infrastruktur hinter Sabre Web Services."
-      t: ["JVM", "BEAM", "Kubernetes", "AWS"]
-    - q: "„Wir haben viele Systeme, die miteinander reden müssen.“"
-      a: "Nachrichten- und eventbasierte Integration, API-Verträge, Architektur-Reviews — vom Private Banking bis zur Verwaltung smarter Schlüssel."
-      t: ["event-driven", "API", "Java"]
+      q: "Personalisierte Filmempfehlungen für einen sehr großen Kundenstamm"
+      problem: "Kunden erhielten allgemeine Filmempfehlungen, die weder ihre bisherigen Käufe noch die kommende Jahreszeit berücksichtigten, etwa bevorstehende Feiertage. Es gab so viele Kunden, dass Empfehlungen für alle langsam und teuer zu erzeugen waren, während aktive Kunden ihre möglichst schnell bekommen sollten. Zudem war die Datenquelle (Databricks) nur lesbar, sodass sich bereits verarbeitete Kunden dort nicht markieren ließen."
+      solution: "Ich habe ein Empfehlungssystem gebaut, das auf <b>LLM-driven multi-hop semantic search</b> beruht, also einer mehrstufigen, von einem Sprachmodell gesteuerten semantischen Suche:"
+      steps:
+        - "Aus der Kaufhistorie des Kunden, der Jahreszeit und bevorstehenden Feiertagen erstellt ein Sprachmodell (Azure OpenAI) eine Beschreibung seiner Interessen."
+        - "Die Beschreibung wird in ein Embedding umgewandelt, und eine semantische Suche findet passende Produkte im aktuellen Angebot."
+        - "Die Embeddings dieser Produkte steuern eine zweite Suche, diesmal im Filmkatalog. Die am besten passenden Filme kommen in den Empfehlungspool des Kunden."
+        - "Das Sprachmodell, der teuerste Schritt, wird nur einmal pro Kunde aufgerufen. Die weiteren Stufen sind schnelle, günstige Vektorsuchen."
+        - "Die Verarbeitung ist zeitlich verteilt, und gerade angemeldete Kunden werden zuerst bedient."
+        - "Der Fortschritt wird im System selbst verfolgt, unabhängig von der Datenquelle. Nach einem Neustart geht die Arbeit dort weiter, wo sie aufgehört hat, ohne fertige Kunden erneut zu verarbeiten."
+      effect: "Aktive Nutzer bekommen schnell Empfehlungen, die zu ihnen und zur Jahreszeit passen, und der gesamte Kundenstamm wird zuverlässig und mit kontrollierten Kosten bedient."
+      t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
   stackKicker: "Breit, mit klarem Schwerpunkt"
   stackTitle: "Technologien"
   techGroups:

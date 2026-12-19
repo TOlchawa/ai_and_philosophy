@@ -98,29 +98,23 @@ pro:
       label: "essays on AI"
   problemsKicker: "What teams come to me with"
   problemsTitle: "Problems I solve"
+  problemLabel: "Problem"
+  solutionLabel: "Solution"
+  effectLabel: "Outcome"
   problems:
     - ai: true
-      q: "“We want AI in the product — where do we start?”"
-      a: "I design the GenAI solution end to end — model choice, embeddings, RAG, vector store, API and deployment. That is how the LLM-based recommendations at QVC were built."
-      t: ["RAG", "embeddings", "Azure OpenAI", "Spring AI"]
-    - ai: true
-      q: "“The demo works. Production doesn't.”"
-      a: "Spec before code, tests of what the model actually returns, observability, and a human in the loop wherever a mistake is costly."
-      t: ["evaluation", "guardrails", "observability"]
-    - ai: true
-      q: "“Agents need to use our systems.”"
-      a: "Multi-agent flows with tools, memory and state; MCP servers that give the model real company context — safely."
-      t: ["MCP", "LangGraph", "LangChain4j", "agents"]
-    - ai: true
-      q: "“The team codes with AI and quality is dropping.”"
-      a: "I set up a way of working with coding assistants — skills, commands, hooks, a code-review culture."
-      t: ["Claude Code", "code review", "Go"]
-    - q: "“It has to run in real time, at scale.”"
-      a: "Ad-auction microservices measured in milliseconds (OpenX), global messaging infrastructure behind Sabre Web Services."
-      t: ["JVM", "BEAM", "Kubernetes", "AWS"]
-    - q: "“We have many systems that must talk to each other.”"
-      a: "Message- and event-based integration, API contracts, architecture reviews — from private banking to smart-key management."
-      t: ["event-driven", "API", "Java"]
+      q: "Personalised movie recommendations for a very large customer base"
+      problem: "Customers were getting generic movie recommendations that ignored their purchase history and the coming season, such as upcoming holidays. There were so many customers that generating recommendations for all of them was slow and expensive, while active customers should get theirs as soon as possible. On top of that, the data source (Databricks) was read-only, so processed customers could not be marked there."
+      solution: "I built a recommendation system based on <b>LLM-driven multi-hop semantic search</b>, a multi-step semantic search steered by a language model:"
+      steps:
+        - "From the customer's purchase history, the season and upcoming holidays, a language model (Azure OpenAI) writes a description of the customer's interests."
+        - "The description is turned into an embedding, and semantic search finds matching products in the current offer."
+        - "The embeddings of those products drive a second search, this time in the movie catalogue. The best-matching movies go into the customer's recommendation pool."
+        - "The language model, the most expensive step, is called only once per customer. The later stages are cheap, fast vector search."
+        - "Processing is spread over time, and customers who are logged in right now are served first."
+        - "Progress is tracked inside the system, independently of the data source, so after a restart work resumes where it stopped, without reprocessing finished customers."
+      effect: "Active users quickly get recommendations that fit them and the season, and the whole customer base is served reliably at a controlled cost."
+      t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
   stackKicker: "Broad, with a centre of gravity"
   stackTitle: "Technologies"
   techGroups:
