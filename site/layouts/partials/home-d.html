@@ -21,7 +21,7 @@
   <section class="d-sec">
     <p class="kicker">{{ $p.problemsKicker }}</p>
     <h2>{{ $p.problemsTitle }}</h2>
-    <div class="d-problems">
+    <div class="d-problems case-{{ site.Params.problemsLayout | default "stack" }}">
       {{ range $i, $c := $p.problems }}
       <article class="card case{{ if .ai }} ai{{ end }}">
         <header class="case-head">
