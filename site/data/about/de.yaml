@@ -100,6 +100,7 @@ pro:
   problemLabel: "Problem"
   solutionLabel: "Lösung"
   effectLabel: "Ergebnis"
+  todayLabel: "Heute"
   problems:
     - ai: true
       q: "Personalisierte Filmempfehlungen für einen sehr großen Kundenstamm"
@@ -114,6 +115,17 @@ pro:
         - "Der Fortschritt wird im System selbst verfolgt, unabhängig von der Datenquelle. Nach einem Neustart geht die Arbeit dort weiter, wo sie aufgehört hat, ohne fertige Kunden erneut zu verarbeiten."
       effect: "Aktive Nutzer bekommen schnell Empfehlungen, die zu ihnen und zur Jahreszeit passen, und der gesamte Kundenstamm wird zuverlässig und mit kontrollierten Kosten bedient."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - q: "Automatische Analyse von Terabytes an Logs pro Tag"
+      problem: "Das System erzeugte täglich Terabytes an Logs, die niemand auswertete. Performance- und Datenintegritätsprobleme kamen spät ans Licht, meist erst, wenn sie jemandem zufällig auffielen."
+      solution: "Ich habe eine Plattform für die automatische Log-Analyse im großen Maßstab gebaut:"
+      steps:
+        - "Die Logs des Systems werden gesammelt und in Apache Lucene indexiert."
+        - "Eine Reihe von Apache-Solr-Abfragen sucht automatisch nach Mustern, die auf Performance-Probleme und Dateninkonsistenzen hinweisen."
+        - "Ergebnisse langfristiger Analysen landen in einer relationalen Datenbank mit Tableau-Anbindung, in der Teams Trends verfolgen können."
+        - "Manche Abfragen zeigen ihre Ergebnisse direkt; wird eine Anomalie erkannt, erstellt das System automatisch einen Bericht und schickt ihn an die richtigen Personen."
+      effect: "Probleme wurden automatisch und früh erkannt, und die richtigen Leute erfuhren sofort davon, statt in ungelesenen Logs zu suchen. Die Plattform verarbeitete zuverlässig Terabytes an Daten pro Tag."
+      today: "Die Lösung entstand lange vor der LLM-Ära. Heute würde ich eine KI-Schicht ergänzen, die erkannte Anomalien analysiert, die wahrscheinliche Ursache benennt und nächste Schritte empfiehlt und sie bei wiederkehrenden Fällen automatisch ausführt."
+      t: ["Apache Lucene", "Apache Solr", "SQL", "Tableau", "big data"]
   stackKicker: "Breit, mit klarem Schwerpunkt"
   stackTitle: "Technologien"
   techGroups:

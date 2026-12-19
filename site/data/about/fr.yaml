@@ -100,6 +100,7 @@ pro:
   problemLabel: "Problème"
   solutionLabel: "Solution"
   effectLabel: "Résultat"
+  todayLabel: "Aujourd'hui"
   problems:
     - ai: true
       q: "Recommandations de films personnalisées pour une très grande base de clients"
@@ -114,6 +115,17 @@ pro:
         - "L'avancement est suivi dans le système, indépendamment de la source de données : après un redémarrage, le travail reprend là où il s'était arrêté, sans retraiter les clients déjà terminés."
       effect: "Les utilisateurs actifs reçoivent vite des recommandations adaptées à eux et à la saison, et toute la base est servie de façon fiable, à coût maîtrisé."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - q: "Analyse automatique de téraoctets de logs par jour"
+      problem: "Le système produisait des téraoctets de logs par jour, sans aucune analyse. Les problèmes de performance et d'intégrité des données apparaissaient tard, en général seulement quand quelqu'un les remarquait."
+      solution: "J'ai construit une plateforme d'analyse automatique des logs à grande échelle :"
+      steps:
+        - "Les logs du système sont collectés et indexés dans Apache Lucene."
+        - "Un ensemble de requêtes Apache Solr recherche automatiquement les motifs révélant des problèmes de performance et des incohérences de données."
+        - "Les résultats des analyses à long terme alimentent une base de données relationnelle intégrée à Tableau, où les équipes suivent les tendances."
+        - "Certaines requêtes affichent leurs résultats directement ; dès qu'une anomalie est détectée, le système génère automatiquement un rapport et l'envoie aux bonnes personnes."
+      effect: "Les problèmes étaient détectés automatiquement et tôt, et les bonnes personnes en étaient informées immédiatement, au lieu de les chercher dans des logs que personne ne lisait. La plateforme traitait de façon fiable des téraoctets de données par jour."
+      today: "Cette solution date d'avant l'ère des LLM. Aujourd'hui, j'ajouterais une couche d'IA qui analyse les anomalies détectées, indique leur cause probable et recommande les étapes suivantes, en les lançant automatiquement pour les cas récurrents."
+      t: ["Apache Lucene", "Apache Solr", "SQL", "Tableau", "big data"]
   stackKicker: "Large, avec un centre de gravité"
   stackTitle: "Technologies"
   techGroups:

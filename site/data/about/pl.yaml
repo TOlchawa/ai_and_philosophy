@@ -100,6 +100,7 @@ pro:
   problemLabel: "Problem"
   solutionLabel: "Rozwiązanie"
   effectLabel: "Efekt"
+  todayLabel: "Dziś"
   problems:
     - ai: true
       q: "Spersonalizowane rekomendacje filmów dla bardzo dużej bazy klientów"
@@ -114,6 +115,17 @@ pro:
         - "Postęp śledzony jest po stronie systemu, niezależnie od źródła danych, więc po restarcie praca wznawia się od miejsca przerwania, bez ponownego przetwarzania gotowych klientów."
       effect: "Aktywni użytkownicy szybko dostają rekomendacje dopasowane do siebie i pory roku, a cała baza jest obsługiwana niezawodnie i przy kontrolowanych kosztach."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - q: "Automatyczna analiza terabajtów logów dziennie"
+      problem: "System generował terabajty logów dziennie, które nie były w żaden sposób analizowane. Problemy z wydajnością i z integralnością danych wychodziły na jaw późno, zwykle dopiero gdy ktoś je zauważył."
+      solution: "Zbudowałem platformę do automatycznej analizy logów na dużą skalę:"
+      steps:
+        - "Logi z systemu są zbierane i indeksowane w Apache Lucene."
+        - "Zestaw zapytań w Apache Solr automatycznie wyszukuje wzorce wskazujące na problemy wydajnościowe i niespójności danych."
+        - "Wyniki analiz długoterminowych trafiają do relacyjnej bazy danych zintegrowanej z Tableau, gdzie zespoły mogą śledzić trendy."
+        - "Część zapytań prezentuje wyniki bezpośrednio, a po wykryciu anomalii system automatycznie generuje raport i wysyła go do odpowiednich osób."
+      effect: "Problemy były wykrywane automatycznie i wcześnie, a właściwi ludzie dowiadywali się o nich od razu, zamiast szukać ich w nieprzeglądanych logach. Platforma niezawodnie przetwarzała terabajty danych dziennie."
+      today: "Rozwiązanie powstało na długo przed erą LLM. Dziś dodałbym warstwę AI, która analizuje wykryte anomalie, wskazuje prawdopodobną przyczynę i rekomenduje dalsze kroki, a przy powtarzalnych przypadkach uruchamia je automatycznie."
+      t: ["Apache Lucene", "Apache Solr", "SQL", "Tableau", "big data"]
   stackKicker: "Szeroko, ale z punktem ciężkości"
   stackTitle: "Technologie"
   techGroups:

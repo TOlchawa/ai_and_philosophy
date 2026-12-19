@@ -101,6 +101,7 @@ pro:
   problemLabel: "Problem"
   solutionLabel: "Solution"
   effectLabel: "Outcome"
+  todayLabel: "Today"
   problems:
     - ai: true
       q: "Personalised movie recommendations for a very large customer base"
@@ -115,6 +116,17 @@ pro:
         - "Progress is tracked inside the system, independently of the data source, so after a restart work resumes where it stopped, without reprocessing finished customers."
       effect: "Active users quickly get recommendations that fit them and the season, and the whole customer base is served reliably at a controlled cost."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - q: "Automated analysis of terabytes of logs a day"
+      problem: "The system produced terabytes of logs a day, and nobody analysed them. Performance and data-integrity problems came to light late, usually only when someone happened to notice them."
+      solution: "I built a platform for automated, large-scale log analysis:"
+      steps:
+        - "Logs from the system are collected and indexed in Apache Lucene."
+        - "A set of Apache Solr queries automatically looks for patterns that point to performance problems and data inconsistencies."
+        - "Results of long-term analyses go to a relational database integrated with Tableau, where teams can follow trends."
+        - "Some queries show their results directly; when an anomaly is detected, the system automatically generates a report and sends it to the right people."
+      effect: "Problems were detected automatically and early, and the right people heard about them at once instead of digging through logs nobody read. The platform reliably processed terabytes of data a day."
+      today: "This was built long before the LLM era. Today I would add an AI layer that analyses the detected anomalies, points to the likely cause and recommends next steps, and runs them automatically for recurring cases."
+      t: ["Apache Lucene", "Apache Solr", "SQL", "Tableau", "big data"]
   stackKicker: "Broad, with a centre of gravity"
   stackTitle: "Technologies"
   techGroups:

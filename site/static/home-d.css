@@ -61,7 +61,10 @@ body.v-d { --bg: #fbfaf7; --fg: #1f1f1f; --muted: #5f5f5f; --link: #1d4fa3; --li
 .case-part p { color: var(--fg); font-size: 1rem; line-height: 1.6; max-width: 72ch; }
 .case-steps { margin: .7rem 0 0; padding-left: 1.4rem; max-width: 72ch; line-height: 1.55; }
 .case-steps li { margin: .35rem 0; padding-left: .2rem; }
-.case-effect { padding: 1rem 1.2rem; border-radius: .8rem; background: var(--ai-soft); }
+.case-effect { padding: 1rem 1.2rem; border-radius: .8rem; background: var(--chip); }
+.card.ai .case-effect { background: var(--ai-soft); }
+.case-today { padding: .2rem 0 .2rem 1.1rem; border-left: 3px solid var(--a2); }
+.case-today p { font-style: italic; }
 
 /* Technologies: plain words, grouped; bigger = used more often, more recently, for longer */
 .d-count { font-family: var(--mono); font-size: .95rem; font-weight: 600; vertical-align: middle; margin-left: .4rem;

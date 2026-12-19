@@ -30,6 +30,7 @@
         <div class="case-part"><h4>{{ $p.solutionLabel }}</h4><p>{{ .solution | safeHTML }}</p>
           <ol class="case-steps">{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol></div>
         <div class="case-part case-effect"><h4>{{ $p.effectLabel }}</h4><p>{{ .effect }}</p></div>
+        {{ with .today }}<div class="case-part case-today"><h4>{{ $p.todayLabel }}</h4><p>{{ . }}</p></div>{{ end }}
         <ul class="tags">{{ range .t }}<li>{{ . }}</li>{{ end }}</ul>
       </article>
       {{ end }}
