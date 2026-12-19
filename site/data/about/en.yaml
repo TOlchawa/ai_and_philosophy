@@ -116,6 +116,16 @@ pro:
         - "Progress is tracked inside the system, independently of the data source, so after a restart work resumes where it stopped, without reprocessing finished customers."
       effect: "Active users quickly get recommendations that fit them and the season, and the whole customer base is served reliably at a controlled cost."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - q: "Database migration with zero downtime"
+      problem: "The database had to move to a new structure in a system that could not tolerate even a one-second delay in reads. The data was sensitive and could not leave the server, and a one-off migration would have blocked the whole system."
+      solution: "I built an incremental migration that actively monitors load and converts the next batches of data only during low-traffic periods, entirely on the same server."
+      effect: "The database was migrated with no downtime, no drop in performance and without the data ever leaving the server."
+      t: ["zero downtime", "incremental migration", "load monitoring", "SQL"]
+    - q: "Real-time data integration"
+      problem: "Many systems exchanged data through queues and topics in different technologies (TIBCO, IBM MQ), at hundreds of messages per second, 24/7."
+      solution: "I built a Java application that forwards messages in near real time between TIBCO and TIBCO and between TIBCO and IBM MQ, transforming them where needed."
+      effect: "A reliable, continuous flow of data between systems at very high volume."
+      t: ["Java", "TIBCO", "IBM MQ", "messaging", "24/7"]
     - q: "Automated analysis of terabytes of logs a day"
       problem: "The system produced terabytes of logs a day, and nobody analysed them. Performance and data-integrity problems came to light late, usually only when someone happened to notice them."
       solution: "I built a platform for automated, large-scale log analysis:"
@@ -127,6 +137,16 @@ pro:
       effect: "Problems were detected automatically and early, and the right people heard about them at once instead of digging through logs nobody read. The platform reliably processed terabytes of data a day."
       today: "This was built long before the LLM era. Today I would add an AI layer that analyses the detected anomalies, points to the likely cause and recommends next steps, and runs them automatically for recurring cases."
       t: ["Apache Lucene", "Apache Solr", "SQL", "Tableau", "big data"]
+    - q: "Maps in a system with no internet access"
+      problem: "A security system for critical sites, such as military facilities and nuclear power plants, could not be connected to the internet. At the same time it needed a map linked to sensitive security data."
+      solution: "I built a proof of concept of a fully offline OpenStreetMap integration, with maps served locally and connected to the system's database."
+      effect: "The PoC was accepted and went into production."
+      t: ["OpenStreetMap", "offline", "security", "PoC → production"]
+    - q: "Modernising legacy Java code"
+      problem: "Legacy Java code was hard to maintain and extend."
+      solution: "I migrated the system to Spring Boot, reshaping the architecture to modern standards."
+      effect: "The system can now be developed faster and in a modern way."
+      t: ["Java", "Spring Boot", "refactoring", "architecture"]
   stackKicker: "Broad, with a centre of gravity"
   stackTitle: "Technologies"
   techGroups:

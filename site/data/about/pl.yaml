@@ -115,6 +115,16 @@ pro:
         - "Postęp śledzony jest po stronie systemu, niezależnie od źródła danych, więc po restarcie praca wznawia się od miejsca przerwania, bez ponownego przetwarzania gotowych klientów."
       effect: "Aktywni użytkownicy szybko dostają rekomendacje dopasowane do siebie i pory roku, a cała baza jest obsługiwana niezawodnie i przy kontrolowanych kosztach."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - q: "Migracja bazy danych bez przestojów"
+      problem: "Bazę trzeba było przenieść do nowej struktury w systemie, który nie mógł mieć nawet sekundowych opóźnień w odczycie. Dane były wrażliwe i nie mogły opuścić serwera, a jednorazowa migracja zablokowałaby cały system."
+      solution: "Zbudowałem migrację przyrostową, która aktywnie monitoruje obciążenie i konwertuje kolejne porcje danych tylko w okresach niskiego ruchu, w całości na tym samym serwerze."
+      effect: "Baza została zmigrowana bez przestojów, bez spadku wydajności i bez wynoszenia danych poza serwer."
+      t: ["zero downtime", "migracja przyrostowa", "monitoring obciążenia", "SQL"]
+    - q: "Integracja danych w czasie rzeczywistym"
+      problem: "Wiele systemów wymieniało dane przez kolejki i topiki w różnych technologiach (TIBCO, IBM MQ), przy setkach wiadomości na sekundę, 24/7."
+      solution: "Zbudowałem aplikację w Javie, która w czasie zbliżonym do rzeczywistego przekazuje i w razie potrzeby transformuje wiadomości między TIBCO i TIBCO oraz TIBCO i IBM MQ."
+      effect: "Niezawodny, ciągły przepływ danych między systemami przy bardzo dużym wolumenie."
+      t: ["Java", "TIBCO", "IBM MQ", "messaging", "24/7"]
     - q: "Automatyczna analiza terabajtów logów dziennie"
       problem: "System generował terabajty logów dziennie, które nie były w żaden sposób analizowane. Problemy z wydajnością i z integralnością danych wychodziły na jaw późno, zwykle dopiero gdy ktoś je zauważył."
       solution: "Zbudowałem platformę do automatycznej analizy logów na dużą skalę:"
@@ -126,6 +136,16 @@ pro:
       effect: "Problemy były wykrywane automatycznie i wcześnie, a właściwi ludzie dowiadywali się o nich od razu, zamiast szukać ich w nieprzeglądanych logach. Platforma niezawodnie przetwarzała terabajty danych dziennie."
       today: "Rozwiązanie powstało na długo przed erą LLM. Dziś dodałbym warstwę AI, która analizuje wykryte anomalie, wskazuje prawdopodobną przyczynę i rekomenduje dalsze kroki, a przy powtarzalnych przypadkach uruchamia je automatycznie."
       t: ["Apache Lucene", "Apache Solr", "SQL", "Tableau", "big data"]
+    - q: "Mapy w systemie bez dostępu do internetu"
+      problem: "System zabezpieczeń dla obiektów krytycznych, takich jak wojsko czy elektrownie atomowe, nie mógł mieć połączenia z internetem. Jednocześnie potrzebna była mapa powiązana z wrażliwymi danymi o zabezpieczeniach."
+      solution: "Przygotowałem proof of concept integracji OpenStreetMap działającej w pełni offline, z mapami serwowanymi lokalnie i połączonymi z bazą danych systemu."
+      effect: "PoC został przyjęty i wdrożony na produkcję."
+      t: ["OpenStreetMap", "offline", "bezpieczeństwo", "PoC → produkcja"]
+    - q: "Modernizacja starego kodu Java"
+      problem: "Stary kod Java był trudny w utrzymaniu i rozwoju."
+      solution: "Zmigrowałem system na Spring Boot, porządkując architekturę zgodnie z nowoczesnymi standardami."
+      effect: "System można rozwijać szybciej i w nowoczesny sposób."
+      t: ["Java", "Spring Boot", "refaktoryzacja", "architektura"]
   stackKicker: "Szeroko, ale z punktem ciężkości"
   stackTitle: "Technologie"
   techGroups:
