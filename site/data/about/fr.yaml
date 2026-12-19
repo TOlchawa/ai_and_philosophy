@@ -115,6 +115,17 @@ pro:
         - "L'avancement est suivi dans le système, indépendamment de la source de données : après un redémarrage, le travail reprend là où il s'était arrêté, sans retraiter les clients déjà terminés."
       effect: "Les utilisateurs actifs reçoivent vite des recommandations adaptées à eux et à la saison, et toute la base est servie de façon fiable, à coût maîtrisé."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - ai: true
+      q: "Mémoire de projet pour Claude Code"
+      problem: "Les résultats du travail avec un assistant IA, comme les analyses et les informations générées, disparaissaient à la fin de la session. Chaque nouvelle session repartait de zéro, sans les décisions antérieures ni les connaissances de l'équipe et de l'entreprise."
+      solution: "J'ai construit une extension pour Claude Code fondée sur des hooks, des skills et un serveur MCP maison :"
+      steps:
+        - "Les résultats des sessions sont collectés automatiquement et enregistrés localement sous forme de documents Markdown."
+        - "Les documents sont découpés en fragments puis convertis en embeddings par un modèle local léger. Les embeddings sont stockés dans SQLite."
+        - "Avant chaque prompt, une recherche sémantique trouve les fragments pertinents et les ajoute automatiquement au contexte."
+        - "À côté de la mémoire privée de l'utilisateur fonctionne une base de connaissances partagée de l'équipe et de l'entreprise. Elle est en lecture seule et se met à jour régulièrement depuis le dépôt de l'entreprise."
+      effect: "L'assistant se souvient des décisions antérieures et utilise les connaissances de l'entreprise sans copie manuelle du contexte. Les données restent en local."
+      t: ["Claude Code", "MCP", "RAG", "embeddings", "SQLite", "hooks & skills"]
     - q: "Migration de base de données sans interruption"
       problem: "La base devait passer à une nouvelle structure dans un système qui ne tolérait pas même une seconde de retard en lecture. Les données étaient sensibles et ne pouvaient pas quitter le serveur, et une migration d'un seul bloc aurait paralysé tout le système."
       solution: "J'ai construit une migration incrémentale qui surveille activement la charge et ne convertit les lots de données suivants que pendant les périodes de faible trafic, entièrement sur le même serveur."

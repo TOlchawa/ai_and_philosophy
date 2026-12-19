@@ -115,6 +115,17 @@ pro:
         - "Der Fortschritt wird im System selbst verfolgt, unabhängig von der Datenquelle. Nach einem Neustart geht die Arbeit dort weiter, wo sie aufgehört hat, ohne fertige Kunden erneut zu verarbeiten."
       effect: "Aktive Nutzer bekommen schnell Empfehlungen, die zu ihnen und zur Jahreszeit passen, und der gesamte Kundenstamm wird zuverlässig und mit kontrollierten Kosten bedient."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - ai: true
+      q: "Projektgedächtnis für Claude Code"
+      problem: "Die Ergebnisse der Arbeit mit einem KI-Assistenten, etwa Analysen und erzeugte Informationen, gingen am Ende der Sitzung verloren. Jede neue Sitzung begann bei null, ohne frühere Entscheidungen und ohne das Wissen des Teams und des Unternehmens."
+      solution: "Ich habe eine Erweiterung für Claude Code gebaut, die auf Hooks, Skills und einem eigenen MCP-Server beruht:"
+      steps:
+        - "Ergebnisse aus den Sitzungen werden automatisch gesammelt und lokal als Markdown-Dokumente gespeichert."
+        - "Die Dokumente werden in Abschnitte zerlegt und von einem schlanken lokalen Modell in Embeddings umgewandelt. Die Embeddings liegen in SQLite."
+        - "Vor jedem Prompt findet eine semantische Suche passende Abschnitte und fügt sie automatisch dem Kontext hinzu."
+        - "Neben dem privaten Gedächtnis des Nutzers gibt es eine gemeinsame Wissensbasis von Team und Unternehmen. Sie ist schreibgeschützt und wird regelmäßig aus dem Firmen-Repository aktualisiert."
+      effect: "Der Assistent erinnert sich an frühere Entscheidungen und nutzt das Firmenwissen, ohne dass jemand Kontext von Hand kopiert. Die Daten bleiben lokal."
+      t: ["Claude Code", "MCP", "RAG", "embeddings", "SQLite", "hooks & skills"]
     - q: "Datenbankmigration ohne Ausfallzeit"
       problem: "Die Datenbank musste in eine neue Struktur überführt werden, in einem System, das nicht einmal eine Sekunde Verzögerung beim Lesen verkraftete. Die Daten waren sensibel und durften den Server nicht verlassen, und eine Migration in einem Zug hätte das ganze System blockiert."
       solution: "Ich habe eine inkrementelle Migration gebaut, die die Last aktiv überwacht und die nächsten Datenpakete nur in Phasen mit wenig Verkehr umwandelt, vollständig auf demselben Server."

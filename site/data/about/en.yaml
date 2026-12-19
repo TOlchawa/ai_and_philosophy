@@ -116,6 +116,17 @@ pro:
         - "Progress is tracked inside the system, independently of the data source, so after a restart work resumes where it stopped, without reprocessing finished customers."
       effect: "Active users quickly get recommendations that fit them and the season, and the whole customer base is served reliably at a controlled cost."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - ai: true
+      q: "Project memory for Claude Code"
+      problem: "The results of working with an AI assistant, such as analyses and generated information, were lost when a session ended. Every new session started from scratch, without earlier decisions and without the team's or the company's knowledge."
+      solution: "I built a Claude Code extension based on hooks, skills and a custom MCP server:"
+      steps:
+        - "Session results are automatically collected and saved locally as Markdown documents."
+        - "The documents are split into chunks and turned into embeddings by a lightweight local model. The embeddings are stored in SQLite."
+        - "Before every prompt, semantic search finds matching chunks and automatically adds them to the context."
+        - "Next to the user's private memory there is a shared team and company knowledge base. It is read-only and is refreshed periodically from the company repository."
+      effect: "The assistant remembers earlier decisions and uses company knowledge without anyone copying context by hand. The data stays local."
+      t: ["Claude Code", "MCP", "RAG", "embeddings", "SQLite", "hooks & skills"]
     - q: "Database migration with zero downtime"
       problem: "The database had to move to a new structure in a system that could not tolerate even a one-second delay in reads. The data was sensitive and could not leave the server, and a one-off migration would have blocked the whole system."
       solution: "I built an incremental migration that actively monitors load and converts the next batches of data only during low-traffic periods, entirely on the same server."

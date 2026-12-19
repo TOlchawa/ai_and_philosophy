@@ -115,6 +115,17 @@ pro:
         - "Postęp śledzony jest po stronie systemu, niezależnie od źródła danych, więc po restarcie praca wznawia się od miejsca przerwania, bez ponownego przetwarzania gotowych klientów."
       effect: "Aktywni użytkownicy szybko dostają rekomendacje dopasowane do siebie i pory roku, a cała baza jest obsługiwana niezawodnie i przy kontrolowanych kosztach."
       t: ["Azure OpenAI", "LLM", "embeddings", "semantic search", "vector search", "Databricks"]
+    - ai: true
+      q: "Pamięć projektowa dla Claude Code"
+      problem: "Wyniki pracy z asystentem AI, czyli analizy i wygenerowane informacje, ginęły po zakończeniu sesji. Każda nowa sesja zaczynała się od zera, bez wcześniejszych ustaleń i bez wiedzy zespołu oraz firmy."
+      solution: "Zbudowałem rozszerzenie do Claude Code oparte na hookach, skillach i własnym serwerze MCP:"
+      steps:
+        - "Wyniki z sesji są automatycznie zbierane i zapisywane lokalnie jako dokumenty Markdown."
+        - "Dokumenty są dzielone na fragmenty i zamieniane na embeddingi przez lekki, lokalny model. Embeddingi są przechowywane w SQLite."
+        - "Przed każdym promptem wyszukiwanie semantyczne znajduje pasujące fragmenty i automatycznie dołącza je do kontekstu."
+        - "Obok prywatnej pamięci użytkownika działa wspólna baza wiedzy zespołu i firmy. Jest tylko do odczytu i aktualizuje się okresowo z firmowego repozytorium."
+      effect: "Asystent pamięta wcześniejsze ustalenia i korzysta z wiedzy firmy bez ręcznego kopiowania kontekstu. Dane pozostają lokalnie."
+      t: ["Claude Code", "MCP", "RAG", "embeddings", "SQLite", "hooks & skills"]
     - q: "Migracja bazy danych bez przestojów"
       problem: "Bazę trzeba było przenieść do nowej struktury w systemie, który nie mógł mieć nawet sekundowych opóźnień w odczycie. Dane były wrażliwe i nie mogły opuścić serwera, a jednorazowa migracja zablokowałaby cały system."
       solution: "Zbudowałem migrację przyrostową, która aktywnie monitoruje obciążenie i konwertuje kolejne porcje danych tylko w okresach niskiego ruchu, w całości na tym samym serwerze."
