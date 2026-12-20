@@ -105,6 +105,7 @@ pro:
   solutionLabel: "Solution"
   effectLabel: "Outcome"
   todayLabel: "Today"
+  whyLabel: "Why this way"
   problems:
     - ai: true
       q: "Personalised movie recommendations for a very large customer base"
@@ -134,6 +135,7 @@ pro:
       problem: "The database had to move to a new structure in a system that could not tolerate even a one-second delay in reads. The data was sensitive and could not leave the server, and a one-off migration would have blocked the whole system."
       solution: "I built an incremental migration that actively monitors load and converts the next batches of data only during low-traffic periods, entirely on the same server."
       effect: "The database was migrated with no downtime, no drop in performance and without the data ever leaving the server."
+      why: "Simpler options were ruled out: a replica or blue-green switch would have taken the data off the server, a one-off migration in a maintenance window was impossible with 24/7 operation and a large volume, and a fixed-rate backfill would have hurt reads at peak. Only all three constraints together justified a load-driven incremental migration."
       t: ["zero downtime", "incremental migration", "load monitoring", "SQL"]
     - q: "Real-time data integration"
       problem: "Many systems exchanged data through queues and topics in different technologies (TIBCO, IBM MQ), at hundreds of messages per second, 24/7."

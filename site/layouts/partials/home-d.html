@@ -35,6 +35,7 @@
             {{ with .steps }}<ol class="case-steps">{{ range . }}<li>{{ . }}</li>{{ end }}</ol>{{ end }}</div>
           <div class="case-part case-effect"><h4>{{ $p.effectLabel }}</h4><p>{{ .effect }}</p></div>
         </div>
+        {{ with .why }}<div class="case-today case-why"><h4>{{ $p.whyLabel }}</h4><p>{{ . }}</p></div>{{ end }}
         {{ with .today }}<div class="case-today"><h4>{{ $p.todayLabel }}</h4><p>{{ . }}</p></div>{{ end }}
         <ul class="tags">{{ range .t }}<li>{{ . }}</li>{{ end }}</ul>
       </article>
