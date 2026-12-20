@@ -104,6 +104,7 @@ pro:
   solutionLabel: "Solution"
   effectLabel: "Résultat"
   todayLabel: "Aujourd'hui"
+  whyLabel: "Pourquoi ainsi"
   problems:
     - ai: true
       q: "Recommandations de films personnalisées pour une très grande base de clients"
@@ -133,6 +134,7 @@ pro:
       problem: "La base devait passer à une nouvelle structure dans un système qui ne tolérait pas même une seconde de retard en lecture. Les données étaient sensibles et ne pouvaient pas quitter le serveur, et une migration d'un seul bloc aurait paralysé tout le système."
       solution: "J'ai construit une migration incrémentale qui surveille activement la charge et ne convertit les lots de données suivants que pendant les périodes de faible trafic, entièrement sur le même serveur."
       effect: "La base a été migrée sans interruption, sans baisse de performance et sans que les données quittent le serveur."
+      why: "Les options plus simples étaient exclues : une réplique ou un basculement blue-green aurait fait sortir les données du serveur, une migration ponctuelle dans une fenêtre de maintenance était impossible avec un fonctionnement 24 h/24 et un gros volume, et un backfill à rythme fixe aurait pénalisé les lectures aux heures de pointe. Seules ces trois contraintes réunies justifiaient une migration incrémentale pilotée par la charge."
       t: ["zero downtime", "migration incrémentale", "suivi de charge", "SQL"]
     - q: "Intégration de données en temps réel"
       problem: "De nombreux systèmes échangeaient des données via des files et des topics de technologies différentes (TIBCO, IBM MQ), à des centaines de messages par seconde, 24 h/24 et 7 j/7."

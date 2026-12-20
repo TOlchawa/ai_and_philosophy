@@ -104,6 +104,7 @@ pro:
   solutionLabel: "Rozwiązanie"
   effectLabel: "Efekt"
   todayLabel: "Dziś"
+  whyLabel: "Dlaczego tak"
   problems:
     - ai: true
       q: "Spersonalizowane rekomendacje filmów dla bardzo dużej bazy klientów"
@@ -133,6 +134,7 @@ pro:
       problem: "Bazę trzeba było przenieść do nowej struktury w systemie, który nie mógł mieć nawet sekundowych opóźnień w odczycie. Dane były wrażliwe i nie mogły opuścić serwera, a jednorazowa migracja zablokowałaby cały system."
       solution: "Zbudowałem migrację przyrostową, która aktywnie monitoruje obciążenie i konwertuje kolejne porcje danych tylko w okresach niskiego ruchu, w całości na tym samym serwerze."
       effect: "Baza została zmigrowana bez przestojów, bez spadku wydajności i bez wynoszenia danych poza serwer."
+      why: "Prostsze podejścia odpadały: replika lub blue-green wymagałyby wyniesienia danych poza serwer, jednorazowa migracja w oknie serwisowym była niemożliwa przy pracy 24/7 i dużym wolumenie, a stałe tempo konwersji obciążałoby odczyty w szczycie. Dopiero połączenie tych trzech ograniczeń uzasadniało migrację przyrostową sterowaną obciążeniem."
       t: ["zero downtime", "migracja przyrostowa", "monitoring obciążenia", "SQL"]
     - q: "Integracja danych w czasie rzeczywistym"
       problem: "Wiele systemów wymieniało dane przez kolejki i topiki w różnych technologiach (TIBCO, IBM MQ), przy setkach wiadomości na sekundę, 24/7."

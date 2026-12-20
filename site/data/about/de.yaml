@@ -104,6 +104,7 @@ pro:
   solutionLabel: "Lösung"
   effectLabel: "Ergebnis"
   todayLabel: "Heute"
+  whyLabel: "Warum so"
   problems:
     - ai: true
       q: "Personalisierte Filmempfehlungen für einen sehr großen Kundenstamm"
@@ -133,6 +134,7 @@ pro:
       problem: "Die Datenbank musste in eine neue Struktur überführt werden, in einem System, das nicht einmal eine Sekunde Verzögerung beim Lesen verkraftete. Die Daten waren sensibel und durften den Server nicht verlassen, und eine Migration in einem Zug hätte das ganze System blockiert."
       solution: "Ich habe eine inkrementelle Migration gebaut, die die Last aktiv überwacht und die nächsten Datenpakete nur in Phasen mit wenig Verkehr umwandelt, vollständig auf demselben Server."
       effect: "Die Datenbank wurde ohne Ausfallzeit, ohne Leistungseinbußen und ohne dass Daten den Server verließen migriert."
+      why: "Einfachere Wege schieden aus: Ein Replikat oder ein Blue-Green-Wechsel hätte die Daten vom Server gebracht, eine einmalige Migration im Wartungsfenster war bei 24/7-Betrieb und großem Volumen unmöglich, und ein Backfill mit festem Tempo hätte die Lesezugriffe in Spitzenzeiten beeinträchtigt. Erst alle drei Einschränkungen zusammen rechtfertigten eine lastgesteuerte inkrementelle Migration."
       t: ["Zero Downtime", "inkrementelle Migration", "Last-Monitoring", "SQL"]
     - q: "Datenintegration in Echtzeit"
       problem: "Viele Systeme tauschten Daten über Queues und Topics in verschiedenen Technologien (TIBCO, IBM MQ) aus, mit Hunderten Nachrichten pro Sekunde, rund um die Uhr."
